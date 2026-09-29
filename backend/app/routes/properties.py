@@ -46,6 +46,27 @@ def categories():
         )
 
 
+
+@router.get("/purposes")
+def purposes():
+    try:
+        result = (
+            supabase.table("property_purposes")
+            .select("id,name,slug")
+            .eq("is_active", True)
+            .order("id")
+            .execute()
+        )
+
+        return {
+            "success": True,
+            "data": result.data or [],
+        }
+
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
 @router.get("")
 def list_properties(
     limit: int = Query(default=24, ge=1, le=100),

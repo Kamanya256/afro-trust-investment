@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 class PropertyCreateRequest(BaseModel):
     category_id: int
+    subtype_id: Optional[int] = None
     purpose_id: int
 
     title: str = Field(min_length=3, max_length=200)
@@ -20,6 +21,9 @@ class PropertyCreateRequest(BaseModel):
     area_id: Optional[int] = None
 
     address_text: Optional[str] = None
+    neighborhood: Optional[str] = None
+    landmark: Optional[str] = None
+    postal_code: Optional[str] = None
 
     latitude: Optional[float] = None
     longitude: Optional[float] = None
@@ -43,6 +47,7 @@ class PropertyCreateRequest(BaseModel):
 
 class PropertyUpdateRequest(BaseModel):
     category_id: Optional[int] = None
+    subtype_id: Optional[int] = None
     purpose_id: Optional[int] = None
 
     title: Optional[str] = Field(
@@ -62,6 +67,9 @@ class PropertyUpdateRequest(BaseModel):
     area_id: Optional[int] = None
 
     address_text: Optional[str] = None
+    neighborhood: Optional[str] = None
+    landmark: Optional[str] = None
+    postal_code: Optional[str] = None
 
     latitude: Optional[float] = None
     longitude: Optional[float] = None
@@ -81,3 +89,10 @@ class PropertyUpdateRequest(BaseModel):
 
     whatsapp_number: Optional[str] = None
     phone_number: Optional[str] = None
+
+
+class PropertyVideoCreateRequest(BaseModel):
+    video_url: str = Field(min_length=5)
+    title: Optional[str] = Field(default=None, max_length=200)
+    caption: Optional[str] = None
+    is_featured: bool = False
