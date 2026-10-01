@@ -36,3 +36,9 @@ frontend-backup/
 backend-before-property-module/
 frontend-before-property-module/
 backend-node/
+
+# Development backup files
+*.before-*
+*.accidental-backup
+*.duplicate-backup
+*.bak
