@@ -70,6 +70,84 @@ export const api = {
     return request("/api/properties/purposes");
   },
 
+  propertySubtypes(categoryId) {
+    return request(
+      `/api/properties/categories/${categoryId}/subtypes`
+    );
+  },
+
+  countries() {
+    return request("/api/locations/countries");
+  },
+
+  districts(countryId) {
+    return request(
+      `/api/locations/districts?country_id=${countryId}`
+    );
+  },
+
+  cities(districtId) {
+    return request(
+      `/api/locations/cities?district_id=${districtId}`
+    );
+  },
+
+  areas(cityId) {
+    return request(
+      `/api/locations/areas?city_id=${cityId}`
+    );
+  },
+
+  propertyImages(propertyId) {
+    return request(`/api/properties/${propertyId}/images`);
+  },
+
+  async uploadPropertyImage(propertyId, file) {
+    const token = localStorage.getItem(
+      "afro_trust_access_token"
+    );
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch(
+      `${API_URL}/api/properties/${propertyId}/images`,
+      {
+        method: "POST",
+        headers: token
+          ? { Authorization: `Bearer ${token}` }
+          : {},
+        body: formData,
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(
+        data.detail ||
+        data.message ||
+        "Image upload failed."
+      );
+    }
+
+    return data;
+  },
+
+  setPropertyCover(propertyId, imageId) {
+    return request(
+      `/api/properties/${propertyId}/images/${imageId}/cover`,
+      { method: "PATCH" }
+    );
+  },
+
+  deletePropertyImage(propertyId, imageId) {
+    return request(
+      `/api/properties/${propertyId}/images/${imageId}`,
+      { method: "DELETE" }
+    );
+  },
+
   publicProperties() {
     return request("/api/properties");
   },

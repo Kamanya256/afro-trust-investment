@@ -1,0 +1,343 @@
+import mimetypes
+from pathlib import Path
+from uuid import UUID, uuid4
+
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    HTTPException,
+    UploadFile,
+)
+
+from app.config.supabase import supabase
+from app.middleware.auth import get_current_property_supplier
+
+
+router = APIRouter(
+    prefix="/api/properties",
+    tags=["Property Media"],
+)
+
+BUCKET = "property-images"
+
+ALLOWED_TYPES = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+}
+
+MAX_FILE_SIZE = 10 * 1024 * 1024
+
+
+def supplier_filter(auth):
+    if auth["supplier_type"] == "broker":
+        return "broker_id", auth["supplier"]["id"]
+
+    return "owner_id", auth["supplier"]["id"]
+
+
+def owned_property(property_id: UUID, auth):
+    column, supplier_id = supplier_filter(auth)
+
+    try:
+        result = (
+            supabase.table("properties")
+            .select("id,broker_id,owner_id,listing_source")
+            .eq("id", str(property_id))
+            .eq(column, supplier_id)
+            .limit(1)
+            .execute()
+        )
+
+        if not result.data:
+            raise HTTPException(
+                status_code=404,
+                detail="Property not found or not owned by this account.",
+            )
+
+        return result.data[0]
+
+    except HTTPException:
+        raise
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not verify property ownership: {exc}",
+        )
+
+
+@router.get("/{property_id}/images")
+def property_images(
+    property_id: UUID,
+    auth=Depends(get_current_property_supplier),
+):
+    owned_property(property_id, auth)
+
+    try:
+        result = (
+            supabase.table("property_images")
+            .select("*")
+            .eq("property_id", str(property_id))
+            .order("sort_order")
+            .execute()
+        )
+
+        return {
+            "success": True,
+            "data": result.data or [],
+        }
+
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+@router.post("/{property_id}/images", status_code=201)
+async def upload_property_image(
+    property_id: UUID,
+    file: UploadFile = File(...),
+    auth=Depends(get_current_property_supplier),
+):
+    owned_property(property_id, auth)
+
+    content_type = file.content_type or ""
+
+    if content_type not in ALLOWED_TYPES:
+        raise HTTPException(
+            status_code=400,
+            detail="Only JPG, PNG and WebP images are allowed.",
+        )
+
+    content = await file.read()
+
+    if not content:
+        raise HTTPException(
+            status_code=400,
+            detail="The uploaded image is empty.",
+        )
+
+    if len(content) > MAX_FILE_SIZE:
+        raise HTTPException(
+            status_code=400,
+            detail="Image must not exceed 10 MB.",
+        )
+
+    extension = ALLOWED_TYPES.get(content_type)
+
+    if not extension:
+        extension = (
+            Path(file.filename or "").suffix.lower()
+            or mimetypes.guess_extension(content_type)
+            or ".jpg"
+        )
+
+    storage_path = (
+        f"properties/{property_id}/{uuid4()}{extension}"
+    )
+
+    try:
+        supabase.storage.from_(BUCKET).upload(
+            path=storage_path,
+            file=content,
+            file_options={
+                "content-type": content_type,
+                "upsert": "false",
+            },
+        )
+
+        public_url_result = (
+            supabase.storage
+            .from_(BUCKET)
+            .get_public_url(storage_path)
+        )
+
+        image_url = (
+            public_url_result
+            if isinstance(public_url_result, str)
+            else str(public_url_result)
+        )
+
+        existing = (
+            supabase.table("property_images")
+            .select("id")
+            .eq("property_id", str(property_id))
+            .execute()
+        )
+
+        is_first = not bool(existing.data)
+
+        insert_result = (
+            supabase.table("property_images")
+            .insert({
+                "property_id": str(property_id),
+                "image_url": image_url,
+                "storage_path": storage_path,
+                "alt_text": file.filename,
+                "sort_order": len(existing.data or []),
+                "is_cover": is_first,
+            })
+            .execute()
+        )
+
+        if not insert_result.data:
+            try:
+                supabase.storage.from_(BUCKET).remove(
+                    [storage_path]
+                )
+            except Exception:
+                pass
+
+            raise HTTPException(
+                status_code=500,
+                detail="Image metadata could not be saved.",
+            )
+
+        return {
+            "success": True,
+            "message": "Property image uploaded.",
+            "data": insert_result.data[0],
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as exc:
+        try:
+            supabase.storage.from_(BUCKET).remove(
+                [storage_path]
+            )
+        except Exception:
+            pass
+
+        raise HTTPException(
+            status_code=400,
+            detail=f"Image upload failed: {exc}",
+        )
+
+
+@router.patch(
+    "/{property_id}/images/{image_id}/cover"
+)
+def set_cover_image(
+    property_id: UUID,
+    image_id: UUID,
+    auth=Depends(get_current_property_supplier),
+):
+    owned_property(property_id, auth)
+
+    try:
+        target = (
+            supabase.table("property_images")
+            .select("id")
+            .eq("id", str(image_id))
+            .eq("property_id", str(property_id))
+            .limit(1)
+            .execute()
+        )
+
+        if not target.data:
+            raise HTTPException(
+                status_code=404,
+                detail="Image not found.",
+            )
+
+        (
+            supabase.table("property_images")
+            .update({"is_cover": False})
+            .eq("property_id", str(property_id))
+            .execute()
+        )
+
+        result = (
+            supabase.table("property_images")
+            .update({"is_cover": True})
+            .eq("id", str(image_id))
+            .eq("property_id", str(property_id))
+            .execute()
+        )
+
+        return {
+            "success": True,
+            "message": "Cover image updated.",
+            "data": result.data[0] if result.data else None,
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@router.delete(
+    "/{property_id}/images/{image_id}"
+)
+def delete_property_image(
+    property_id: UUID,
+    image_id: UUID,
+    auth=Depends(get_current_property_supplier),
+):
+    owned_property(property_id, auth)
+
+    try:
+        image_result = (
+            supabase.table("property_images")
+            .select("*")
+            .eq("id", str(image_id))
+            .eq("property_id", str(property_id))
+            .limit(1)
+            .execute()
+        )
+
+        if not image_result.data:
+            raise HTTPException(
+                status_code=404,
+                detail="Image not found.",
+            )
+
+        image = image_result.data[0]
+
+        storage_path = image.get("storage_path")
+
+        if storage_path:
+            supabase.storage.from_(BUCKET).remove(
+                [storage_path]
+            )
+
+        (
+            supabase.table("property_images")
+            .delete()
+            .eq("id", str(image_id))
+            .eq("property_id", str(property_id))
+            .execute()
+        )
+
+        if image.get("is_cover"):
+            remaining = (
+                supabase.table("property_images")
+                .select("id")
+                .eq("property_id", str(property_id))
+                .order("sort_order")
+                .limit(1)
+                .execute()
+            )
+
+            if remaining.data:
+                (
+                    supabase.table("property_images")
+                    .update({"is_cover": True})
+                    .eq("id", remaining.data[0]["id"])
+                    .execute()
+                )
+
+        return {
+            "success": True,
+            "message": "Property image deleted.",
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))

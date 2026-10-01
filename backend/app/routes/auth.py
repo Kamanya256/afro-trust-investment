@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 
-from app.config.supabase import supabase
+from app.config.supabase import create_supabase_client, supabase
 from app.models.auth import LoginRequest, RegisterRequest
 
 
@@ -14,6 +14,9 @@ PRIVACY_VERSION = "1.0"
 
 
 def require_client():
+    """
+    Make sure the server-side Supabase client is available.
+    """
     if supabase is None:
         raise HTTPException(
             status_code=503,
@@ -22,6 +25,12 @@ def require_client():
 
 
 def get_profile(user_id: str):
+    """
+    Load the application profile belonging to an authenticated user.
+
+    This uses the shared server-side Supabase client because this is
+    a normal database operation, not a user authentication operation.
+    """
     result = (
         supabase.table("profiles")
         .select(
@@ -41,7 +50,15 @@ def get_profile(user_id: str):
 
 @router.post("/register", status_code=201)
 def register(payload: RegisterRequest):
+    """
+    Register a new Afro Trust account.
+
+    Supabase Auth owns the password.
+    Our database trigger creates the related application profile and,
+    where applicable, the broker or property-owner record.
+    """
     require_client()
+
     created_user_id = None
 
     try:
@@ -77,7 +94,9 @@ def register(payload: RegisterRequest):
                 "Account was created but profile creation failed."
             )
 
-        supabase.table("user_legal_acceptances").insert(
+        supabase.table(
+            "user_legal_acceptances"
+        ).insert(
             [
                 {
                     "user_id": created_user_id,
@@ -108,9 +127,13 @@ def register(payload: RegisterRequest):
         raise
 
     except Exception as exc:
+        # If registration partially succeeded, remove the Auth user
+        # so we do not leave an incomplete account behind.
         if created_user_id:
             try:
-                supabase.auth.admin.delete_user(created_user_id)
+                supabase.auth.admin.delete_user(
+                    created_user_id
+                )
             except Exception:
                 pass
 
@@ -122,10 +145,18 @@ def register(payload: RegisterRequest):
 
 @router.post("/login")
 def login(payload: LoginRequest):
+    """
+    Authenticate a user without changing the session state of the
+    shared server-side Supabase client.
+
+    A separate Supabase client is created specifically for this login.
+    """
     require_client()
 
     try:
-        result = supabase.auth.sign_in_with_password(
+        auth_client = create_supabase_client()
+
+        result = auth_client.auth.sign_in_with_password(
             {
                 "email": payload.email,
                 "password": payload.password,
@@ -138,7 +169,9 @@ def login(payload: LoginRequest):
                 detail="Invalid email or password.",
             )
 
-        profile = get_profile(str(result.user.id))
+        profile = get_profile(
+            str(result.user.id)
+        )
 
         if not profile:
             raise HTTPException(
@@ -170,7 +203,14 @@ def login(payload: LoginRequest):
     except HTTPException:
         raise
 
-    except Exception:
+    except Exception as exc:
+        # Keep the public response generic so authentication internals
+        # and credentials are not exposed to the browser.
+        print(
+            f"[AUTH LOGIN ERROR] "
+            f"{type(exc).__name__}: {exc}"
+        )
+
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password.",

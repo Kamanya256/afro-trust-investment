@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.config.supabase import supabase
-from app.middleware.auth import get_current_broker
+from app.middleware.auth import get_current_property_supplier
 from app.models.property import (
     PropertyCreateRequest,
     PropertyUpdateRequest,
@@ -23,6 +23,30 @@ def slugify(value: str) -> str:
     return value.strip("-")
 
 
+def supplier_filter(auth):
+    if auth["supplier_type"] == "broker":
+        return "broker_id", auth["supplier"]["id"]
+
+    return "owner_id", auth["supplier"]["id"]
+
+
+def apply_supplier_to_property(data, auth):
+    user_id = str(auth["user"].id)
+
+    data["submitted_by"] = user_id
+
+    if auth["supplier_type"] == "broker":
+        data["listing_source"] = "broker"
+        data["broker_id"] = auth["supplier"]["id"]
+        data["owner_id"] = None
+    else:
+        data["listing_source"] = "property_owner"
+        data["owner_id"] = auth["supplier"]["id"]
+        data["broker_id"] = None
+
+    return data
+
+
 @router.get("/categories")
 def categories():
     try:
@@ -36,7 +60,7 @@ def categories():
 
         return {
             "success": True,
-            "data": result.data,
+            "data": result.data or [],
         }
 
     except Exception as exc:
@@ -45,6 +69,29 @@ def categories():
             detail=str(exc),
         )
 
+
+@router.get("/categories/{category_id}/subtypes")
+def category_subtypes(category_id: int):
+    try:
+        result = (
+            supabase.table("property_subtypes")
+            .select("id,category_id,name,slug")
+            .eq("category_id", category_id)
+            .eq("is_active", True)
+            .order("name")
+            .execute()
+        )
+
+        return {
+            "success": True,
+            "data": result.data or [],
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=str(exc),
+        )
 
 
 @router.get("/purposes")
@@ -64,7 +111,38 @@ def purposes():
         }
 
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(
+            status_code=500,
+            detail=str(exc),
+        )
+
+
+@router.get("/mine")
+def my_properties(
+    auth=Depends(get_current_property_supplier),
+):
+    column, supplier_id = supplier_filter(auth)
+
+    try:
+        result = (
+            supabase.table("properties")
+            .select("*")
+            .eq(column, supplier_id)
+            .order("created_at", desc=True)
+            .execute()
+        )
+
+        return {
+            "success": True,
+            "supplier_type": auth["supplier_type"],
+            "data": result.data or [],
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=str(exc),
+        )
 
 
 @router.get("")
@@ -84,7 +162,7 @@ def list_properties(
 
         return {
             "success": True,
-            "data": result.data,
+            "data": result.data or [],
         }
 
     except Exception as exc:
@@ -97,20 +175,17 @@ def list_properties(
 @router.post("", status_code=201)
 def create_property(
     payload: PropertyCreateRequest,
-    auth=Depends(get_current_broker),
+    auth=Depends(get_current_property_supplier),
 ):
-    broker = auth["broker"]
-
     try:
         data = payload.model_dump(
             exclude_none=True,
             mode="json",
         )
 
-        data["broker_id"] = broker["id"]
-        data["slug"] = slugify(payload.title)
+        data = apply_supplier_to_property(data, auth)
 
-        # New listings always enter moderation.
+        data["slug"] = slugify(payload.title)
         data["status"] = "available"
         data["verification_status"] = "pending"
         data["is_published"] = False
@@ -132,8 +207,9 @@ def create_property(
             "success": True,
             "message": (
                 "Property created and submitted "
-                "for approval."
+                "for Afro Trust approval."
             ),
+            "supplier_type": auth["supplier_type"],
             "data": result.data[0],
         }
 
@@ -147,47 +223,20 @@ def create_property(
         )
 
 
-@router.get("/mine")
-def my_properties(
-    auth=Depends(get_current_broker),
-):
-    broker = auth["broker"]
-
-    try:
-        result = (
-            supabase.table("properties")
-            .select("*")
-            .eq("broker_id", broker["id"])
-            .order("created_at", desc=True)
-            .execute()
-        )
-
-        return {
-            "success": True,
-            "data": result.data,
-        }
-
-    except Exception as exc:
-        raise HTTPException(
-            status_code=500,
-            detail=str(exc),
-        )
-
-
 @router.patch("/{property_id}")
 def update_property(
     property_id: UUID,
     payload: PropertyUpdateRequest,
-    auth=Depends(get_current_broker),
+    auth=Depends(get_current_property_supplier),
 ):
-    broker = auth["broker"]
+    column, supplier_id = supplier_filter(auth)
 
     try:
         existing = (
             supabase.table("properties")
-            .select("id,broker_id")
+            .select("id,broker_id,owner_id,listing_source")
             .eq("id", str(property_id))
-            .eq("broker_id", broker["id"])
+            .eq(column, supplier_id)
             .limit(1)
             .execute()
         )
@@ -213,7 +262,6 @@ def update_property(
         if "title" in changes:
             changes["slug"] = slugify(changes["title"])
 
-        # Editing requires the listing to be reviewed again.
         changes["verification_status"] = "pending"
         changes["is_published"] = False
 
@@ -221,7 +269,7 @@ def update_property(
             supabase.table("properties")
             .update(changes)
             .eq("id", str(property_id))
-            .eq("broker_id", broker["id"])
+            .eq(column, supplier_id)
             .execute()
         )
 

@@ -4,6 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routes.auth import router as auth_router
 from app.routes.broker import router as broker_router
 from app.routes.properties import router as properties_router
+from app.routes.locations import router as locations_router
+from app.routes.media import router as media_router
 from app.routes.supabase_test import router as supabase_router
 
 
@@ -43,4 +45,6 @@ def health_check():
 app.include_router(auth_router)
 app.include_router(broker_router)
 app.include_router(properties_router)
+app.include_router(locations_router)
+app.include_router(media_router)
 app.include_router(supabase_router)

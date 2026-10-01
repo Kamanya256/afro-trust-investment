@@ -1,98 +1,378 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Building2,
   CheckCircle2,
+  ImagePlus,
+  Loader2,
+  MapPin,
+  Star,
+  Trash2,
+  Upload,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+
 import Header from "../components/Header";
+import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
+
 
 const initialForm = {
   title: "",
   description: "",
+
   category_id: "",
+  subtype_id: "",
   purpose_id: "",
+
   price: "",
   currency: "UGX",
-  country_id: 1,
+
+  country_id: "1",
+  district_id: "",
+  city_id: "",
+  area_id: "",
+
+  neighborhood: "",
   address_text: "",
+  landmark: "",
+  postal_code: "",
+
   bedrooms: "",
   bathrooms: "",
   toilets: "",
   parking_spaces: "",
+
   land_size: "",
   land_unit: "decimals",
+
   building_size: "",
   building_unit: "sqm",
+
   furnished: false,
+
   whatsapp_number: "",
   phone_number: "",
 };
 
+
+function nullableNumber(value) {
+  return value === "" ? null : Number(value);
+}
+
+
 export default function AddPropertyPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [form, setForm] = useState(initialForm);
+
   const [categories, setCategories] = useState([]);
+  const [subtypes, setSubtypes] = useState([]);
   const [purposes, setPurposes] = useState([]);
-  const [error, setError] = useState("");
+
+  const [countries, setCountries] = useState([]);
+  const [districts, setDistricts] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [areas, setAreas] = useState([]);
+
+  const [createdProperty, setCreatedProperty] = useState(null);
+  const [images, setImages] = useState([]);
+
+  const [loadingMetadata, setLoadingMetadata] =
+    useState(true);
+
   const [submitting, setSubmitting] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+
+  const selectedCategory = useMemo(
+    () =>
+      categories.find(
+        (item) => String(item.id) === String(form.category_id)
+      ),
+    [categories, form.category_id]
+  );
+
+  const categorySlug = selectedCategory?.slug || "";
+
+  const isLand =
+    categorySlug === "land";
+
+  const showResidentialFields =
+    ["house", "apartment", "holiday-property"].includes(
+      categorySlug
+    );
+
 
   useEffect(() => {
-    async function loadMetadata() {
+    async function loadInitialMetadata() {
+      setLoadingMetadata(true);
+
       try {
-        const [categoryResult, purposeResult] =
-          await Promise.all([
-            api.categories(),
-            api.purposes(),
-          ]);
+        const [
+          categoryResult,
+          purposeResult,
+          countryResult,
+        ] = await Promise.all([
+          api.categories(),
+          api.purposes(),
+          api.countries(),
+        ]);
 
         setCategories(categoryResult.data || []);
         setPurposes(purposeResult.data || []);
+        setCountries(countryResult.data || []);
+
+        const countryId =
+          form.country_id ||
+          countryResult.data?.[0]?.id;
+
+        if (countryId) {
+          const districtResult =
+            await api.districts(countryId);
+
+          setDistricts(districtResult.data || []);
+        }
       } catch (err) {
         setError(err.message);
+      } finally {
+        setLoadingMetadata(false);
       }
     }
 
-    loadMetadata();
+    loadInitialMetadata();
   }, []);
 
-  function change(event) {
-    const { name, value, type, checked } = event.target;
 
-    setForm({
-      ...form,
-      [name]: type === "checkbox" ? checked : value,
-    });
-  }
+  async function changeCategory(event) {
+    const value = event.target.value;
 
-  function nullableNumber(value) {
-    return value === "" ? null : Number(value);
-  }
+    setForm((current) => ({
+      ...current,
+      category_id: value,
+      subtype_id: "",
+    }));
 
-  async function submit(event) {
-    event.preventDefault();
-    setError("");
-    setSubmitting(true);
+    setSubtypes([]);
 
-    const payload = {
-      ...form,
-      category_id: Number(form.category_id),
-      purpose_id: Number(form.purpose_id),
-      price: Number(form.price),
-      country_id: Number(form.country_id),
-      bedrooms: nullableNumber(form.bedrooms),
-      bathrooms: nullableNumber(form.bathrooms),
-      toilets: nullableNumber(form.toilets),
-      parking_spaces: nullableNumber(form.parking_spaces),
-      land_size: nullableNumber(form.land_size),
-      building_size: nullableNumber(form.building_size),
-    };
+    if (!value) return;
 
     try {
-      await api.createProperty(payload);
-      navigate("/broker/dashboard");
+      const result = await api.propertySubtypes(value);
+      setSubtypes(result.data || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+
+  async function changeCountry(event) {
+    const value = event.target.value;
+
+    setForm((current) => ({
+      ...current,
+      country_id: value,
+      district_id: "",
+      city_id: "",
+      area_id: "",
+    }));
+
+    setDistricts([]);
+    setCities([]);
+    setAreas([]);
+
+    if (!value) return;
+
+    try {
+      const result = await api.districts(value);
+      setDistricts(result.data || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+
+  async function changeDistrict(event) {
+    const value = event.target.value;
+
+    setForm((current) => ({
+      ...current,
+      district_id: value,
+      city_id: "",
+      area_id: "",
+    }));
+
+    setCities([]);
+    setAreas([]);
+
+    if (!value) return;
+
+    try {
+      const result = await api.cities(value);
+      setCities(result.data || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+
+  async function changeCity(event) {
+    const value = event.target.value;
+
+    setForm((current) => ({
+      ...current,
+      city_id: value,
+      area_id: "",
+    }));
+
+    setAreas([]);
+
+    if (!value) return;
+
+    try {
+      const result = await api.areas(value);
+      setAreas(result.data || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+
+  function change(event) {
+    const {
+      name,
+      value,
+      type,
+      checked,
+    } = event.target;
+
+    setForm((current) => ({
+      ...current,
+      [name]:
+        type === "checkbox"
+          ? checked
+          : value,
+    }));
+  }
+
+
+  function buildPayload() {
+    return {
+      title: form.title.trim(),
+      description:
+        form.description.trim() || null,
+
+      category_id: Number(form.category_id),
+      subtype_id:
+        nullableNumber(form.subtype_id),
+      purpose_id: Number(form.purpose_id),
+
+      price: Number(form.price),
+      currency: form.currency,
+
+      country_id: Number(form.country_id),
+      district_id:
+        nullableNumber(form.district_id),
+      city_id:
+        nullableNumber(form.city_id),
+      area_id:
+        nullableNumber(form.area_id),
+
+      neighborhood:
+        form.neighborhood.trim() || null,
+      address_text:
+        form.address_text.trim() || null,
+      landmark:
+        form.landmark.trim() || null,
+      postal_code:
+        form.postal_code.trim() || null,
+
+      bedrooms: showResidentialFields
+        ? nullableNumber(form.bedrooms)
+        : null,
+
+      bathrooms: showResidentialFields
+        ? nullableNumber(form.bathrooms)
+        : null,
+
+      toilets: showResidentialFields
+        ? nullableNumber(form.toilets)
+        : null,
+
+      parking_spaces:
+        nullableNumber(form.parking_spaces),
+
+      land_size:
+        nullableNumber(form.land_size),
+
+      land_unit:
+        form.land_size
+          ? form.land_unit
+          : null,
+
+      building_size:
+        isLand
+          ? null
+          : nullableNumber(form.building_size),
+
+      building_unit:
+        !isLand && form.building_size
+          ? form.building_unit
+          : null,
+
+      furnished:
+        showResidentialFields
+          ? form.furnished
+          : false,
+
+      whatsapp_number:
+        form.whatsapp_number.trim() || null,
+
+      phone_number:
+        form.phone_number.trim() || null,
+    };
+  }
+
+
+  async function submitProperty(event) {
+    event.preventDefault();
+
+    setError("");
+    setSuccess("");
+
+    if (
+      !form.category_id ||
+      !form.purpose_id ||
+      !form.title ||
+      !form.price
+    ) {
+      setError(
+        "Please complete the required property information."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const result = await api.createProperty(
+        buildPayload()
+      );
+
+      setCreatedProperty(result.data);
+
+      setSuccess(
+        "Property details saved. You can now upload property photos."
+      );
+
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth",
+      });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -100,252 +380,796 @@ export default function AddPropertyPage() {
     }
   }
 
+
+  async function uploadImages(event) {
+    const files = Array.from(event.target.files || []);
+
+    event.target.value = "";
+
+    if (!createdProperty?.id || !files.length) {
+      return;
+    }
+
+    setError("");
+    setSuccess("");
+    setUploading(true);
+
+    try {
+      const uploaded = [];
+
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) {
+          throw new Error(
+            `${file.name} is not an image file.`
+          );
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+          throw new Error(
+            `${file.name} is larger than 10 MB.`
+          );
+        }
+
+        const result =
+          await api.uploadPropertyImage(
+            createdProperty.id,
+            file
+          );
+
+        uploaded.push(result.data);
+      }
+
+      setImages((current) => [
+        ...current,
+        ...uploaded,
+      ]);
+
+      setSuccess(
+        `${uploaded.length} photo${
+          uploaded.length === 1 ? "" : "s"
+        } uploaded successfully.`
+      );
+    } catch (err) {
+      setError(err.message);
+
+      try {
+        const result =
+          await api.propertyImages(
+            createdProperty.id
+          );
+
+        setImages(result.data || []);
+      } catch {
+        // Keep existing state if refresh also fails.
+      }
+    } finally {
+      setUploading(false);
+    }
+  }
+
+
+  async function setCover(imageId) {
+    if (!createdProperty?.id) return;
+
+    setError("");
+
+    try {
+      await api.setPropertyCover(
+        createdProperty.id,
+        imageId
+      );
+
+      setImages((current) =>
+        current.map((image) => ({
+          ...image,
+          is_cover: image.id === imageId,
+        }))
+      );
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+
+  async function deleteImage(imageId) {
+    if (!createdProperty?.id) return;
+
+    setError("");
+
+    try {
+      await api.deletePropertyImage(
+        createdProperty.id,
+        imageId
+      );
+
+      const result =
+        await api.propertyImages(
+          createdProperty.id
+        );
+
+      setImages(result.data || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+
+  const dashboardPath =
+    user?.role === "broker"
+      ? "/broker/dashboard"
+      : "/";
+
+
+  if (loadingMetadata) {
+    return (
+      <>
+        <Header />
+
+        <main className="property-form-page">
+          <div className="property-loading">
+            <Loader2
+              className="spin"
+              size={30}
+            />
+            Loading property form...
+          </div>
+        </main>
+      </>
+    );
+  }
+
+
   return (
     <>
       <Header />
 
       <main className="property-form-page">
-        <Link className="back-link" to="/broker/dashboard">
+        <Link
+          className="back-link"
+          to={dashboardPath}
+        >
           <ArrowLeft size={17} />
-          Broker dashboard
+          Back to dashboard
         </Link>
 
         <div className="property-form-heading">
-          <span className="kicker">NEW PROPERTY</span>
-          <h1>List a property.</h1>
+          <span className="kicker">
+            LIST PROPERTY
+          </span>
+
+          <h1>
+            {createdProperty
+              ? "Add property photos."
+              : "Tell us about the property."}
+          </h1>
+
           <p>
-            Add accurate information. Your listing will remain
-            pending until it is reviewed and approved.
+            Properties submitted by brokers and owners
+            remain private until reviewed and approved
+            by Afro Trust Investments.
           </p>
         </div>
 
-        <form className="property-form" onSubmit={submit}>
-          {error && <div className="form-error">{error}</div>}
+        {error && (
+          <div className="form-error">
+            {error}
+          </div>
+        )}
 
-          <section>
+        {success && (
+          <div className="form-success">
+            <CheckCircle2 size={19} />
+            {success}
+          </div>
+        )}
+
+        {!createdProperty && (
+          <form
+            className="property-form"
+            onSubmit={submitProperty}
+          >
+            <section>
+              <div className="form-section-title">
+                <Building2 />
+                <div>
+                  <h2>
+                    Classification
+                  </h2>
+                  <p>
+                    What type of property are
+                    you listing?
+                  </p>
+                </div>
+              </div>
+
+              <div className="form-grid">
+                <label>
+                  Purpose *
+                  <select
+                    name="purpose_id"
+                    value={form.purpose_id}
+                    onChange={change}
+                    required
+                  >
+                    <option value="">
+                      Select purpose
+                    </option>
+
+                    {purposes.map((item) => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label>
+                  Category *
+                  <select
+                    name="category_id"
+                    value={form.category_id}
+                    onChange={changeCategory}
+                    required
+                  >
+                    <option value="">
+                      Select category
+                    </option>
+
+                    {categories.map((item) => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label>
+                  Property type
+                  <select
+                    name="subtype_id"
+                    value={form.subtype_id}
+                    onChange={change}
+                    disabled={!form.category_id}
+                  >
+                    <option value="">
+                      {form.category_id
+                        ? "Select property type"
+                        : "Choose category first"}
+                    </option>
+
+                    {subtypes.map((item) => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            </section>
+
+
+            <section>
+              <div className="form-section-title">
+                <Building2 />
+                <div>
+                  <h2>Property information</h2>
+                  <p>
+                    Give customers clear and
+                    accurate information.
+                  </p>
+                </div>
+              </div>
+
+              <div className="form-grid">
+                <label className="full">
+                  Property title *
+                  <input
+                    name="title"
+                    value={form.title}
+                    onChange={change}
+                    placeholder="e.g. Modern 4 bedroom bungalow"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Price *
+                  <input
+                    type="number"
+                    name="price"
+                    value={form.price}
+                    onChange={change}
+                    min="1"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Currency
+                  <select
+                    name="currency"
+                    value={form.currency}
+                    onChange={change}
+                  >
+                    <option value="UGX">
+                      UGX
+                    </option>
+                    <option value="USD">
+                      USD
+                    </option>
+                  </select>
+                </label>
+
+                {showResidentialFields && (
+                  <>
+                    <label>
+                      Bedrooms
+                      <input
+                        type="number"
+                        name="bedrooms"
+                        value={form.bedrooms}
+                        onChange={change}
+                        min="0"
+                      />
+                    </label>
+
+                    <label>
+                      Bathrooms
+                      <input
+                        type="number"
+                        name="bathrooms"
+                        value={form.bathrooms}
+                        onChange={change}
+                        min="0"
+                      />
+                    </label>
+
+                    <label>
+                      Toilets
+                      <input
+                        type="number"
+                        name="toilets"
+                        value={form.toilets}
+                        onChange={change}
+                        min="0"
+                      />
+                    </label>
+                  </>
+                )}
+
+                <label>
+                  Parking spaces
+                  <input
+                    type="number"
+                    name="parking_spaces"
+                    value={form.parking_spaces}
+                    onChange={change}
+                    min="0"
+                  />
+                </label>
+
+                <label>
+                  Land size
+                  <input
+                    type="number"
+                    name="land_size"
+                    value={form.land_size}
+                    onChange={change}
+                    min="0"
+                    step="any"
+                  />
+                </label>
+
+                <label>
+                  Land unit
+                  <select
+                    name="land_unit"
+                    value={form.land_unit}
+                    onChange={change}
+                  >
+                    <option value="decimals">
+                      Decimals
+                    </option>
+                    <option value="acres">
+                      Acres
+                    </option>
+                    <option value="sqm">
+                      Square metres
+                    </option>
+                  </select>
+                </label>
+
+                {!isLand && (
+                  <>
+                    <label>
+                      Building size
+                      <input
+                        type="number"
+                        name="building_size"
+                        value={form.building_size}
+                        onChange={change}
+                        min="0"
+                        step="any"
+                      />
+                    </label>
+
+                    <label>
+                      Building unit
+                      <select
+                        name="building_unit"
+                        value={form.building_unit}
+                        onChange={change}
+                      >
+                        <option value="sqm">
+                          Square metres
+                        </option>
+                        <option value="sqft">
+                          Square feet
+                        </option>
+                      </select>
+                    </label>
+                  </>
+                )}
+
+                {showResidentialFields && (
+                  <label className="checkbox-row full">
+                    <input
+                      type="checkbox"
+                      name="furnished"
+                      checked={form.furnished}
+                      onChange={change}
+                    />
+                    Property is furnished
+                  </label>
+                )}
+
+                <label className="full">
+                  Description
+                  <textarea
+                    name="description"
+                    value={form.description}
+                    onChange={change}
+                    rows="6"
+                    placeholder="Describe the property, condition, access, utilities and important features..."
+                  />
+                </label>
+              </div>
+            </section>
+
+
+            <section>
+              <div className="form-section-title">
+                <MapPin />
+                <div>
+                  <h2>Location</h2>
+                  <p>
+                    Location information helps
+                    customers find nearby property.
+                  </p>
+                </div>
+              </div>
+
+              <div className="form-grid">
+                <label>
+                  Country *
+                  <select
+                    name="country_id"
+                    value={form.country_id}
+                    onChange={changeCountry}
+                    required
+                  >
+                    {countries.map((item) => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label>
+                  District
+                  <select
+                    name="district_id"
+                    value={form.district_id}
+                    onChange={changeDistrict}
+                  >
+                    <option value="">
+                      Select district
+                    </option>
+
+                    {districts.map((item) => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label>
+                  City / Town
+                  <select
+                    name="city_id"
+                    value={form.city_id}
+                    onChange={changeCity}
+                    disabled={!form.district_id}
+                  >
+                    <option value="">
+                      Select city / town
+                    </option>
+
+                    {cities.map((item) => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label>
+                  Area
+                  <select
+                    name="area_id"
+                    value={form.area_id}
+                    onChange={change}
+                    disabled={!form.city_id}
+                  >
+                    <option value="">
+                      Select area
+                    </option>
+
+                    {areas.map((item) => (
+                      <option
+                        key={item.id}
+                        value={item.id}
+                      >
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label>
+                  Neighborhood / Zone
+                  <input
+                    name="neighborhood"
+                    value={form.neighborhood}
+                    onChange={change}
+                    placeholder="e.g. Kayirira Zone"
+                  />
+                </label>
+
+                <label>
+                  Landmark
+                  <input
+                    name="landmark"
+                    value={form.landmark}
+                    onChange={change}
+                    placeholder="e.g. Near Akright Stage"
+                  />
+                </label>
+
+                <label className="full">
+                  Property address
+                  <input
+                    name="address_text"
+                    value={form.address_text}
+                    onChange={change}
+                    placeholder="Road, village, estate or other useful address"
+                  />
+                </label>
+              </div>
+            </section>
+
+
+            <section>
+              <div className="form-section-title">
+                <Building2 />
+                <div>
+                  <h2>Contact information</h2>
+                  <p>
+                    These supplier details remain
+                    available to Afro Trust for
+                    managing the listing.
+                  </p>
+                </div>
+              </div>
+
+              <div className="form-grid">
+                <label>
+                  Phone number
+                  <input
+                    name="phone_number"
+                    value={form.phone_number}
+                    onChange={change}
+                    placeholder="07..."
+                  />
+                </label>
+
+                <label>
+                  WhatsApp number
+                  <input
+                    name="whatsapp_number"
+                    value={form.whatsapp_number}
+                    onChange={change}
+                    placeholder="07..."
+                  />
+                </label>
+              </div>
+            </section>
+
+
+            <div className="submission-note">
+              <CheckCircle2 />
+
+              <p>
+                Saving creates a private pending
+                listing. You will add photographs
+                next. Afro Trust must approve the
+                listing before customers can see it.
+              </p>
+            </div>
+
+            <button
+              className="primary form-submit"
+              disabled={submitting}
+            >
+              {submitting ? (
+                <>
+                  <Loader2
+                    size={18}
+                    className="spin"
+                  />
+                  Saving property...
+                </>
+              ) : (
+                "Save property & continue to photos"
+              )}
+            </button>
+          </form>
+        )}
+
+
+        {createdProperty && (
+          <section className="property-media-panel">
             <div className="form-section-title">
-              <Building2 />
+              <ImagePlus />
               <div>
-                <h2>Property information</h2>
-                <p>Tell buyers or tenants what is available.</p>
+                <h2>Property photos</h2>
+                <p>
+                  Upload clear photographs. The first
+                  photograph becomes the cover image
+                  automatically.
+                </p>
               </div>
             </div>
 
-            <div className="form-grid">
-              <label className="full">
-                Property title
-                <input
-                  name="title"
-                  value={form.title}
-                  onChange={change}
-                  placeholder="e.g. Modern 4 bedroom home"
-                  required
+            <label className="property-upload-box">
+              <Upload size={34} />
+
+              <strong>
+                {uploading
+                  ? "Uploading photos..."
+                  : "Choose property photos"}
+              </strong>
+
+              <span>
+                JPG, PNG or WebP • maximum 10 MB each
+              </span>
+
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                disabled={uploading}
+                onChange={uploadImages}
+              />
+            </label>
+
+            {uploading && (
+              <div className="upload-progress-message">
+                <Loader2
+                  className="spin"
+                  size={20}
                 />
-              </label>
+                Uploading to Afro Trust property media...
+              </div>
+            )}
 
-              <label>
-                Category
-                <select
-                  name="category_id"
-                  value={form.category_id}
-                  onChange={change}
-                  required
-                >
-                  <option value="">Select category</option>
+            {!!images.length && (
+              <div className="property-image-grid">
+                {images.map((image) => (
+                  <article
+                    className="property-image-card"
+                    key={image.id}
+                  >
+                    <div className="property-image-preview">
+                      <img
+                        src={image.image_url}
+                        alt={
+                          image.alt_text ||
+                          "Property"
+                        }
+                      />
 
-                  {categories.map((category) => (
-                    <option
-                      key={category.id}
-                      value={category.id}
-                    >
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                      {image.is_cover && (
+                        <span className="cover-badge">
+                          <Star size={14} />
+                          Cover
+                        </span>
+                      )}
+                    </div>
 
-              <label>
-                Purpose
-                <select
-                  name="purpose_id"
-                  value={form.purpose_id}
-                  onChange={change}
-                  required
-                >
-                  <option value="">Select purpose</option>
+                    <div className="property-image-actions">
+                      {!image.is_cover && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCover(image.id)
+                          }
+                        >
+                          <Star size={16} />
+                          Make cover
+                        </button>
+                      )}
 
-                  {purposes.map((purpose) => (
-                    <option
-                      key={purpose.id}
-                      value={purpose.id}
-                    >
-                      {purpose.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                      <button
+                        type="button"
+                        className="danger-action"
+                        onClick={() =>
+                          deleteImage(image.id)
+                        }
+                      >
+                        <Trash2 size={16} />
+                        Delete
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
 
-              <label>
-                Price
-                <input
-                  type="number"
-                  name="price"
-                  value={form.price}
-                  onChange={change}
-                  min="1"
-                  required
-                />
-              </label>
+            <div className="submission-note">
+              <CheckCircle2 />
 
-              <label>
-                Currency
-                <select
-                  name="currency"
-                  value={form.currency}
-                  onChange={change}
-                >
-                  <option value="UGX">UGX</option>
-                  <option value="USD">USD</option>
-                </select>
-              </label>
-
-              <label className="full">
-                Location / address
-                <input
-                  name="address_text"
-                  value={form.address_text}
-                  onChange={change}
-                  placeholder="e.g. Bwebajja, Wakiso"
-                />
-              </label>
-
-              <label>
-                Bedrooms
-                <input
-                  type="number"
-                  name="bedrooms"
-                  value={form.bedrooms}
-                  onChange={change}
-                  min="0"
-                />
-              </label>
-
-              <label>
-                Bathrooms
-                <input
-                  type="number"
-                  name="bathrooms"
-                  value={form.bathrooms}
-                  onChange={change}
-                  min="0"
-                />
-              </label>
-
-              <label>
-                Toilets
-                <input
-                  type="number"
-                  name="toilets"
-                  value={form.toilets}
-                  onChange={change}
-                  min="0"
-                />
-              </label>
-
-              <label>
-                Parking spaces
-                <input
-                  type="number"
-                  name="parking_spaces"
-                  value={form.parking_spaces}
-                  onChange={change}
-                  min="0"
-                />
-              </label>
-
-              <label>
-                Land size
-                <input
-                  type="number"
-                  name="land_size"
-                  value={form.land_size}
-                  onChange={change}
-                  min="0"
-                  step="any"
-                />
-              </label>
-
-              <label>
-                Land unit
-                <select
-                  name="land_unit"
-                  value={form.land_unit}
-                  onChange={change}
-                >
-                  <option value="decimals">Decimals</option>
-                  <option value="acres">Acres</option>
-                  <option value="sqm">Square metres</option>
-                </select>
-              </label>
-
-              <label className="full">
-                Description
-                <textarea
-                  name="description"
-                  value={form.description}
-                  onChange={change}
-                  rows="6"
-                  placeholder="Describe the property..."
-                />
-              </label>
-
-              <label>
-                Phone number
-                <input
-                  name="phone_number"
-                  value={form.phone_number}
-                  onChange={change}
-                />
-              </label>
-
-              <label>
-                WhatsApp number
-                <input
-                  name="whatsapp_number"
-                  value={form.whatsapp_number}
-                  onChange={change}
-                />
-              </label>
-
-              <label className="checkbox-row full">
-                <input
-                  type="checkbox"
-                  name="furnished"
-                  checked={form.furnished}
-                  onChange={change}
-                />
-                Property is furnished
-              </label>
+              <p>
+                Listing ID:{" "}
+                <strong>
+                  {createdProperty.id}
+                </strong>
+                . It remains pending until Afro Trust
+                reviews and approves it.
+              </p>
             </div>
+
+            <button
+              type="button"
+              className="primary form-submit"
+              onClick={() =>
+                navigate(dashboardPath)
+              }
+            >
+              Finish listing
+            </button>
           </section>
-
-          <div className="submission-note">
-            <CheckCircle2 />
-            <p>
-              New properties are submitted as pending and are
-              not published publicly until approved.
-            </p>
-          </div>
-
-          <button
-            className="primary form-submit"
-            disabled={submitting}
-          >
-            {submitting
-              ? "Submitting property..."
-              : "Submit property for approval"}
-          </button>
-        </form>
+        )}
       </main>
     </>
   );

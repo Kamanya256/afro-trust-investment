@@ -1,7 +1,10 @@
 from decimal import Decimal
 from typing import Optional
 
-from pydantic import BaseModel, Field
+try:
+    from pydantic import BaseModel, Field
+except ImportError:  # pragma: no cover
+    from pydantic.v1 import BaseModel, Field
 
 
 class PropertyCreateRequest(BaseModel):

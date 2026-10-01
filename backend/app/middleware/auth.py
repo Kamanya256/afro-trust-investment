@@ -49,10 +49,56 @@ def get_current_user(
         )
 
 
+def get_user_profile(user_id: str):
+    try:
+        result = (
+            supabase.table("profiles")
+            .select(
+                "id,full_name,phone,whatsapp_number,"
+                "role,is_active"
+            )
+            .eq("id", user_id)
+            .limit(1)
+            .execute()
+        )
+
+        if not result.data:
+            raise HTTPException(
+                status_code=403,
+                detail="Account profile was not found.",
+            )
+
+        profile = result.data[0]
+
+        if not profile.get("is_active", True):
+            raise HTTPException(
+                status_code=403,
+                detail="This account is inactive.",
+            )
+
+        return profile
+
+    except HTTPException:
+        raise
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not load account profile: {exc}",
+        )
+
+
 def get_current_broker(
     authorization: str | None = Header(default=None),
 ):
     user = get_current_user(authorization)
+    profile = get_user_profile(str(user.id))
+
+    if profile["role"] != "broker":
+        raise HTTPException(
+            status_code=403,
+            detail="This account is not registered as a broker.",
+        )
 
     try:
         result = (
@@ -66,11 +112,12 @@ def get_current_broker(
         if not result.data:
             raise HTTPException(
                 status_code=403,
-                detail="This account is not registered as a broker.",
+                detail="Broker profile was not found.",
             )
 
         return {
             "user": user,
+            "profile": profile,
             "broker": result.data[0],
         }
 
@@ -82,3 +129,99 @@ def get_current_broker(
             status_code=500,
             detail=f"Could not load broker account: {exc}",
         )
+
+
+def get_current_property_supplier(
+    authorization: str | None = Header(default=None),
+):
+    """
+    Authenticate a user who is allowed to submit properties.
+
+    Supported supplier roles:
+      - broker
+      - property_owner
+
+    Customers cannot submit properties.
+    """
+
+    user = get_current_user(authorization)
+    user_id = str(user.id)
+    profile = get_user_profile(user_id)
+
+    role = profile["role"]
+
+    if role == "broker":
+        try:
+            result = (
+                supabase.table("brokers")
+                .select("*")
+                .eq("user_id", user_id)
+                .limit(1)
+                .execute()
+            )
+
+            if not result.data:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Broker profile was not found.",
+                )
+
+            return {
+                "user": user,
+                "profile": profile,
+                "supplier_type": "broker",
+                "supplier": result.data[0],
+                "broker": result.data[0],
+                "owner": None,
+            }
+
+        except HTTPException:
+            raise
+
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Could not load broker account: {exc}",
+            )
+
+    if role == "property_owner":
+        try:
+            result = (
+                supabase.table("property_owners")
+                .select("*")
+                .eq("user_id", user_id)
+                .limit(1)
+                .execute()
+            )
+
+            if not result.data:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Property-owner profile was not found.",
+                )
+
+            return {
+                "user": user,
+                "profile": profile,
+                "supplier_type": "property_owner",
+                "supplier": result.data[0],
+                "broker": None,
+                "owner": result.data[0],
+            }
+
+        except HTTPException:
+            raise
+
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Could not load property-owner account: {exc}",
+            )
+
+    raise HTTPException(
+        status_code=403,
+        detail=(
+            "Only registered property brokers and property owners "
+            "can submit properties."
+        ),
+    )

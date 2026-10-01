@@ -620,3 +620,176 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   PROPERTY LISTING - LOCATION & MEDIA
+   ========================================= */
+
+.form-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #eef8f1;
+  color: #175b32;
+  font-weight: 700;
+}
+
+.property-loading {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 700;
+  color: #082d67;
+}
+
+.spin {
+  animation: afro-spin 0.8s linear infinite;
+}
+
+@keyframes afro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.property-media-panel {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 10px 35px rgba(6, 29, 67, 0.08);
+}
+
+.property-upload-box {
+  min-height: 190px;
+  border: 2px dashed rgba(8, 45, 103, 0.24);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+  color: #082d67;
+  transition: 0.2s ease;
+}
+
+.property-upload-box:hover {
+  border-color: #ff8a00;
+  background: #fffaf4;
+}
+
+.property-upload-box strong {
+  font-size: 1.05rem;
+}
+
+.property-upload-box span {
+  color: #667085;
+  font-size: 0.9rem;
+}
+
+.property-upload-box input {
+  display: none;
+}
+
+.upload-progress-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: #082d67;
+  font-weight: 700;
+}
+
+.property-image-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.property-image-card {
+  overflow: hidden;
+  border: 1px solid #e6eaf0;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.property-image-preview {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eef1f5;
+}
+
+.property-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #ff8a00;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.property-image-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+.property-image-actions button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  border: 1px solid #d9dee7;
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+  color: #082d67;
+  font-weight: 700;
+}
+
+.property-image-actions button:hover {
+  border-color: #082d67;
+}
+
+.property-image-actions .danger-action {
+  color: #b42318;
+}
+
+@media (max-width: 650px) {
+  .property-media-panel {
+    padding: 18px;
+  }
+
+  .property-image-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-image-actions {
+    flex-direction: column;
+  }
+}
