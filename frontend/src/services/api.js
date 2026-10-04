@@ -173,6 +173,510 @@ export const api = {
       body: JSON.stringify(payload),
     });
   },
+
+  createAdminProperty(payload) {
+    return request("/api/admin/properties", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  adminDashboard() {
+    return request("/api/admin/dashboard");
+  },
+
+  adminProperties(status = "") {
+    const query = status
+      ? `?verification_status=${encodeURIComponent(status)}`
+      : "";
+
+    return request(`/api/admin/properties${query}`);
+  },
+
+  adminProperty(id) {
+    return request(`/api/admin/properties/${id}`);
+  },
+
+  approveProperty(id, payload = {}) {
+    return request(`/api/admin/properties/${id}/approve`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  rejectProperty(id, payload) {
+    return request(`/api/admin/properties/${id}/reject`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  returnProperty(id, payload) {
+    return request(`/api/admin/properties/${id}/return`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  unpublishProperty(id, payload = {}) {
+    return request(`/api/admin/properties/${id}/unpublish`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  featureProperty(id, payload = {}) {
+    return request(`/api/admin/properties/${id}/feature`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  unfeatureProperty(id, payload = {}) {
+    return request(`/api/admin/properties/${id}/unfeature`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+
+  // =========================================================
+  // ADMIN - BROKER MANAGEMENT
+  // =========================================================
+
+  adminBrokers(status = "") {
+    const query = status
+      ? `?verification_status=${encodeURIComponent(status)}`
+      : "";
+
+    return request(`/api/admin/brokers${query}`);
+  },
+
+  adminBroker(id) {
+    return request(`/api/admin/brokers/${id}`);
+  },
+
+  verifyBroker(id, payload = {}) {
+    return request(`/api/admin/brokers/${id}/verify`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  rejectBroker(id, payload) {
+    return request(`/api/admin/brokers/${id}/reject`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  returnBroker(id, payload) {
+    return request(`/api/admin/brokers/${id}/return`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  suspendBroker(id, payload) {
+    return request(`/api/admin/brokers/${id}/suspend`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  reactivateBroker(id, payload = {}) {
+    return request(`/api/admin/brokers/${id}/reactivate`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  featureBroker(id, payload = {}) {
+    return request(`/api/admin/brokers/${id}/feature`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  unfeatureBroker(id, payload = {}) {
+    return request(`/api/admin/brokers/${id}/unfeature`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+
+  // =========================================================
+  // ADMIN - PROPERTY OWNERS
+  // =========================================================
+
+  adminPropertyOwners(status = "") {
+    const query = status
+      ? `?verification_status=${encodeURIComponent(status)}`
+      : "";
+
+    return request(`/api/admin/property-owners${query}`);
+  },
+
+  adminPropertyOwner(id) {
+    return request(`/api/admin/property-owners/${id}`);
+  },
+
+  verifyPropertyOwner(id, payload = {}) {
+    return request(
+      `/api/admin/property-owners/${id}/verify`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  rejectPropertyOwner(id, payload) {
+    return request(
+      `/api/admin/property-owners/${id}/reject`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  returnPropertyOwner(id, payload) {
+    return request(
+      `/api/admin/property-owners/${id}/return`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  suspendPropertyOwner(id, payload) {
+    return request(
+      `/api/admin/property-owners/${id}/suspend`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  reactivatePropertyOwner(id, payload = {}) {
+    return request(
+      `/api/admin/property-owners/${id}/reactivate`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+
+  // =========================================================
+  // ADMIN - ENQUIRIES & VIEWINGS CRM
+  // =========================================================
+
+  adminEnquiries(status = "") {
+    const query = status
+      ? `?status=${encodeURIComponent(status)}`
+      : "";
+
+    return request(`/api/admin/enquiries${query}`);
+  },
+
+  adminEnquiry(id) {
+    return request(`/api/admin/enquiries/${id}`);
+  },
+
+  updateAdminEnquiry(id, payload) {
+    return request(`/api/admin/enquiries/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  createViewingFromEnquiry(id, payload) {
+    return request(
+      `/api/admin/enquiries/${id}/create-viewing`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  adminViewings(status = "") {
+    const query = status
+      ? `?status=${encodeURIComponent(status)}`
+      : "";
+
+    return request(`/api/admin/viewings${query}`);
+  },
+
+  adminViewing(id) {
+    return request(`/api/admin/viewings/${id}`);
+  },
+
+  updateAdminViewing(id, payload) {
+    return request(`/api/admin/viewings/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+
+  // =========================================================
+  // ADMIN - DEALS & ANALYTICS
+  // =========================================================
+
+  adminDeals(status = "") {
+    const query = status
+      ? `?status=${encodeURIComponent(status)}`
+      : "";
+
+    return request(`/api/admin/deals${query}`);
+  },
+
+  adminDeal(id) {
+    return request(`/api/admin/deals/${id}`);
+  },
+
+  createAdminDeal(payload) {
+    return request("/api/admin/deals", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateAdminDeal(id, payload) {
+    return request(`/api/admin/deals/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  adminAnalytics() {
+    return request("/api/admin/analytics");
+  },
+
+
+  // =========================================================
+  // STAFF & OPERATIONS
+  // =========================================================
+
+  operationsDashboard() {
+    return request("/api/operations/dashboard");
+  },
+
+  completeStaffOnboarding() {
+    return request(
+      "/api/operations/staff/complete-onboarding",
+      {
+        method: "POST",
+      }
+    );
+  },
+
+  staffOnboardingMe() {
+    return request(
+      "/api/operations/staff/onboarding/me"
+    );
+  },
+
+  saveStaffOnboardingProfile(payload) {
+    return request(
+      "/api/operations/staff/onboarding/profile",
+      {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  staffOnboardingCompleteness() {
+    return request(
+      "/api/operations/staff/onboarding/completeness"
+    );
+  },
+
+  submitStaffOnboarding() {
+    return request(
+      "/api/operations/staff/onboarding/submit",
+      {
+        method: "POST",
+      }
+    );
+  },
+
+  staffOnboardingDocuments() {
+    return request(
+      "/api/operations/staff/onboarding/documents"
+    );
+  },
+
+  operationsMe() {
+    return request("/api/operations/me");
+  },
+
+  operationsPermissions() {
+    return request("/api/operations/permissions");
+  },
+
+  operationsStaff() {
+    return request("/api/operations/staff");
+  },
+
+  operationsStaffMember(id) {
+    return request(`/api/operations/staff/${id}`);
+  },
+
+  managementStaffDocuments(staffId) {
+    return request(
+      `/api/operations/staff/${staffId}/documents`
+    );
+  },
+
+  managementStaffDocumentView(staffId, documentId) {
+    return request(
+      `/api/operations/staff/${staffId}/documents/${documentId}/view`
+    );
+  },
+
+  verifyManagementStaffDocument(staffId, documentId) {
+    return request(
+      `/api/operations/staff/${staffId}/documents/${documentId}/verify`,
+      {
+        method: "POST",
+      }
+    );
+  },
+
+  rejectManagementStaffDocument(
+    staffId,
+    documentId,
+    notes
+  ) {
+    return request(
+      `/api/operations/staff/${staffId}/documents/${documentId}/reject`,
+      {
+        method: "POST",
+        body: JSON.stringify({ notes }),
+      }
+    );
+  },
+
+  approveStaffOnboarding(staffId, notes = "") {
+    return request(
+      `/api/operations/staff/${staffId}/approve-onboarding`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          notes: notes || null,
+        }),
+      }
+    );
+  },
+
+  rejectStaffOnboarding(staffId, notes) {
+    return request(
+      `/api/operations/staff/${staffId}/reject-onboarding`,
+      {
+        method: "POST",
+        body: JSON.stringify({ notes }),
+      }
+    );
+  },
+
+  createOperationsStaff(payload) {
+    return request("/api/operations/staff/create", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateOperationsStaff(id, payload) {
+    return request(`/api/operations/staff/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateOperationsStaffPermissions(id, permissionCodes) {
+    return request(`/api/operations/staff/${id}/permissions`, {
+      method: "PUT",
+      body: JSON.stringify({
+        permission_codes: permissionCodes,
+      }),
+    });
+  },
+
+  operationsAssignments(status = "") {
+    const query = status
+      ? `?status=${encodeURIComponent(status)}`
+      : "";
+
+    return request(`/api/operations/assignments${query}`);
+  },
+
+  createOperationsAssignment(payload) {
+    return request("/api/operations/assignments", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateOperationsAssignment(id, payload) {
+    return request(`/api/operations/assignments/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  operationsCalls() {
+    return request("/api/operations/calls");
+  },
+
+  createOperationsCall(payload) {
+    return request("/api/operations/calls", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  operationsSiteVisits() {
+    return request("/api/operations/site-visits");
+  },
+
+  createOperationsSiteVisit(payload) {
+    return request("/api/operations/site-visits", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateOperationsSiteVisit(id, payload) {
+    return request(`/api/operations/site-visits/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  operationsCoordination() {
+    return request("/api/operations/coordination");
+  },
+
+  createOperationsCoordination(payload) {
+    return request("/api/operations/coordination", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  operationsAudit() {
+    return request("/api/operations/audit");
+  },
+
 };
 
 export { API_URL };

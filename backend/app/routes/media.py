@@ -7,11 +7,17 @@ from fastapi import (
     Depends,
     File,
     HTTPException,
+    Header,
     UploadFile,
 )
 
 from app.config.supabase import supabase
-from app.middleware.auth import get_current_property_supplier
+from app.middleware.auth import (
+    get_current_admin,
+    get_current_property_supplier,
+    get_current_user,
+    get_user_profile,
+)
 
 
 router = APIRouter(
@@ -30,6 +36,28 @@ ALLOWED_TYPES = {
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
 
+def property_media_auth(
+    authorization: str | None = Header(default=None),
+):
+    user = get_current_user(authorization)
+    profile = get_user_profile(str(user.id))
+    role = profile["role"]
+
+    if role in {"admin", "super_admin"}:
+        return {
+            "mode": "admin",
+            "user": user,
+            "profile": profile,
+        }
+
+    supplier = get_current_property_supplier(authorization)
+
+    return {
+        "mode": "supplier",
+        **supplier,
+    }
+
+
 def supplier_filter(auth):
     if auth["supplier_type"] == "broker":
         return "broker_id", auth["supplier"]["id"]
@@ -38,22 +66,28 @@ def supplier_filter(auth):
 
 
 def owned_property(property_id: UUID, auth):
-    column, supplier_id = supplier_filter(auth)
-
     try:
-        result = (
+        query = (
             supabase.table("properties")
             .select("id,broker_id,owner_id,listing_source")
             .eq("id", str(property_id))
-            .eq(column, supplier_id)
-            .limit(1)
-            .execute()
         )
+
+        if auth.get("mode") == "admin":
+            query = query.eq("listing_source", "afro_trust")
+        else:
+            column, supplier_id = supplier_filter(auth)
+            query = query.eq(column, supplier_id)
+
+        result = query.limit(1).execute()
 
         if not result.data:
             raise HTTPException(
                 status_code=404,
-                detail="Property not found or not owned by this account.",
+                detail=(
+                    "Property not found or this account "
+                    "cannot manage its media."
+                ),
             )
 
         return result.data[0]
@@ -71,7 +105,7 @@ def owned_property(property_id: UUID, auth):
 @router.get("/{property_id}/images")
 def property_images(
     property_id: UUID,
-    auth=Depends(get_current_property_supplier),
+    auth=Depends(property_media_auth),
 ):
     owned_property(property_id, auth)
 
@@ -97,7 +131,7 @@ def property_images(
 async def upload_property_image(
     property_id: UUID,
     file: UploadFile = File(...),
-    auth=Depends(get_current_property_supplier),
+    auth=Depends(property_media_auth),
 ):
     owned_property(property_id, auth)
 
@@ -222,7 +256,7 @@ async def upload_property_image(
 def set_cover_image(
     property_id: UUID,
     image_id: UUID,
-    auth=Depends(get_current_property_supplier),
+    auth=Depends(property_media_auth),
 ):
     owned_property(property_id, auth)
 
@@ -276,7 +310,7 @@ def set_cover_image(
 def delete_property_image(
     property_id: UUID,
     image_id: UUID,
-    auth=Depends(get_current_property_supplier),
+    auth=Depends(property_media_auth),
 ):
     owned_property(property_id, auth)
 

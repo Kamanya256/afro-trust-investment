@@ -109,3 +109,2188 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* Staff onboarding management review */
+
+.staff-document-review-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.staff-document-review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.staff-document-review-row > div:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.staff-document-review-row strong {
+  text-transform: capitalize;
+}
+
+.staff-document-review-row span,
+.staff-document-review-row small {
+  color: #64748b;
+}
+
+.staff-document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.admin-danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #b91c1c;
+  background: transparent;
+  color: #991b1b;
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.admin-danger-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.staff-onboarding-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.staff-onboarding-summary > div {
+  padding: 14px;
+  background: #f8fafc;
+  border-radius: 12px;
+  display: grid;
+  gap: 5px;
+}
+
+.staff-onboarding-summary span {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.staff-onboarding-summary strong {
+  text-transform: capitalize;
+}
+
+.admin-help-text {
+  margin-top: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .staff-document-review-row {
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   AFRO TRUST ADMIN UI — REFINED
+   ========================================================= */
+
+:root {
+  --ati-navy: #082d67;
+  --ati-navy-dark: #061d43;
+  --ati-orange: #ff8a00;
+  --ati-bg: #f5f7fb;
+  --ati-card: #ffffff;
+  --ati-border: #e3e8f0;
+  --ati-text: #172033;
+  --ati-muted: #64748b;
+  --ati-success: #16803c;
+  --ati-danger: #b42318;
+}
+
+
+/* ---------- Detail cards ---------- */
+
+.admin-detail-card,
+.admin-properties-panel,
+.admin-action-card {
+  background: var(--ati-card);
+  border: 1px solid var(--ati-border);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.admin-detail-card {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.admin-detail-card h2,
+.admin-action-card h2 {
+  color: var(--ati-navy-dark);
+}
+
+.admin-card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-card-title > svg {
+  color: var(--ati-orange);
+  flex: 0 0 auto;
+}
+
+
+/* ---------- Stats ---------- */
+
+.admin-stats {
+  gap: 14px;
+}
+
+.admin-stat-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ati-border);
+  border-radius: 16px;
+  background: #fff;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.admin-stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--ati-navy);
+}
+
+.admin-stat-card.accent::before {
+  background: var(--ati-orange);
+}
+
+.admin-stat-card span {
+  color: var(--ati-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.admin-stat-card strong {
+  color: var(--ati-navy-dark);
+}
+
+
+/* ---------- Broker directory cards ---------- */
+
+.admin-broker-grid {
+  gap: 18px;
+}
+
+.admin-broker-card {
+  position: relative;
+  border: 1px solid var(--ati-border);
+  border-radius: 18px;
+  background: #fff;
+  padding: 20px;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.admin-broker-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd6e6;
+  box-shadow: 0 14px 30px rgba(8, 45, 103, 0.09);
+}
+
+.admin-broker-card-top {
+  gap: 13px;
+}
+
+.admin-broker-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #edf3fb;
+  color: var(--ati-navy);
+  border: 1px solid #dce6f4;
+}
+
+.admin-broker-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-broker-card h3 {
+  color: var(--ati-navy-dark);
+}
+
+.admin-broker-stats {
+  margin: 18px 0;
+  padding: 14px 0;
+  border-top: 1px solid #edf0f5;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-broker-stats strong {
+  color: var(--ati-navy);
+}
+
+.admin-broker-stats span {
+  color: var(--ati-muted);
+}
+
+
+/* ---------- Status badges ---------- */
+
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.admin-status.pending {
+  background: #fff4df;
+  color: #9a5a00;
+  border: 1px solid #ffd79a;
+}
+
+.admin-status.verified,
+.admin-status.approved,
+.admin-status.active {
+  background: #eaf8ef;
+  color: #146c35;
+  border: 1px solid #bce5ca;
+}
+
+.admin-status.rejected {
+  background: #fff0ef;
+  color: #a5271c;
+  border: 1px solid #f4c5c1;
+}
+
+.admin-status.suspended {
+  background: #f1f3f7;
+  color: #4b5563;
+  border: 1px solid #d6dae2;
+}
+
+
+/* ---------- Main review button ---------- */
+
+.admin-review-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 43px;
+  margin-top: 16px;
+  border-radius: 11px;
+  background: var(--ati-navy);
+  color: #fff;
+  font-weight: 750;
+  text-decoration: none;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.admin-review-button:hover {
+  background: var(--ati-navy-dark);
+  transform: translateY(-1px);
+}
+
+
+/* ---------- Broker review detail ---------- */
+
+.admin-review-layout {
+  align-items: start;
+  gap: 22px;
+}
+
+.admin-detail-grid {
+  gap: 12px;
+}
+
+.admin-detail-grid > div {
+  padding: 14px 15px;
+  background: #f8fafc;
+  border: 1px solid #edf0f4;
+  border-radius: 12px;
+}
+
+.admin-detail-grid span {
+  display: block;
+  color: var(--ati-muted);
+  font-size: 0.76rem;
+  margin-bottom: 5px;
+}
+
+.admin-detail-grid strong {
+  color: var(--ati-text);
+  word-break: break-word;
+}
+
+.admin-bio-block {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid var(--ati-orange);
+}
+
+
+/* ---------- Verification action panel ---------- */
+
+.admin-action-card {
+  position: sticky;
+  top: 20px;
+  padding: 22px;
+  border-top: 4px solid var(--ati-orange);
+}
+
+.admin-action-card > p:not(.admin-eyebrow) {
+  color: var(--ati-muted);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.admin-action-card label,
+.admin-full-field {
+  display: grid;
+  gap: 7px;
+  color: var(--ati-text);
+  font-weight: 650;
+  margin-top: 14px;
+}
+
+.admin-action-card textarea,
+.admin-full-field textarea {
+  width: 100%;
+  min-height: 94px;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 12px 13px;
+  border: 1px solid #cfd7e3;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: var(--ati-text);
+  outline: none;
+}
+
+.admin-action-card textarea:focus,
+.admin-full-field textarea:focus {
+  border-color: var(--ati-navy);
+  box-shadow: 0 0 0 3px rgba(8, 45, 103, 0.10);
+}
+
+
+/* ---------- Staff documents ---------- */
+
+.staff-document-review-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.staff-document-review-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  padding: 17px 18px;
+  border: 1px solid var(--ati-border);
+  border-radius: 14px;
+  background: #fbfcfe;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.staff-document-review-row:hover {
+  border-color: #cbd7e8;
+  box-shadow: 0 6px 18px rgba(8, 45, 103, 0.05);
+}
+
+.staff-document-review-row > div:first-child {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.staff-document-review-row strong {
+  color: var(--ati-navy-dark);
+  text-transform: capitalize;
+}
+
+.staff-document-review-row span,
+.staff-document-review-row small {
+  color: var(--ati-muted);
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Onboarding summary ---------- */
+
+.staff-onboarding-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.staff-onboarding-summary > div {
+  position: relative;
+  padding: 16px;
+  min-height: 76px;
+  background: #f8fafc;
+  border: 1px solid #e7ebf1;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.staff-onboarding-summary > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  bottom: 15px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--ati-orange);
+}
+
+.staff-onboarding-summary span {
+  color: var(--ati-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.staff-onboarding-summary strong {
+  color: var(--ati-navy-dark);
+  text-transform: capitalize;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.staff-document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.admin-primary-button,
+.admin-secondary-button,
+.admin-danger-button {
+  min-height: 40px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.admin-primary-button {
+  border: 1px solid var(--ati-navy);
+  background: var(--ati-navy);
+  color: #fff;
+}
+
+.admin-primary-button:hover:not(:disabled) {
+  background: var(--ati-navy-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(8, 45, 103, 0.16);
+}
+
+.admin-secondary-button {
+  border: 1px solid #cad4e1;
+  background: #fff;
+  color: var(--ati-navy);
+}
+
+.admin-secondary-button:hover:not(:disabled) {
+  background: #f3f7fc;
+  border-color: #aebdd0;
+}
+
+.admin-danger-button {
+  border: 1px solid #e3aaa5;
+  background: #fff5f4;
+  color: var(--ati-danger);
+}
+
+.admin-danger-button:hover:not(:disabled) {
+  background: #fee9e7;
+  border-color: #d8867e;
+}
+
+.admin-primary-button:disabled,
+.admin-secondary-button:disabled,
+.admin-danger-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ---------- Alerts ---------- */
+
+.admin-alert {
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-weight: 600;
+}
+
+.admin-alert-success {
+  background: #eaf8ef;
+  border: 1px solid #bce5ca;
+  color: #146c35;
+}
+
+.admin-alert-error {
+  background: #fff0ef;
+  border: 1px solid #f4c5c1;
+  color: #9e281e;
+}
+
+
+/* ---------- Help ---------- */
+
+.admin-help-text {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--ati-muted);
+  line-height: 1.55;
+  font-size: 0.86rem;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .admin-action-card {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .staff-document-review-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .staff-document-actions {
+    width: 100%;
+  }
+
+  .staff-document-actions button {
+    flex: 1 1 auto;
+  }
+
+  .staff-onboarding-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-detail-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .staff-onboarding-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-document-actions {
+    flex-direction: column;
+  }
+
+  .staff-document-actions button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   AFRO TRUST BROKER VERIFICATION — PREMIUM ADMIN POLISH
+   ========================================================= */
+
+/* ---------- Review page ---------- */
+
+.admin-review-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(300px, 360px);
+  gap: 24px;
+  align-items: start;
+}
+
+
+/* ---------- Top header ---------- */
+
+.admin-topbar {
+  position: relative;
+}
+
+.admin-topbar h1 {
+  color: var(--ati-navy-dark);
+  letter-spacing: -0.025em;
+}
+
+.admin-topbar > div > p:not(.admin-eyebrow) {
+  color: var(--ati-muted);
+  line-height: 1.6;
+  max-width: 720px;
+}
+
+.admin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  color: var(--ati-navy);
+  font-weight: 700;
+}
+
+.admin-link-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-link-button:hover {
+  color: var(--ati-orange);
+}
+
+
+/* ---------- Broker status ---------- */
+
+.admin-topbar > .admin-status {
+  min-height: 30px;
+  padding: 7px 13px;
+  font-size: 0.75rem;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+
+/* ---------- Statistics ---------- */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.admin-stat-card {
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.admin-stat-card strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.admin-stat-card:hover {
+  border-color: #cad6e7;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 25px rgba(8, 45, 103, 0.07);
+}
+
+
+/* ---------- Main broker information ---------- */
+
+.admin-detail-card {
+  overflow: hidden;
+}
+
+.admin-detail-card > .admin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 4px 9px;
+  margin-bottom: 8px;
+  border-radius: 7px;
+  background: #eef4fb;
+  color: var(--ati-navy);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.admin-detail-card h2 {
+  margin-bottom: 20px;
+  font-size: 1.22rem;
+}
+
+.admin-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-detail-grid > div {
+  min-width: 0;
+  min-height: 69px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.admin-detail-grid > div:hover {
+  background: #fbfdff;
+  border-color: #d6e0ed;
+}
+
+.admin-detail-grid span {
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.admin-detail-grid strong {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+
+/* ---------- Biography ---------- */
+
+.admin-bio-block {
+  position: relative;
+  line-height: 1.65;
+}
+
+.admin-bio-block span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ati-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.admin-bio-block p {
+  color: var(--ati-text);
+}
+
+
+/* ---------- Broker properties ---------- */
+
+.admin-mini-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 15px;
+  border: 1px solid #e7ebf1;
+  border-radius: 12px;
+  background: #fbfcfe;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.admin-mini-row:hover {
+  border-color: #cdd9e8;
+  box-shadow: 0 6px 16px rgba(8, 45, 103, 0.05);
+  transform: translateY(-1px);
+}
+
+.admin-mini-row > div:first-child {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.admin-mini-row > div:first-child strong {
+  color: var(--ati-navy-dark);
+}
+
+.admin-mini-row > div:first-child span {
+  color: var(--ati-muted);
+  font-size: 0.84rem;
+}
+
+.admin-mini-row > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-mini-row a {
+  color: var(--ati-navy);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.admin-mini-row a:hover {
+  color: var(--ati-orange);
+}
+
+
+/* ---------- Verification history ---------- */
+
+.admin-history {
+  position: relative;
+  display: grid;
+  gap: 0;
+  padding-left: 20px;
+}
+
+.admin-history::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #dce5f0;
+}
+
+.admin-history-item {
+  position: relative;
+  padding: 0 0 20px 13px;
+}
+
+.admin-history-item:last-child {
+  padding-bottom: 0;
+}
+
+.admin-history-item::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ati-orange);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #dce5f0;
+}
+
+.admin-history-item strong {
+  display: block;
+  color: var(--ati-navy-dark);
+  font-size: 0.9rem;
+}
+
+.admin-history-item > span {
+  display: block;
+  margin-top: 3px;
+  color: var(--ati-muted);
+  font-size: 0.75rem;
+}
+
+.admin-history-item p {
+  margin-top: 7px;
+  color: #475569;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+
+/* ---------- Empty state ---------- */
+
+.admin-empty {
+  padding: 22px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--ati-muted);
+  text-align: center;
+}
+
+
+/* ---------- Verification control panel ---------- */
+
+.admin-action-card {
+  position: sticky;
+  top: 20px;
+  overflow: hidden;
+  padding: 0;
+  border-top: 0;
+}
+
+.admin-action-card::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--ati-navy) 0%,
+      var(--ati-navy) 72%,
+      var(--ati-orange) 72%,
+      var(--ati-orange) 100%
+    );
+}
+
+.admin-action-card > *:not(.admin-action-stack) {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+.admin-action-card > .admin-eyebrow {
+  margin-top: 22px;
+  margin-bottom: 7px;
+  color: var(--ati-orange);
+  font-size: 0.69rem;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+}
+
+.admin-action-card h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.admin-action-card > p:not(.admin-eyebrow) {
+  font-size: 0.87rem;
+}
+
+.admin-action-card label {
+  font-size: 0.82rem;
+}
+
+.admin-action-card textarea {
+  min-height: 88px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.admin-action-card textarea::placeholder {
+  color: #9aa6b5;
+}
+
+
+/* ---------- Decision buttons ---------- */
+
+.admin-action-stack {
+  display: grid;
+  gap: 9px;
+  margin: 20px 22px 22px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f4;
+}
+
+.admin-action {
+  width: 100%;
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 130ms ease,
+    box-shadow 130ms ease,
+    background 130ms ease,
+    border-color 130ms ease;
+}
+
+.admin-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.admin-action:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+.admin-action.approve {
+  border: 1px solid #b9dfc6;
+  background: #edf9f1;
+  color: #126b34;
+}
+
+.admin-action.approve:hover:not(:disabled) {
+  background: #e1f5e8;
+  border-color: #8fcea4;
+  box-shadow: 0 5px 14px rgba(22, 128, 60, 0.10);
+}
+
+.admin-action.warning {
+  border: 1px solid #f3d099;
+  background: #fff8e9;
+  color: #8a5400;
+}
+
+.admin-action.warning:hover:not(:disabled) {
+  background: #fff2d7;
+  border-color: #e8bb73;
+}
+
+.admin-action.reject {
+  border: 1px solid #edc0bc;
+  background: #fff3f2;
+  color: #a32920;
+}
+
+.admin-action.reject:hover:not(:disabled) {
+  background: #fee9e7;
+  border-color: #df9c96;
+}
+
+.admin-action.neutral {
+  border: 1px solid #ccd7e5;
+  background: #f6f9fd;
+  color: var(--ati-navy);
+}
+
+.admin-action.neutral:hover:not(:disabled) {
+  background: #edf3fa;
+  border-color: #aebfd3;
+}
+
+.admin-action-card > small {
+  display: block;
+  margin-top: -12px;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f2f6fb;
+  color: var(--ati-navy);
+  font-weight: 700;
+}
+
+
+/* ---------- Broker directory improvements ---------- */
+
+.admin-broker-card {
+  overflow: hidden;
+}
+
+.admin-broker-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--ati-navy);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.admin-broker-card:hover::before {
+  opacity: 1;
+}
+
+.admin-broker-card-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.admin-broker-card .admin-status {
+  margin-left: auto;
+}
+
+.admin-broker-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-broker-stats > div {
+  min-width: 0;
+}
+
+.admin-broker-stats strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.admin-broker-stats span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+}
+
+
+/* ---------- Success / error feedback ---------- */
+
+.admin-alert {
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+
+/* ---------- Responsive broker review ---------- */
+
+@media (max-width: 1100px) {
+  .admin-review-layout {
+    grid-template-columns:
+      minmax(0, 1fr) 310px;
+  }
+
+  .admin-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-review-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-action-card {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-mini-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-mini-row > div:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-action-card > *:not(.admin-action-stack) {
+    margin-left: 17px;
+    margin-right: 17px;
+  }
+
+  .admin-action-stack {
+    margin-left: 17px;
+    margin-right: 17px;
+  }
+
+  .admin-detail-card {
+    padding: 17px;
+  }
+}
+
+
+/* ============================================================
+   AFRO TRUST — BROKER VERIFICATION UI V2
+   CSS ONLY — NO VERIFICATION LOGIC CHANGES
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   REVIEW PAGE LAYOUT
+   ------------------------------------------------------------ */
+
+.admin-review-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(320px, 370px);
+  gap: 26px;
+  align-items: start;
+}
+
+
+/* ------------------------------------------------------------
+   PAGE HEADER
+   ------------------------------------------------------------ */
+
+.admin-topbar {
+  margin-bottom: 24px;
+}
+
+.admin-topbar h1 {
+  color: #061d43;
+  font-size: clamp(1.65rem, 2vw, 2.15rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 7px;
+}
+
+.admin-topbar > div > p:not(.admin-eyebrow) {
+  max-width: 720px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.admin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  color: #082d67;
+  font-weight: 750;
+}
+
+.admin-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-link-button:hover {
+  color: #ff8a00;
+}
+
+
+/* ------------------------------------------------------------
+   SECTION LABELS
+   ------------------------------------------------------------ */
+
+.admin-detail-card > .admin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 9px;
+  margin-bottom: 9px;
+
+  border-radius: 7px;
+  background: #eef4fb;
+
+  color: #082d67;
+  font-size: 0.67rem;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+}
+
+.admin-detail-card h2 {
+  margin-bottom: 20px;
+  color: #061d43;
+  font-size: 1.2rem;
+}
+
+
+/* ------------------------------------------------------------
+   STATISTIC CARDS
+   ------------------------------------------------------------ */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.admin-stat-card {
+  position: relative;
+  min-height: 94px;
+  padding: 19px 19px 19px 22px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #e1e7ef;
+  border-radius: 15px;
+
+  box-shadow:
+    0 2px 3px rgba(15, 23, 42, 0.025),
+    0 8px 22px rgba(15, 23, 42, 0.045);
+}
+
+.admin-stat-card::before {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  width: 4px;
+
+  background: #082d67;
+}
+
+.admin-stat-card span {
+  color: #64748b;
+  font-size: 0.77rem;
+  font-weight: 650;
+}
+
+.admin-stat-card strong {
+  margin-top: 8px;
+
+  color: #061d43;
+
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+
+/* ------------------------------------------------------------
+   MAIN CARDS
+   ------------------------------------------------------------ */
+
+.admin-detail-card {
+  margin-bottom: 22px;
+  padding: 25px;
+
+  background: #ffffff;
+  border: 1px solid #e1e7ef;
+  border-radius: 17px;
+
+  box-shadow:
+    0 2px 3px rgba(15, 23, 42, 0.025),
+    0 9px 25px rgba(15, 23, 42, 0.04);
+}
+
+
+/* ------------------------------------------------------------
+   BROKER INFORMATION GRID
+   ------------------------------------------------------------ */
+
+.admin-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.admin-detail-grid > div {
+  min-width: 0;
+  min-height: 72px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 14px 15px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e8edf3;
+  border-radius: 11px;
+
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.admin-detail-grid > div:hover {
+  background: #fbfdff;
+  border-color: #ccd8e8;
+}
+
+.admin-detail-grid span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #718096;
+
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.admin-detail-grid strong {
+  color: #172033;
+
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ------------------------------------------------------------
+   BROKER BIOGRAPHY
+   ------------------------------------------------------------ */
+
+.admin-bio-block {
+  margin-top: 16px;
+  padding: 17px 18px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e8edf3;
+  border-left: 4px solid #ff8a00;
+
+  border-radius: 11px;
+}
+
+.admin-bio-block span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #64748b;
+
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.admin-bio-block p {
+  color: #334155;
+
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+
+/* ------------------------------------------------------------
+   STATUS BADGES
+   ------------------------------------------------------------ */
+
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+
+  min-height: 27px;
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  font-size: 0.7rem;
+  font-weight: 800;
+
+  letter-spacing: 0.025em;
+  text-transform: capitalize;
+
+  white-space: nowrap;
+}
+
+.admin-status.pending {
+  color: #8a5400;
+  background: #fff7e8;
+  border: 1px solid #f4d39e;
+}
+
+.admin-status.verified,
+.admin-status.approved,
+.admin-status.active {
+  color: #146c35;
+  background: #ebf8ef;
+  border: 1px solid #bce2c8;
+}
+
+.admin-status.rejected {
+  color: #9f2b22;
+  background: #fff1f0;
+  border: 1px solid #efc4c0;
+}
+
+.admin-status.suspended {
+  color: #475569;
+  background: #f1f4f7;
+  border: 1px solid #d6dde6;
+}
+
+
+/* ------------------------------------------------------------
+   BROKER PROPERTY ROWS
+   ------------------------------------------------------------ */
+
+.admin-mini-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  padding: 14px 15px;
+
+  background: #fbfcfe;
+
+  border: 1px solid #e7ebf1;
+  border-radius: 11px;
+
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.admin-mini-row:hover {
+  border-color: #ccd8e7;
+
+  box-shadow:
+    0 5px 15px rgba(8, 45, 103, 0.05);
+}
+
+.admin-mini-row > div:first-child {
+  min-width: 0;
+
+  display: grid;
+  gap: 5px;
+}
+
+.admin-mini-row > div:first-child strong {
+  color: #061d43;
+}
+
+.admin-mini-row > div:first-child span {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.admin-mini-row > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-mini-row a {
+  color: #082d67;
+
+  font-size: 0.84rem;
+  font-weight: 750;
+
+  text-decoration: none;
+}
+
+.admin-mini-row a:hover {
+  color: #ff8a00;
+}
+
+
+/* ------------------------------------------------------------
+   AUDIT / VERIFICATION HISTORY
+   ------------------------------------------------------------ */
+
+.admin-history {
+  position: relative;
+
+  display: grid;
+  gap: 0;
+
+  padding-left: 22px;
+}
+
+.admin-history::before {
+  content: "";
+
+  position: absolute;
+
+  left: 5px;
+  top: 7px;
+  bottom: 8px;
+
+  width: 2px;
+
+  background: #dce5f0;
+}
+
+.admin-history-item {
+  position: relative;
+
+  padding:
+    0
+    0
+    21px
+    13px;
+}
+
+.admin-history-item:last-child {
+  padding-bottom: 0;
+}
+
+.admin-history-item::before {
+  content: "";
+
+  position: absolute;
+
+  left: -20px;
+  top: 5px;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #ff8a00;
+
+  border: 3px solid #ffffff;
+
+  box-shadow:
+    0 0 0 2px #dce5f0;
+}
+
+.admin-history-item strong {
+  display: block;
+
+  color: #061d43;
+
+  font-size: 0.88rem;
+}
+
+.admin-history-item > span {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #718096;
+
+  font-size: 0.72rem;
+}
+
+.admin-history-item p {
+  margin-top: 6px;
+
+  color: #475569;
+
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+
+/* ------------------------------------------------------------
+   VERIFICATION DECISION PANEL
+   ------------------------------------------------------------ */
+
+.admin-action-card {
+  position: sticky;
+  top: 20px;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #dce3ec;
+  border-radius: 17px;
+
+  box-shadow:
+    0 3px 5px rgba(15, 23, 42, 0.025),
+    0 12px 30px rgba(8, 45, 103, 0.07);
+}
+
+.admin-action-card::before {
+  content: "";
+
+  display: block;
+
+  width: 100%;
+  height: 5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #082d67 0%,
+      #082d67 75%,
+      #ff8a00 75%,
+      #ff8a00 100%
+    );
+}
+
+.admin-action-card > *:not(.admin-action-stack) {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+.admin-action-card > .admin-eyebrow {
+  margin-top: 22px;
+  margin-bottom: 7px;
+
+  color: #ff8a00;
+
+  font-size: 0.67rem;
+  font-weight: 850;
+
+  letter-spacing: 0.1em;
+}
+
+.admin-action-card h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+
+  color: #061d43;
+
+  font-size: 1.18rem;
+}
+
+.admin-action-card > p:not(.admin-eyebrow) {
+  margin-bottom: 19px;
+
+  color: #64748b;
+
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+
+/* ------------------------------------------------------------
+   FORM FIELDS
+   ------------------------------------------------------------ */
+
+.admin-action-card label {
+  display: grid;
+  gap: 7px;
+
+  margin-top: 14px;
+
+  color: #334155;
+
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.admin-action-card textarea {
+  width: 100%;
+  min-height: 87px;
+
+  box-sizing: border-box;
+
+  padding: 11px 12px;
+
+  resize: vertical;
+
+  background: #fbfcfe;
+
+  border: 1px solid #cfd8e4;
+  border-radius: 9px;
+
+  color: #172033;
+
+  font: inherit;
+  font-size: 0.86rem;
+
+  outline: none;
+
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.admin-action-card textarea:focus {
+  background: #ffffff;
+
+  border-color: #082d67;
+
+  box-shadow:
+    0 0 0 3px rgba(8, 45, 103, 0.09);
+}
+
+.admin-action-card textarea::placeholder {
+  color: #9aa6b5;
+}
+
+
+/* ------------------------------------------------------------
+   ACTION BUTTON GROUP
+   ------------------------------------------------------------ */
+
+.admin-action-stack {
+  display: grid;
+  gap: 9px;
+
+  margin:
+    20px
+    22px
+    22px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid #edf0f4;
+}
+
+.admin-action {
+  width: 100%;
+  min-height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 10px;
+
+  padding: 10px 13px;
+
+  border-radius: 9px;
+
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    transform 130ms ease,
+    box-shadow 130ms ease,
+    background 130ms ease,
+    border-color 130ms ease;
+}
+
+.admin-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.admin-action:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* Verify */
+
+.admin-action.approve {
+  color: #126b34;
+
+  background: #edf9f1;
+
+  border: 1px solid #b8dfc5;
+}
+
+.admin-action.approve:hover:not(:disabled) {
+  background: #e2f5e8;
+  border-color: #91cea5;
+
+  box-shadow:
+    0 4px 12px rgba(22, 128, 60, 0.09);
+}
+
+
+/* Correction */
+
+.admin-action.warning {
+  color: #865300;
+
+  background: #fff8e9;
+
+  border: 1px solid #f1cf98;
+}
+
+.admin-action.warning:hover:not(:disabled) {
+  background: #fff2d8;
+  border-color: #e6ba73;
+}
+
+
+/* Reject / suspend */
+
+.admin-action.reject {
+  color: #a32920;
+
+  background: #fff3f2;
+
+  border: 1px solid #edc0bc;
+}
+
+.admin-action.reject:hover:not(:disabled) {
+  background: #fee9e7;
+  border-color: #df9c96;
+}
+
+
+/* Feature */
+
+.admin-action.neutral {
+  color: #082d67;
+
+  background: #f4f8fc;
+
+  border: 1px solid #cbd7e5;
+}
+
+.admin-action.neutral:hover:not(:disabled) {
+  background: #eaf1f9;
+  border-color: #afbed1;
+}
+
+
+/* ------------------------------------------------------------
+   PROCESSING MESSAGE
+   ------------------------------------------------------------ */
+
+.admin-action-card > small {
+  display: block;
+
+  margin:
+    -11px
+    22px
+    20px;
+
+  padding: 9px 11px;
+
+  background: #f1f6fb;
+
+  border-radius: 8px;
+
+  color: #082d67;
+
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+
+/* ------------------------------------------------------------
+   EMPTY STATE
+   ------------------------------------------------------------ */
+
+.admin-empty {
+  padding: 23px;
+
+  background: #f8fafc;
+
+  border: 1px dashed #cbd5e1;
+  border-radius: 11px;
+
+  color: #64748b;
+
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+
+/* ------------------------------------------------------------
+   RESPONSIVE
+   ------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+
+  .admin-review-layout {
+    grid-template-columns:
+      minmax(0, 1fr) 310px;
+  }
+
+  .admin-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 900px) {
+
+  .admin-review-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-action-card {
+    position: static;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .admin-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-mini-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-mini-row > div:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+
+@media (max-width: 520px) {
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-detail-card {
+    padding: 18px;
+  }
+
+  .admin-action-card > *:not(.admin-action-stack) {
+    margin-left: 17px;
+    margin-right: 17px;
+  }
+
+  .admin-action-stack {
+    margin-left: 17px;
+    margin-right: 17px;
+  }
+
+  .admin-action-card > small {
+    margin-left: 17px;
+    margin-right: 17px;
+  }
+}
+
+
+/* =========================================================
+   AFRO TRUST — INTERNAL PROPERTY CREATION
+   ========================================================= */
+
+.admin-create-property-bar {
+  max-width: 1180px;
+  margin: 0 auto 24px;
+  padding: 20px 22px;
+  border: 1px solid rgba(8, 45, 103, 0.1);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(8, 45, 103, 0.06),
+      rgba(255, 138, 0, 0.06)
+    ),
+    #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(6, 29, 67, 0.06);
+}
+
+.admin-create-property-bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-create-property-bar strong {
+  color: #061d43;
+  font-size: 1rem;
+}
+
+.admin-create-property-bar span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.admin-create-property-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 11px;
+  background: #082d67;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.admin-create-property-button:hover {
+  background: #061d43;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(6, 29, 67, 0.18);
+}
+
+@media (max-width: 680px) {
+  .admin-create-property-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-create-property-button {
+    width: 100%;
+  }
+}

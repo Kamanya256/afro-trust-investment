@@ -7,12 +7,29 @@ import {
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import AddPropertyPage from "./pages/AddPropertyPage";
+import AdminBrokerReviewPage from "./pages/AdminBrokerReviewPage";
+import AdminBrokersPage from "./pages/AdminBrokersPage";
+import AdminPropertyOwnersPage from "./pages/AdminPropertyOwnersPage";
+import AdminPropertyOwnerReviewPage from "./pages/AdminPropertyOwnerReviewPage";
+import AdminEnquiriesViewingsPage from "./pages/AdminEnquiriesViewingsPage";
+import AdminEnquiryDetailPage from "./pages/AdminEnquiryDetailPage";
+import AdminViewingDetailPage from "./pages/AdminViewingDetailPage";
+import AdminDealsAnalyticsPage from "./pages/AdminDealsAnalyticsPage";
+import AdminDealDetailPage from "./pages/AdminDealDetailPage";
+import AdminDashboardPage from "./pages/AdminDashboardPage";
+import AdminStaffOperationsPage from "./pages/AdminStaffOperationsPage";
+import AdminCreateStaffPage from "./pages/AdminCreateStaffPage";
+import AdminStaffDetailPage from "./pages/AdminStaffDetailPage";
+import AdminAssignmentsPage from "./pages/AdminAssignmentsPage";
+import AdminPropertyReviewPage from "./pages/AdminPropertyReviewPage";
 import BrokerDashboardPage from "./pages/BrokerDashboardPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+import StaffSetupPage from "./pages/StaffSetupPage";
+import StaffOperationsDashboardPage from "./pages/StaffOperationsDashboardPage";
 
 export default function App() {
   return (
@@ -20,6 +37,11 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
 
       <Route
+          path="/staff/setup"
+          element={<StaffSetupPage />}
+        />
+
+        <Route
         path="/login"
         element={<LoginPage />}
       />
@@ -42,7 +64,7 @@ export default function App() {
       <Route
         path="/broker/dashboard"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={["broker"]}>
             <BrokerDashboardPage />
           </ProtectedRoute>
         }
@@ -51,8 +73,182 @@ export default function App() {
       <Route
         path="/broker/properties/new"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={["broker"]}>
             <AddPropertyPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/operations/dashboard"
+        element={
+          <ProtectedRoute
+            allowedRoles={["staff"]}
+          >
+            <StaffOperationsDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/brokers"
+        element={
+          <ProtectedRoute
+            allowedRoles={["admin", "super_admin"]}
+          >
+            <AdminBrokersPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/brokers/:id"
+        element={
+          <ProtectedRoute
+            allowedRoles={["admin", "super_admin"]}
+          >
+            <AdminBrokerReviewPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/property-owners"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminPropertyOwnersPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/property-owners/:id"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminPropertyOwnerReviewPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/enquiries"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminEnquiriesViewingsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/enquiries/:id"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminEnquiryDetailPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/viewings/:id"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminViewingDetailPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/deals"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminDealsAnalyticsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/deals/:id"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminDealDetailPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/staff-operations"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminStaffOperationsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/staff-operations/new"
+        element={
+          <ProtectedRoute allowedRoles={["super_admin"]}>
+            <AdminCreateStaffPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/staff-operations/:id"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminStaffDetailPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/assignments"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminAssignmentsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute
+            allowedRoles={[
+              "admin",
+              "super_admin",
+            ]}
+          >
+            <AdminDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/properties/new"
+        element={
+          <ProtectedRoute
+            allowedRoles={[
+              "admin",
+              "super_admin",
+            ]}
+          >
+            <AddPropertyPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/properties/:id"
+        element={
+          <ProtectedRoute
+            allowedRoles={[
+              "admin",
+              "super_admin",
+            ]}
+          >
+            <AdminPropertyReviewPage />
           </ProtectedRoute>
         }
       />
