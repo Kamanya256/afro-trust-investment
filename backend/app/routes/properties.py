@@ -209,9 +209,80 @@ def list_properties(
         )
 
         if q and q.strip():
-            query = query.ilike(
-                "title",
-                f"%{q.strip()}%",
+            search_term = q.strip()
+
+            # -------------------------------------------------
+            # Public marketplace keyword search
+            #
+            # Search property text directly and also resolve
+            # human-readable location/category/purpose names
+            # into their database IDs.
+            #
+            # This allows searches such as:
+            #   Bwebajja
+            #   Wakiso
+            #   Entebbe
+            #   Apartment
+            #   Land
+            #   Sale
+            #
+            # without exposing private supplier information.
+            # -------------------------------------------------
+
+            or_filters = [
+                f"title.ilike.%{search_term}%",
+                f"description.ilike.%{search_term}%",
+                f"neighborhood.ilike.%{search_term}%",
+                f"landmark.ilike.%{search_term}%",
+            ]
+
+            lookup_specs = [
+                ("districts", "district_id"),
+                ("cities", "city_id"),
+                ("areas", "area_id"),
+                ("property_categories", "category_id"),
+                ("property_subtypes", "subtype_id"),
+                ("property_purposes", "purpose_id"),
+            ]
+
+            for table_name, property_field in lookup_specs:
+                try:
+                    lookup_result = (
+                        supabase.table(table_name)
+                        .select("id,name")
+                        .ilike(
+                            "name",
+                            f"%{search_term}%",
+                        )
+                        .limit(20)
+                        .execute()
+                    )
+
+                    lookup_ids = [
+                        row["id"]
+                        for row in (
+                            lookup_result.data or []
+                        )
+                        if row.get("id") is not None
+                    ]
+
+                    if lookup_ids:
+                        joined_ids = ",".join(
+                            str(value)
+                            for value in lookup_ids
+                        )
+
+                        or_filters.append(
+                            f"{property_field}.in.({joined_ids})"
+                        )
+
+                except Exception:
+                    # A lookup failure should not make the
+                    # whole public marketplace unavailable.
+                    pass
+
+            query = query.or_(
+                ",".join(or_filters)
             )
 
         if purpose_id is not None:
