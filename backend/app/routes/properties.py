@@ -179,6 +179,392 @@ PUBLIC_PROPERTY_FIELDS = (
 )
 
 
+
+def _smart_price_value(
+    number_text: str,
+    suffix: str | None,
+) -> float | None:
+    """
+    Convert friendly price expressions into UGX numbers.
+
+    Examples:
+        500 million -> 500000000
+        300m        -> 300000000
+        1.2b        -> 1200000000
+        750k        -> 750000
+    """
+    try:
+        value = float(
+            number_text.replace(",", "")
+        )
+    except (TypeError, ValueError):
+        return None
+
+    unit = (suffix or "").strip().lower()
+
+    multipliers = {
+        "k": 1_000,
+        "thousand": 1_000,
+        "m": 1_000_000,
+        "million": 1_000_000,
+        "b": 1_000_000_000,
+        "billion": 1_000_000_000,
+    }
+
+    return value * multipliers.get(unit, 1)
+
+
+def _lookup_smart_match(
+    table_name: str,
+    search_text: str,
+):
+    """
+    Find the best lookup row whose name/slug occurs
+    inside the customer's natural-language search.
+    """
+    try:
+        result = (
+            supabase.table(table_name)
+            .select("id,name,slug")
+            .execute()
+        )
+    except Exception:
+        # Some lookup tables such as locations may
+        # not contain a slug column.
+        try:
+            result = (
+                supabase.table(table_name)
+                .select("id,name")
+                .execute()
+            )
+        except Exception:
+            return None
+
+    text = search_text.lower()
+
+    candidates = []
+
+    for row in result.data or []:
+        values = [
+            str(row.get("name") or "").strip(),
+            str(row.get("slug") or "")
+            .replace("-", " ")
+            .strip(),
+        ]
+
+        for value in values:
+            if not value:
+                continue
+
+            pattern = (
+                r"(?<![a-z0-9])"
+                + re.escape(value.lower())
+                + r"(?![a-z0-9])"
+            )
+
+            if re.search(pattern, text):
+                candidates.append(
+                    (len(value), row)
+                )
+                break
+
+    if not candidates:
+        return None
+
+    # Prefer the longest match:
+    # "commercial property" should beat "property".
+    candidates.sort(
+        key=lambda item: item[0],
+        reverse=True,
+    )
+
+    return candidates[0][1]
+
+
+
+def _remaining_search_keywords(
+    search_text: str,
+    smart_filters: dict,
+) -> str:
+    """
+    Remove structured property-search language and return
+    meaningful free-text keywords.
+
+    Examples:
+        "Modern apartment"
+            -> "modern"
+
+        "luxury 2 bedroom apartment in Bwebajja"
+            -> "luxury"
+
+        "2 bedroom apartment in Bwebajja"
+            -> ""
+    """
+    text = " ".join(
+        (search_text or "").strip().lower().split()
+    )
+
+    if not text:
+        return ""
+
+    # Remove bedroom expressions.
+    text = re.sub(
+        r"\b\d{1,2}\s*"
+        r"(?:bed|beds|bedroom|bedrooms)\b",
+        " ",
+        text,
+    )
+
+    # Remove price expressions.
+    price_number = (
+        r"\d[\d,]*(?:\.\d+)?\s*"
+        r"(?:billion|million|thousand|b|m|k)?"
+    )
+
+    text = re.sub(
+        r"\b(?:under|below|maximum|max|up to|"
+        r"above|over|minimum|min|from)\s+"
+        + price_number +
+        r"\b",
+        " ",
+        text,
+    )
+
+    # Remove furnishing words.
+    text = re.sub(
+        r"\b(?:furnished|unfurnished)\b",
+        " ",
+        text,
+    )
+
+    # Remove matched lookup names/slugs.
+    lookup_specs = [
+        ("property_categories", "category_id"),
+        ("property_subtypes", "subtype_id"),
+        ("property_purposes", "purpose_id"),
+        ("districts", "district_id"),
+        ("cities", "city_id"),
+        ("areas", "area_id"),
+    ]
+
+    for table_name, filter_name in lookup_specs:
+        lookup_id = smart_filters.get(
+            filter_name
+        )
+
+        if lookup_id is None:
+            continue
+
+        try:
+            try:
+                result = (
+                    supabase.table(table_name)
+                    .select("id,name,slug")
+                    .eq("id", lookup_id)
+                    .limit(1)
+                    .execute()
+                )
+            except Exception:
+                result = (
+                    supabase.table(table_name)
+                    .select("id,name")
+                    .eq("id", lookup_id)
+                    .limit(1)
+                    .execute()
+                )
+
+            rows = result.data or []
+
+            if not rows:
+                continue
+
+            row = rows[0]
+
+            values = {
+                str(row.get("name") or "")
+                .strip()
+                .lower(),
+                str(row.get("slug") or "")
+                .replace("-", " ")
+                .strip()
+                .lower(),
+            }
+
+            for value in values:
+                if not value:
+                    continue
+
+                text = re.sub(
+                    r"(?<![a-z0-9])"
+                    + re.escape(value)
+                    + r"(?![a-z0-9])",
+                    " ",
+                    text,
+                )
+
+        except Exception:
+            pass
+
+    # Remove common connecting words that carry no
+    # property-search meaning after structured parsing.
+    text = re.sub(
+        r"\b(?:in|at|near|around|for|with|"
+        r"property|properties|a|an|the)\b",
+        " ",
+        text,
+    )
+
+    text = re.sub(
+        r"\s+",
+        " ",
+        text,
+    ).strip()
+
+    return text
+
+
+def _parse_smart_property_search(
+    search_text: str,
+) -> dict:
+    """
+    Convert common customer property-search phrases
+    into structured database filters.
+
+    This is deterministic and does not use an external
+    AI service.
+    """
+    text = " ".join(
+        (search_text or "").strip().lower().split()
+    )
+
+    parsed = {}
+
+    if not text:
+        return parsed
+
+    # Bedrooms:
+    # "2 bedroom", "2 bedrooms", "2 bed", "2 beds"
+    bedroom_match = re.search(
+        r"\b(\d{1,2})\s*"
+        r"(?:bed|beds|bedroom|bedrooms)\b",
+        text,
+    )
+
+    if bedroom_match:
+        parsed["bedrooms"] = int(
+            bedroom_match.group(1)
+        )
+
+    # Furnishing intent.
+    if re.search(
+        r"\bunfurnished\b",
+        text,
+    ):
+        parsed["furnished"] = False
+
+    elif re.search(
+        r"\bfurnished\b",
+        text,
+    ):
+        parsed["furnished"] = True
+
+    # Friendly price expressions.
+    #
+    # Examples:
+    # under 500 million
+    # below 300m
+    # maximum 1.2b
+    # above 200 million
+    # over 150m
+    price_pattern = (
+        r"(\d[\d,]*(?:\.\d+)?)\s*"
+        r"(billion|million|thousand|b|m|k)?\b"
+    )
+
+    max_match = re.search(
+        r"\b(?:under|below|maximum|max|up to)\s+"
+        + price_pattern,
+        text,
+    )
+
+    if max_match:
+        value = _smart_price_value(
+            max_match.group(1),
+            max_match.group(2),
+        )
+
+        if value is not None:
+            parsed["max_price"] = value
+
+    min_match = re.search(
+        r"\b(?:above|over|minimum|min|from)\s+"
+        + price_pattern,
+        text,
+    )
+
+    if min_match:
+        value = _smart_price_value(
+            min_match.group(1),
+            min_match.group(2),
+        )
+
+        if value is not None:
+            parsed["min_price"] = value
+
+    # Property classification.
+    category = _lookup_smart_match(
+        "property_categories",
+        text,
+    )
+
+    if category:
+        parsed["category_id"] = category["id"]
+
+    subtype = _lookup_smart_match(
+        "property_subtypes",
+        text,
+    )
+
+    if subtype:
+        parsed["subtype_id"] = subtype["id"]
+
+    # Sale / rent / lease.
+    purpose = _lookup_smart_match(
+        "property_purposes",
+        text,
+    )
+
+    if purpose:
+        parsed["purpose_id"] = purpose["id"]
+
+    # Location hierarchy.
+    district = _lookup_smart_match(
+        "districts",
+        text,
+    )
+
+    if district:
+        parsed["district_id"] = district["id"]
+
+    city = _lookup_smart_match(
+        "cities",
+        text,
+    )
+
+    if city:
+        parsed["city_id"] = city["id"]
+
+    area = _lookup_smart_match(
+        "areas",
+        text,
+    )
+
+    if area:
+        parsed["area_id"] = area["id"]
+
+    return parsed
+
+
 @router.get("")
 def list_properties(
     limit: int = Query(default=24, ge=1, le=100),
@@ -200,6 +586,84 @@ def list_properties(
     try:
         offset = (page - 1) * limit
 
+        smart_filters = (
+            _parse_smart_property_search(q)
+            if q and q.strip()
+            else {}
+        )
+
+        remaining_keywords = (
+            _remaining_search_keywords(
+                q,
+                smart_filters,
+            )
+            if q and q.strip()
+            else ""
+        )
+
+        # Explicit URL/form filters always take precedence
+        # over values inferred from the natural-language
+        # search phrase.
+        effective_purpose_id = (
+            purpose_id
+            if purpose_id is not None
+            else smart_filters.get("purpose_id")
+        )
+
+        effective_category_id = (
+            category_id
+            if category_id is not None
+            else smart_filters.get("category_id")
+        )
+
+        effective_subtype_id = (
+            subtype_id
+            if subtype_id is not None
+            else smart_filters.get("subtype_id")
+        )
+
+        effective_district_id = (
+            district_id
+            if district_id is not None
+            else smart_filters.get("district_id")
+        )
+
+        effective_city_id = (
+            city_id
+            if city_id is not None
+            else smart_filters.get("city_id")
+        )
+
+        effective_area_id = (
+            area_id
+            if area_id is not None
+            else smart_filters.get("area_id")
+        )
+
+        effective_min_price = (
+            min_price
+            if min_price is not None
+            else smart_filters.get("min_price")
+        )
+
+        effective_max_price = (
+            max_price
+            if max_price is not None
+            else smart_filters.get("max_price")
+        )
+
+        effective_bedrooms = (
+            bedrooms
+            if bedrooms is not None
+            else smart_filters.get("bedrooms")
+        )
+
+        effective_furnished = (
+            furnished
+            if furnished is not None
+            else smart_filters.get("furnished")
+        )
+
         query = (
             supabase.table("properties")
             .select(PUBLIC_PROPERTY_FIELDS)
@@ -210,6 +674,29 @@ def list_properties(
 
         if q and q.strip():
             search_term = q.strip()
+
+            # If smart search successfully recognized one or
+            # more structured parts of the phrase, those parts
+            # are applied through database filters below.
+            #
+            # For a fully structured phrase such as
+            # "2 bedroom apartment in Bwebajja", do not require
+            # the entire sentence to appear literally in title
+            # or description.
+            # When structured values were recognized,
+            # search only meaningful leftover words.
+            #
+            # "Modern apartment" -> "modern"
+            # "2 bedroom apartment in Bwebajja" -> ""
+            literal_search_term = (
+                remaining_keywords
+                if smart_filters
+                else search_term
+            )
+
+            use_literal_keyword_search = bool(
+                literal_search_term.strip()
+            )
 
             # -------------------------------------------------
             # Public marketplace keyword search
@@ -229,11 +716,17 @@ def list_properties(
             # without exposing private supplier information.
             # -------------------------------------------------
 
+            keyword_term = (
+                literal_search_term
+                if smart_filters
+                else search_term
+            )
+
             or_filters = [
-                f"title.ilike.%{search_term}%",
-                f"description.ilike.%{search_term}%",
-                f"neighborhood.ilike.%{search_term}%",
-                f"landmark.ilike.%{search_term}%",
+                f"title.ilike.%{keyword_term}%",
+                f"description.ilike.%{keyword_term}%",
+                f"neighborhood.ilike.%{keyword_term}%",
+                f"landmark.ilike.%{keyword_term}%",
             ]
 
             lookup_specs = [
@@ -281,26 +774,27 @@ def list_properties(
                     # whole public marketplace unavailable.
                     pass
 
-            query = query.or_(
-                ",".join(or_filters)
-            )
+            if use_literal_keyword_search:
+                query = query.or_(
+                    ",".join(or_filters)
+                )
 
-        if purpose_id is not None:
+        if effective_purpose_id is not None:
             query = query.eq(
                 "purpose_id",
-                purpose_id,
+                effective_purpose_id,
             )
 
-        if category_id is not None:
+        if effective_category_id is not None:
             query = query.eq(
                 "category_id",
-                category_id,
+                effective_category_id,
             )
 
-        if subtype_id is not None:
+        if effective_subtype_id is not None:
             query = query.eq(
                 "subtype_id",
-                subtype_id,
+                effective_subtype_id,
             )
 
         if country_id is not None:
@@ -309,46 +803,46 @@ def list_properties(
                 country_id,
             )
 
-        if district_id is not None:
+        if effective_district_id is not None:
             query = query.eq(
                 "district_id",
-                district_id,
+                effective_district_id,
             )
 
-        if city_id is not None:
+        if effective_city_id is not None:
             query = query.eq(
                 "city_id",
-                city_id,
+                effective_city_id,
             )
 
-        if area_id is not None:
+        if effective_area_id is not None:
             query = query.eq(
                 "area_id",
-                area_id,
+                effective_area_id,
             )
 
-        if min_price is not None:
+        if effective_min_price is not None:
             query = query.gte(
                 "price",
-                min_price,
+                effective_min_price,
             )
 
-        if max_price is not None:
+        if effective_max_price is not None:
             query = query.lte(
                 "price",
-                max_price,
+                effective_max_price,
             )
 
-        if bedrooms is not None:
+        if effective_bedrooms is not None:
             query = query.gte(
                 "bedrooms",
-                bedrooms,
+                effective_bedrooms,
             )
 
-        if furnished is not None:
+        if effective_furnished is not None:
             query = query.eq(
                 "furnished",
-                furnished,
+                effective_furnished,
             )
 
         if sort == "price_low":
