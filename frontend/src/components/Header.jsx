@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Heart,
   KeyRound,
   LogOut,
   Menu,
@@ -13,6 +14,25 @@ import { useAuth } from "../context/AuthContext";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { user, logout } = useAuth();
+
+  const accountPath =
+    user?.role === "customer"
+      ? "/customer/saved-properties"
+      : user?.role === "broker"
+        ? "/broker/dashboard"
+        : user?.role === "property_owner"
+          ? "/owner/dashboard"
+          : user?.role === "staff"
+            ? "/operations/dashboard"
+            : user?.role === "admin" ||
+                user?.role === "super_admin"
+              ? "/admin/dashboard"
+              : "/";
+
+  const accountLabel =
+    user?.role === "customer"
+      ? "Saved Properties"
+      : "Dashboard";
 
   return (
     <header>
@@ -37,9 +57,17 @@ export default function Header() {
 
           {user ? (
             <>
-              <Link className="outline" to="/broker/dashboard">
-                <UserRound size={17} />
-                Dashboard
+              <Link
+                className="outline"
+                to={accountPath}
+                onClick={() => setOpen(false)}
+              >
+                {user?.role === "customer" ? (
+                  <Heart size={17} />
+                ) : (
+                  <UserRound size={17} />
+                )}
+                {accountLabel}
               </Link>
 
               <button
@@ -60,10 +88,34 @@ export default function Header() {
             </Link>
           )}
 
-          <Link className="primary" to="/broker/properties/new">
-            <PlusCircle size={17} />
-            List Property
-          </Link>
+          {user?.role === "broker" ? (
+            <Link
+              className="primary"
+              to="/broker/properties/new"
+              onClick={() => setOpen(false)}
+            >
+              <PlusCircle size={17} />
+              List Property
+            </Link>
+          ) : user?.role === "property_owner" ? (
+            <Link
+              className="primary"
+              to="/owner/dashboard"
+              onClick={() => setOpen(false)}
+            >
+              <PlusCircle size={17} />
+              List Property
+            </Link>
+          ) : !user ? (
+            <Link
+              className="primary"
+              to="/register"
+              onClick={() => setOpen(false)}
+            >
+              <PlusCircle size={17} />
+              List Property
+            </Link>
+          ) : null}
         </nav>
 
         <button

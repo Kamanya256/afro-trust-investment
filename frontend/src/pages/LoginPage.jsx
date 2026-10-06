@@ -52,7 +52,28 @@ export default function LoginPage() {
 
       const role = result?.user?.role;
 
-      if (role === "super_admin" || role === "admin") {
+      const storedReturnTo =
+        sessionStorage.getItem(
+          "afro_trust_login_return_to"
+        );
+
+      sessionStorage.removeItem(
+        "afro_trust_login_return_to"
+      );
+
+      const safeReturnTo =
+        storedReturnTo &&
+        storedReturnTo.startsWith("/") &&
+        !storedReturnTo.startsWith("//")
+          ? storedReturnTo
+          : "";
+
+      if (role === "customer" && safeReturnTo) {
+        navigate(safeReturnTo, { replace: true });
+      } else if (
+        role === "super_admin" ||
+        role === "admin"
+      ) {
         navigate("/admin/dashboard", { replace: true });
       } else if (role === "broker") {
         navigate("/broker/dashboard", { replace: true });
@@ -60,6 +81,11 @@ export default function LoginPage() {
         navigate("/owner/dashboard", { replace: true });
       } else if (role === "staff") {
         navigate("/operations/dashboard", { replace: true });
+      } else if (role === "customer") {
+        navigate(
+          "/customer/saved-properties",
+          { replace: true }
+        );
       } else {
         navigate("/", { replace: true });
       }
@@ -193,7 +219,7 @@ export default function LoginPage() {
             <p className="auth-switch">
               Don't have an account?{" "}
               <Link to="/register">
-                Register as a broker
+                Create an account
               </Link>
             </p>
           </form>

@@ -5,7 +5,11 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.config.supabase import supabase
-from app.middleware.auth import get_current_property_supplier
+from app.middleware.auth import (
+    get_current_property_supplier,
+    get_optional_current_user,
+    get_user_profile,
+)
 from app.models.property import (
     PropertyCreateRequest,
     PropertyUpdateRequest,
@@ -1230,6 +1234,7 @@ def clean_public_source(source: str | None):
 def create_public_property_enquiry(
     property_id: str,
     payload: PublicEnquiryRequest,
+    current_user=Depends(get_optional_current_user),
 ):
     public_property_or_404(property_id)
 
@@ -1248,8 +1253,21 @@ def create_public_property_enquiry(
             detail="Please enter a valid phone number.",
         )
 
+    customer_user_id = None
+
+    if current_user is not None:
+        profile = get_user_profile(
+            str(current_user.id)
+        )
+
+        if profile.get("role") == "customer":
+            customer_user_id = str(
+                current_user.id
+            )
+
     row = {
         "property_id": property_id,
+        "customer_user_id": customer_user_id,
         "full_name": full_name,
         "phone": phone,
         "whatsapp_number": (

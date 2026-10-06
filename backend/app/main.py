@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.auth import router as auth_router
-from app.routes import favorites
+from app.routes import favorites, customer
 from app.routes.broker import router as broker_router
 from app.routes.properties import router as properties_router
 from app.routes.locations import router as locations_router
@@ -49,6 +49,7 @@ app.include_router(auth_router)
 app.include_router(broker_router)
 app.include_router(properties_router)
 app.include_router(favorites.router)
+app.include_router(customer.router)
 app.include_router(locations_router)
 app.include_router(media_router)
 app.include_router(admin_router)

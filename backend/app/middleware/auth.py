@@ -49,6 +49,26 @@ def get_current_user(
         )
 
 
+def get_optional_current_user(
+    authorization: str | None = Header(default=None),
+):
+    """
+    Return the authenticated user when a valid Bearer token
+    is supplied.
+
+    Public requests without an Authorization header remain
+    anonymous.
+
+    If a token is supplied but is invalid or expired, reject
+    it rather than silently treating it as a guest.
+    """
+
+    if not authorization:
+        return None
+
+    return get_current_user(authorization)
+
+
 def get_user_profile(user_id: str):
     try:
         result = (

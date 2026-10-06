@@ -177,6 +177,14 @@ export const api = {
   },
 
 
+  customerEnquiries() {
+    return request("/api/customer/enquiries");
+  },
+
+  customerViewings() {
+    return request("/api/customer/viewings");
+  },
+
   favorites() {
     return request("/api/favorites");
   },

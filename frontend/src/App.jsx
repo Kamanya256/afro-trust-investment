@@ -24,6 +24,9 @@ import AdminAssignmentsPage from "./pages/AdminAssignmentsPage";
 import AdminPropertyReviewPage from "./pages/AdminPropertyReviewPage";
 import AdminPropertiesPage from "./pages/AdminPropertiesPage";
 import BrokerDashboardPage from "./pages/BrokerDashboardPage";
+import CustomerSavedPropertiesPage from "./pages/CustomerSavedPropertiesPage";
+import CustomerEnquiriesPage from "./pages/CustomerEnquiriesPage";
+import CustomerViewingsPage from "./pages/CustomerViewingsPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import HomePage from "./pages/HomePage";
 import PropertyDetailPage from "./pages/PropertyDetailPage";
@@ -73,6 +76,34 @@ export default function App() {
       <Route
         path="/reset-password"
         element={<ResetPasswordPage />}
+      />
+
+
+      <Route
+        path="/customer/enquiries"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <CustomerEnquiriesPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/customer/viewings"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <CustomerViewingsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/customer/saved-properties"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <CustomerSavedPropertiesPage />
+          </ProtectedRoute>
+        }
       />
 
       <Route
