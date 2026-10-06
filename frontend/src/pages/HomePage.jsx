@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import "../styles/public/public-properties.css";
 import React, { useEffect, useMemo, useState } from "react";
 import Header from "../components/Header";
+import FavoriteButton from "../components/property/FavoriteButton";
 import { api } from "../services/api";
 import {
   Search,
@@ -16,7 +17,6 @@ import {
   Users,
   TrendingUp,
   ArrowRight,
-  Heart,
   BedDouble,
   Bath,
   Car,
@@ -234,7 +234,6 @@ const services = [
 
 
 function PropertyCard({ p }) {
-  const [fav, setFav] = useState(false);
   const navigate = useNavigate();
 
   return (
@@ -255,17 +254,10 @@ function PropertyCard({ p }) {
 
         <span className="badge">{p.purpose}</span>
 
-        <button
-          type="button"
-          aria-label="Save property"
-          className={`heart ${fav ? "active" : ""}`}
-          onClick={() => setFav(!fav)}
-        >
-          <Heart
-            size={19}
-            fill={fav ? "currentColor" : "none"}
-          />
-        </button>
+        <FavoriteButton
+          propertyId={p.id}
+          className="heart"
+        />
       </div>
 
       <div className="cardbody">

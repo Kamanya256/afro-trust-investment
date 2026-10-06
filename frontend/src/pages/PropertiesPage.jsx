@@ -25,6 +25,7 @@ import {
 } from "react-router-dom";
 
 import Header from "../components/Header";
+import FavoriteButton from "../components/property/FavoriteButton";
 import { api } from "../services/api";
 
 import "../styles/public/properties.css";
@@ -149,6 +150,12 @@ function PropertyCard({
 
   return (
     <article className="market-property-card">
+      <div className="market-favorite-position">
+        <FavoriteButton
+          propertyId={property.id}
+        />
+      </div>
+
       <button
         type="button"
         className="market-property-photo"

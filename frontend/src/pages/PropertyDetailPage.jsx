@@ -27,6 +27,7 @@ import {
 } from "react-router-dom";
 
 import Header from "../components/Header";
+import FavoriteButton from "../components/property/FavoriteButton";
 import { api } from "../services/api";
 
 import "../styles/public/property-detail.css";
@@ -591,15 +592,22 @@ export default function PropertyDetailPage() {
                     </p>
                   </div>
 
-                  <div className="pd-price-block">
-                    <small>{purpose}</small>
+                  <div className="pd-price-actions">
+                    <div className="pd-price-block">
+                      <small>{purpose}</small>
 
-                    <strong>
-                      {money(
-                        property.price,
-                        property.currency
-                      )}
-                    </strong>
+                      <strong>
+                        {money(
+                          property.price,
+                          property.currency
+                        )}
+                      </strong>
+                    </div>
+
+                    <FavoriteButton
+                      propertyId={property.id}
+                      showLabel
+                    />
                   </div>
                 </div>
 

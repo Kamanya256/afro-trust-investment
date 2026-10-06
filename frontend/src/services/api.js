@@ -176,6 +176,35 @@ export const api = {
     return request("/api/properties/mine");
   },
 
+
+  favorites() {
+    return request("/api/favorites");
+  },
+
+  favoriteStatus(propertyId) {
+    return request(
+      `/api/favorites/${propertyId}/status`
+    );
+  },
+
+  addFavorite(propertyId) {
+    return request(
+      `/api/favorites/${propertyId}`,
+      {
+        method: "POST",
+      }
+    );
+  },
+
+  removeFavorite(propertyId) {
+    return request(
+      `/api/favorites/${propertyId}`,
+      {
+        method: "DELETE",
+      }
+    );
+  },
+
   property(id) {
     return request(`/api/properties/${id}`);
   },
