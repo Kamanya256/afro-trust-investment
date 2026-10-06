@@ -2294,3 +2294,217 @@ code {
     width: 100%;
   }
 }
+
+/* =========================================================
+   AFRO TRUST — ALIGNMENT FIX ONLY
+   Preserve existing visual design
+   ========================================================= */
+
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/*
+ * The original #root was limited to 1126px and had
+ * text-align:center. That was squeezing and misaligning
+ * the admin/property pages.
+ */
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  box-sizing: border-box;
+
+  text-align: left;
+}
+
+/*
+ * Keep the existing Properties V2 appearance.
+ * Only make sure it occupies the available browser width
+ * and remains scrollable.
+ */
+.property-manager-page {
+  width: 100%;
+  max-width: none;
+
+  box-sizing: border-box;
+
+  overflow: visible;
+
+  text-align: left;
+}
+
+.property-manager-header,
+.property-manager-tools,
+.property-manager-count,
+.property-manager-grid {
+  box-sizing: border-box;
+}
+
+/*
+ * Prevent global heading alignment from centering
+ * Property Management content.
+ */
+.property-manager-page h1,
+.property-manager-page h2,
+.property-manager-page h3,
+.property-manager-page p {
+  text-align: left;
+}
+
+/*
+ * Maintain clean alignment between the header,
+ * toolbar, result count and property grid.
+ */
+.property-manager-header,
+.property-manager-tools,
+.property-manager-count,
+.property-manager-grid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*
+ * Allow normal vertical document scrolling.
+ */
+.property-manager-page {
+  min-height: 100vh;
+  height: auto;
+}
+
+
+/* Small-screen alignment only */
+
+@media (max-width: 760px) {
+  .property-manager-page {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .property-manager-header,
+  .property-manager-tools {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   AFRO TRUST — ADMIN SCROLL FIX
+   Layout correction only — no redesign
+   ========================================================= */
+
+/* Browser/document must be allowed to scroll */
+html,
+body {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+
+body {
+  margin: 0;
+}
+
+/* Do not lock the React application viewport */
+#root {
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/*
+ * Existing Admin dashboard layout:
+ * sidebar remains on screen but gets its own vertical
+ * scrollbar whenever its contents are taller than the screen.
+ */
+.admin-shell {
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.admin-sidebar {
+  top: 0;
+
+  height: 100vh;
+  max-height: 100vh;
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+
+  box-sizing: border-box;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/*
+ * Main content must never be height-locked.
+ */
+.admin-main {
+  min-height: 100vh;
+  height: auto !important;
+
+  overflow: visible !important;
+}
+
+/*
+ * Properties page must grow naturally with its cards.
+ */
+.property-manager-page {
+  min-height: 100vh;
+  height: auto !important;
+
+  overflow: visible !important;
+}
+
+/* Make sure property grid itself never clips content */
+.property-manager-grid {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+
+/* Firefox sidebar scrollbar */
+.admin-sidebar {
+  scrollbar-color:
+    rgba(255, 255, 255, 0.28)
+    transparent;
+}
+
+
+/* On smaller screens, sidebar becomes normal page content */
+@media (max-width: 760px) {
+  .admin-sidebar {
+    position: relative !important;
+
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+  }
+
+  .admin-shell {
+    min-height: 100vh;
+    height: auto !important;
+  }
+}

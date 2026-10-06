@@ -1,0 +1,1338 @@
+/* =========================================================
+   AFRO TRUST — PROPERTY MANAGEMENT V2
+   Refined corporate property administration interface
+   ========================================================= */
+
+.admin-nav-add-property {
+  margin-top: -3px;
+  border: 1px solid rgba(255, 138, 0, 0.34) !important;
+  background: rgba(255, 138, 0, 0.07) !important;
+  color: #ffb04a !important;
+  font-weight: 800 !important;
+}
+
+
+/* ---------------------------------------------------------
+   PAGE
+   --------------------------------------------------------- */
+
+.property-manager-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 38px clamp(22px, 4vw, 64px) 72px;
+
+  background:
+    radial-gradient(
+      circle at 95% 0%,
+      rgba(8, 45, 103, 0.055),
+      transparent 28%
+    ),
+    #f4f6f9;
+
+  color: #061d43;
+}
+
+
+/* ---------------------------------------------------------
+   HEADER
+   --------------------------------------------------------- */
+
+.property-manager-header {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto 28px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.property-manager-header > div {
+  max-width: 720px;
+}
+
+.property-manager-header > div > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 24px;
+
+  color: #607086;
+  font-size: 0.86rem;
+  font-weight: 750;
+  text-decoration: none;
+
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.property-manager-header > div > a:hover {
+  color: #082d67;
+  transform: translateX(-2px);
+}
+
+.property-manager-header .admin-eyebrow {
+  margin: 0 0 7px;
+
+  color: #ff8a00;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.property-manager-header h1 {
+  margin: 0 0 8px;
+
+  color: #061d43;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.property-manager-header p:not(.admin-eyebrow) {
+  max-width: 590px;
+  margin: 0;
+
+  color: #66758a;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+
+/* ADD PROPERTY */
+
+.property-manager-header .admin-create-property-button {
+  min-height: 48px;
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 22px;
+
+  border: 1px solid #ff8a00;
+  border-radius: 11px;
+
+  background: #ff8a00;
+  box-shadow: 0 9px 22px rgba(255, 138, 0, 0.19);
+
+  color: #ffffff;
+  font-size: 0.91rem;
+  font-weight: 850;
+  text-decoration: none;
+
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.property-manager-header
+  .admin-create-property-button:hover {
+  transform: translateY(-2px);
+  background: #ed7f00;
+  box-shadow: 0 13px 27px rgba(255, 138, 0, 0.24);
+}
+
+
+/* ---------------------------------------------------------
+   SEARCH + FILTER TOOLBAR
+   --------------------------------------------------------- */
+
+.property-manager-tools {
+  width: 100%;
+  max-width: 1480px;
+  box-sizing: border-box;
+
+  margin: 0 auto 18px;
+  padding: 12px 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  border: 1px solid #e0e6ee;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 5px 18px rgba(6, 29, 67, 0.035);
+}
+
+.property-manager-tools input[type="search"] {
+  width: min(390px, 100%);
+  min-height: 43px;
+  box-sizing: border-box;
+
+  padding: 0 15px;
+
+  border: 1px solid #d7dee8;
+  border-radius: 9px;
+
+  outline: none;
+  background: #f8fafc;
+
+  color: #15243a;
+  font: inherit;
+  font-size: 0.9rem;
+
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.property-manager-tools input[type="search"]::placeholder {
+  color: #98a3b2;
+}
+
+.property-manager-tools input[type="search"]:focus {
+  border-color: #082d67;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(8, 45, 103, 0.08);
+}
+
+
+/* FILTERS */
+
+.property-manager-filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.property-manager-filters button {
+  min-height: 37px;
+
+  padding: 0 13px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #66758a;
+  font-size: 0.8rem;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.property-manager-filters button:hover {
+  color: #082d67;
+  background: #f2f5f9;
+}
+
+.property-manager-filters button.active {
+  border-color: #d8e2f0;
+  background: #eaf0f8;
+  color: #082d67;
+}
+
+
+/* ---------------------------------------------------------
+   RESULT COUNT
+   --------------------------------------------------------- */
+
+.property-manager-count {
+  width: 100%;
+  max-width: 1480px;
+
+  margin: 0 auto 13px;
+
+  color: #8490a0;
+  font-size: 0.82rem;
+}
+
+.property-manager-count strong {
+  color: #263a55;
+  font-size: 0.9rem;
+}
+
+
+/* ---------------------------------------------------------
+   PROPERTY GRID
+   --------------------------------------------------------- */
+
+.property-manager-grid {
+  width: 100%;
+  max-width: 1480px;
+
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(310px, 1fr));
+
+  gap: 22px;
+}
+
+
+/* ---------------------------------------------------------
+   PROPERTY CARD
+   --------------------------------------------------------- */
+
+.property-manager-card {
+  min-width: 0;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid #e0e6ee;
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 3px 7px rgba(6, 29, 67, 0.025),
+    0 12px 28px rgba(6, 29, 67, 0.035);
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.property-manager-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #cad5e4;
+
+  box-shadow:
+    0 8px 18px rgba(6, 29, 67, 0.055),
+    0 20px 38px rgba(6, 29, 67, 0.07);
+}
+
+
+/* IMAGE */
+
+.property-manager-image {
+  position: relative;
+
+  width: 100%;
+  height: 225px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #edf1f6,
+      #e3e9f1
+    );
+
+  color: #8a97a8;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.property-manager-image::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+
+  height: 45%;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(6, 29, 67, 0.14),
+      transparent
+    );
+}
+
+.property-manager-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+
+  transition: transform 320ms ease;
+}
+
+.property-manager-card:hover
+  .property-manager-image img {
+  transform: scale(1.025);
+}
+
+
+/* PUBLISH STATUS */
+
+.pm-live,
+.pm-draft {
+  position: absolute;
+  z-index: 2;
+
+  top: 13px;
+  right: 13px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+
+  backdrop-filter: blur(8px);
+
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 0.025em;
+}
+
+.pm-live::before,
+.pm-draft::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.pm-live {
+  background: rgba(235, 249, 240, 0.95);
+  color: #15713a;
+}
+
+.pm-live::before {
+  background: #25a55a;
+}
+
+.pm-draft {
+  background: rgba(255, 247, 231, 0.96);
+  color: #945b08;
+}
+
+.pm-draft::before {
+  background: #e79a22;
+}
+
+
+/* ---------------------------------------------------------
+   CARD BODY
+   --------------------------------------------------------- */
+
+.property-manager-body {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 19px 20px 20px;
+}
+
+.property-manager-source {
+  width: fit-content;
+
+  margin-bottom: 8px;
+  padding: 4px 7px;
+
+  border-radius: 5px;
+
+  background: #fff4e6;
+
+  color: #d97000;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.085em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.property-manager-body h2 {
+  margin: 0 0 7px;
+
+  color: #0b244a;
+  font-size: 1.06rem;
+  font-weight: 850;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.property-manager-body > p {
+  min-height: 39px;
+
+  margin: 0 0 14px;
+
+  color: #718095;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.property-manager-price {
+  display: block;
+
+  margin: 1px 0 0;
+
+  color: #061d43;
+  font-size: 1.14rem;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+
+/* META */
+
+.property-manager-meta {
+  min-height: 27px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  margin: 14px 0 17px;
+}
+
+.property-manager-meta span {
+  padding: 5px 8px;
+
+  border: 1px solid #e4e9f0;
+  border-radius: 6px;
+
+  background: #f7f9fb;
+
+  color: #68768a;
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+
+/* MANAGE BUTTON */
+
+.property-manager-manage {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+
+  margin-top: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #d6e0ec;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #082d67;
+  font-size: 0.82rem;
+  font-weight: 850;
+  text-decoration: none;
+
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.property-manager-manage:hover {
+  border-color: #082d67;
+
+  background: #082d67;
+  color: #ffffff;
+
+  box-shadow: 0 7px 17px rgba(8, 45, 103, 0.14);
+}
+
+
+/* ---------------------------------------------------------
+   EMPTY / ERROR STATES
+   --------------------------------------------------------- */
+
+.property-manager-page .admin-empty {
+  max-width: 1480px;
+  box-sizing: border-box;
+
+  margin: 25px auto 0;
+  padding: 70px 25px;
+
+  border: 1px dashed #ccd6e3;
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  color: #7a8798;
+  text-align: center;
+}
+
+.property-manager-page > .admin-alert {
+  max-width: 1480px;
+  box-sizing: border-box;
+  margin: 0 auto 18px;
+}
+
+
+/* =========================================================
+   PROPERTY DETAIL / MANAGEMENT CONTROLS
+   ========================================================= */
+
+.property-control-box h2 {
+  margin: 2px 0 18px;
+  color: #061d43;
+}
+
+.property-upload-button {
+  min-height: 43px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 14px;
+
+  border: 1px dashed #9babc0;
+  border-radius: 9px;
+
+  background: #f7f9fc;
+
+  color: #082d67;
+  font-size: 0.82rem;
+  font-weight: 850;
+
+  cursor: pointer;
+
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.property-upload-button:hover {
+  border-color: #082d67;
+  background: #eef3f9;
+}
+
+.property-upload-button input {
+  display: none;
+}
+
+.property-upload-button.compact {
+  min-height: 38px;
+  display: inline-flex;
+  padding: 8px 13px;
+}
+
+
+/* DANGER ZONE */
+
+.property-danger-zone {
+  margin-top: 24px;
+  padding: 16px;
+
+  border: 1px solid #f0caca;
+  border-radius: 11px;
+
+  background: #fffafa;
+}
+
+.property-danger-zone strong {
+  color: #9f2424;
+  font-size: 0.85rem;
+}
+
+.property-danger-zone p {
+  margin: 7px 0 13px;
+
+  color: #805b5b;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.property-danger-zone button {
+  width: 100%;
+  min-height: 39px;
+
+  border: 1px solid #c83a3a;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #aa2929;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.property-danger-zone button:hover {
+  background: #aa2929;
+  color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------
+   PROPERTY EDITOR
+   --------------------------------------------------------- */
+
+.property-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 22px;
+}
+
+.property-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 18px;
+}
+
+.property-edit-grid label {
+  display: grid;
+  gap: 7px;
+
+  color: #45556c;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.property-edit-grid input,
+.property-edit-grid textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px 12px;
+
+  border: 1px solid #d2dae5;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #16243a;
+  font: inherit;
+  font-size: 0.87rem;
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.property-edit-grid input:focus,
+.property-edit-grid textarea:focus {
+  border-color: #082d67;
+  box-shadow: 0 0 0 3px rgba(8, 45, 103, 0.07);
+}
+
+.property-edit-grid textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.property-edit-wide {
+  grid-column: 1 / -1;
+}
+
+.property-save-button {
+  margin-top: 20px;
+}
+
+
+/* ---------------------------------------------------------
+   MEDIA MANAGER
+   --------------------------------------------------------- */
+
+.property-media-manager {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.property-media-item {
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid #e0e6ee;
+  border-radius: 11px;
+
+  background: #f8fafc;
+}
+
+.property-media-item img {
+  width: 100%;
+  height: 155px;
+
+  display: block;
+  object-fit: cover;
+}
+
+.property-media-item > div {
+  display: flex;
+  gap: 7px;
+
+  padding: 9px;
+}
+
+.property-media-item button {
+  flex: 1;
+
+  min-height: 34px;
+
+  padding: 7px 8px;
+
+  border: 1px solid #d2dae5;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #33455d;
+  font-size: 0.72rem;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.property-media-item button:hover {
+  border-color: #082d67;
+  color: #082d67;
+}
+
+.property-media-item button.danger {
+  border-color: #eccaca;
+  color: #a52d2d;
+}
+
+.property-media-item button.danger:hover {
+  border-color: #a52d2d;
+  background: #a52d2d;
+  color: #ffffff;
+}
+
+.property-cover-label {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+
+  padding: 5px 8px;
+
+  border-radius: 6px;
+
+  background: #ff8a00;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (min-width: 1500px) {
+  .property-manager-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .property-manager-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .property-manager-tools input[type="search"] {
+    width: 100%;
+  }
+
+  .property-manager-filters {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .property-manager-page {
+    padding:
+      24px
+      max(15px, env(safe-area-inset-left))
+      50px;
+  }
+
+  .property-manager-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .property-manager-header
+    .admin-create-property-button {
+    width: 100%;
+  }
+
+  .property-manager-tools {
+    padding: 10px;
+  }
+
+  .property-manager-filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .property-manager-filters button {
+    width: 100%;
+  }
+
+  .property-manager-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .property-manager-image {
+    height: 230px;
+  }
+
+  .property-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-edit-wide {
+    grid-column: auto;
+  }
+
+  .property-editor-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .property-media-manager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .property-manager-header h1 {
+    font-size: 2rem;
+  }
+
+  .property-manager-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .property-manager-image {
+    height: 210px;
+  }
+
+  .property-manager-body {
+    padding: 17px;
+  }
+
+  .property-media-manager {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   AFRO TRUST — PROPERTY MANAGEMENT REFINEMENT V3
+   Alignment and consistency only
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   PAGE
+   --------------------------------------------------------- */
+
+.property-manager-page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  padding:
+    34px
+    clamp(24px, 3.5vw, 52px)
+    70px;
+
+  text-align: left;
+}
+
+
+/*
+ * Keep all major property sections on exactly the same
+ * horizontal line.
+ */
+.property-manager-header,
+.property-manager-tools,
+.property-manager-count,
+.property-manager-grid,
+.property-manager-page > .admin-alert,
+.property-manager-page > .admin-empty {
+  width: 100%;
+  max-width: 1320px;
+
+  box-sizing: border-box;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ---------------------------------------------------------
+   HEADER
+   --------------------------------------------------------- */
+
+.property-manager-header {
+  align-items: center;
+
+  margin-bottom: 24px;
+}
+
+.property-manager-header > div {
+  min-width: 0;
+}
+
+.property-manager-header > div > a {
+  margin-bottom: 18px;
+}
+
+.property-manager-header h1 {
+  margin: 0 0 7px;
+
+  font-size: clamp(2rem, 2.8vw, 2.55rem);
+}
+
+.property-manager-header p:not(.admin-eyebrow) {
+  max-width: 620px;
+}
+
+
+/* Add Property remains the principal action */
+
+.property-manager-header .admin-create-property-button {
+  flex: 0 0 auto;
+
+  min-width: 148px;
+  min-height: 44px;
+
+  padding: 0 20px;
+
+  border-radius: 9px;
+}
+
+
+/* ---------------------------------------------------------
+   SEARCH / FILTER PANEL
+   --------------------------------------------------------- */
+
+.property-manager-tools {
+  margin-bottom: 14px;
+
+  padding: 10px 12px;
+
+  gap: 14px;
+
+  border-radius: 11px;
+}
+
+.property-manager-tools input[type="search"] {
+  flex: 1 1 300px;
+
+  width: auto;
+  max-width: 430px;
+
+  min-height: 40px;
+
+  border-radius: 7px;
+}
+
+
+/* Filter controls */
+
+.property-manager-filters {
+  flex: 0 1 auto;
+
+  gap: 4px;
+}
+
+.property-manager-filters button {
+  min-height: 35px;
+
+  padding: 0 11px;
+
+  border-radius: 7px;
+
+  white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   RESULT COUNT
+   --------------------------------------------------------- */
+
+.property-manager-count {
+  margin-top: 0;
+  margin-bottom: 12px;
+
+  padding-left: 2px;
+}
+
+
+/* ---------------------------------------------------------
+   PROPERTY GRID
+   --------------------------------------------------------- */
+
+.property-manager-grid {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* ---------------------------------------------------------
+   PROPERTY CARDS
+   --------------------------------------------------------- */
+
+.property-manager-card {
+  width: 100%;
+  min-width: 0;
+
+  border-radius: 13px;
+
+  box-shadow:
+    0 2px 5px rgba(6, 29, 67, 0.025),
+    0 8px 22px rgba(6, 29, 67, 0.04);
+}
+
+.property-manager-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 12px rgba(6, 29, 67, 0.045),
+    0 14px 30px rgba(6, 29, 67, 0.065);
+}
+
+
+/* Image proportions */
+
+.property-manager-image {
+  height: 205px;
+}
+
+
+/* ---------------------------------------------------------
+   CARD CONTENT
+   --------------------------------------------------------- */
+
+.property-manager-body {
+  padding: 17px 18px 18px;
+}
+
+.property-manager-source {
+  margin-bottom: 7px;
+
+  font-size: 0.68rem;
+}
+
+.property-manager-body h2 {
+  margin-bottom: 6px;
+
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.property-manager-body > p {
+  min-height: 20px;
+
+  margin-bottom: 12px;
+
+  line-height: 1.45;
+}
+
+.property-manager-price {
+  margin-bottom: 13px;
+
+  font-size: 1.08rem;
+}
+
+
+/* Metadata */
+
+.property-manager-meta {
+  margin-bottom: 15px;
+
+  gap: 6px;
+}
+
+.property-manager-meta span {
+  padding: 5px 8px;
+
+  border-radius: 6px;
+
+  font-size: 0.68rem;
+}
+
+
+/* ---------------------------------------------------------
+   MANAGE PROPERTY BUTTON
+   --------------------------------------------------------- */
+
+.property-manager-manage {
+  min-height: 40px;
+
+  border-radius: 8px;
+
+  font-size: 0.78rem;
+}
+
+
+/* ---------------------------------------------------------
+   LARGE DESKTOP
+   --------------------------------------------------------- */
+
+@media (min-width: 1550px) {
+  .property-manager-header,
+  .property-manager-tools,
+  .property-manager-count,
+  .property-manager-grid,
+  .property-manager-page > .admin-alert,
+  .property-manager-page > .admin-empty {
+    max-width: 1420px;
+  }
+
+  .property-manager-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+/* ---------------------------------------------------------
+   MEDIUM DESKTOP / LAPTOP
+   --------------------------------------------------------- */
+
+@media (max-width: 1150px) {
+  .property-manager-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .property-manager-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .property-manager-tools input[type="search"] {
+    width: 100%;
+    max-width: none;
+    flex: none;
+  }
+
+  .property-manager-filters {
+    justify-content: flex-start;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   TABLET / MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .property-manager-page {
+    padding:
+      24px
+      16px
+      50px;
+  }
+
+  .property-manager-header {
+    align-items: stretch;
+    flex-direction: column;
+
+    gap: 18px;
+  }
+
+  .property-manager-header
+    .admin-create-property-button {
+    width: 100%;
+  }
+
+  .property-manager-filters {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 6px;
+  }
+
+  .property-manager-filters button {
+    width: 100%;
+  }
+
+  .property-manager-grid {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .property-manager-image {
+    height: 220px;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   SMALL PHONE
+   --------------------------------------------------------- */
+
+@media (max-width: 430px) {
+  .property-manager-page {
+    padding:
+      20px
+      12px
+      45px;
+  }
+
+  .property-manager-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .property-manager-tools {
+    padding: 9px;
+  }
+
+  .property-manager-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .property-manager-image {
+    height: 195px;
+  }
+}

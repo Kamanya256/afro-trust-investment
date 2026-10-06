@@ -70,7 +70,20 @@ export default function AdminDashboardPage() {
               Dashboard
             </Link>
 
-            <a href="#properties">Property Moderation</a>
+            <Link to="/admin/properties">
+              Properties
+            </Link>
+
+            <Link
+              className="admin-nav-add-property"
+              to="/admin/properties/new"
+            >
+              + Add Property
+            </Link>
+
+            <a href="#properties">
+              Property Moderation
+            </a>
 
             <Link to="/admin/brokers">
               Broker Verification

@@ -22,9 +22,12 @@ import AdminCreateStaffPage from "./pages/AdminCreateStaffPage";
 import AdminStaffDetailPage from "./pages/AdminStaffDetailPage";
 import AdminAssignmentsPage from "./pages/AdminAssignmentsPage";
 import AdminPropertyReviewPage from "./pages/AdminPropertyReviewPage";
+import AdminPropertiesPage from "./pages/AdminPropertiesPage";
 import BrokerDashboardPage from "./pages/BrokerDashboardPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import HomePage from "./pages/HomePage";
+import PropertyDetailPage from "./pages/PropertyDetailPage";
+import PropertiesPage from "./pages/PropertiesPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
@@ -35,6 +38,17 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+
+      <Route
+        path="/properties"
+        element={<PropertiesPage />}
+      />
+
+      <Route
+        path="/properties/:id"
+        element={<PropertyDetailPage />}
+      />
+
 
       <Route
           path="/staff/setup"
@@ -221,6 +235,17 @@ export default function App() {
             ]}
           >
             <AdminDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/properties"
+        element={
+          <ProtectedRoute
+            allowedRoles={["admin", "super_admin"]}
+          >
+            <AdminPropertiesPage />
           </ProtectedRoute>
         }
       />

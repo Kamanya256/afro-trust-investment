@@ -1,0 +1,672 @@
+/* =========================================================
+   AFRO TRUST — PROPERTY MANAGEMENT DETAIL
+   Scoped to .admin-review-page
+   ========================================================= */
+
+.admin-review-page {
+  width: 100%;
+  max-width: 1320px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 34px clamp(24px, 3.5vw, 52px) 70px;
+
+  box-sizing: border-box;
+
+  color: #17243a;
+  text-align: left;
+}
+
+
+/* HEADER */
+
+.admin-review-page .admin-review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 28px;
+
+  margin-bottom: 24px;
+}
+
+.admin-review-page .admin-review-header > div {
+  min-width: 0;
+}
+
+.admin-review-page .admin-review-header > div > a {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: #52657d;
+
+  font-size: 0.78rem;
+  font-weight: 750;
+
+  text-decoration: none;
+}
+
+.admin-review-page .admin-review-header > div > a:hover {
+  color: #082d67;
+}
+
+.admin-review-page .admin-eyebrow {
+  margin: 0 0 7px;
+
+  color: #ff8a00;
+
+  font-size: 0.68rem;
+  font-weight: 900;
+
+  letter-spacing: 0.12em;
+}
+
+.admin-review-page .admin-review-header h1 {
+  margin: 0;
+
+  color: #061d43;
+
+  font-size: clamp(1.8rem, 2.8vw, 2.45rem);
+  font-weight: 900;
+
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+
+/* STATUS */
+
+.admin-review-page .admin-review-statuses {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 13px;
+}
+
+.admin-review-page .admin-review-statuses > span {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 27px;
+
+  padding: 0 9px;
+
+  border: 1px solid #dce3ec;
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #52657d;
+
+  font-size: 0.68rem;
+  font-weight: 800;
+
+  text-transform: capitalize;
+}
+
+.admin-review-page .admin-review-statuses .approved {
+  border-color: #b8e2ca;
+
+  background: #edf9f2;
+
+  color: #187143;
+}
+
+.admin-review-page .admin-review-statuses .pending {
+  border-color: #f3d7a5;
+
+  background: #fff8e9;
+
+  color: #95610d;
+}
+
+.admin-review-page .admin-review-statuses .rejected {
+  border-color: #efc1c1;
+
+  background: #fff1f1;
+
+  color: #a43232;
+}
+
+
+/* PUBLIC WEBSITE BUTTON */
+
+.admin-review-page .admin-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+
+  padding: 0 15px;
+
+  border: 1px solid #ccd6e2;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #082d67;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-review-page .admin-home-link:hover {
+  border-color: #082d67;
+
+  background: #f7f9fc;
+}
+
+
+/* ALERTS */
+
+.admin-review-page .admin-alert {
+  margin-bottom: 18px;
+  padding: 12px 15px;
+
+  border-radius: 8px;
+
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.admin-review-page .admin-alert-error {
+  border: 1px solid #efc3c3;
+
+  background: #fff3f3;
+
+  color: #9b3030;
+}
+
+.admin-review-page .admin-alert-success {
+  border: 1px solid #bce0ca;
+
+  background: #effaf3;
+
+  color: #17663d;
+}
+
+
+/* =========================================================
+   MAIN TWO-COLUMN LAYOUT
+   ========================================================= */
+
+.admin-review-page .admin-review-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(270px, 0.75fr);
+
+  gap: 22px;
+
+  align-items: start;
+}
+
+.admin-review-page .admin-review-layout > div,
+.admin-review-page .admin-review-layout > aside {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   GALLERY
+   ========================================================= */
+
+.admin-review-page .admin-gallery {
+  margin-bottom: 20px;
+
+  padding: 10px;
+
+  border: 1px solid #e0e6ee;
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 4px 18px rgba(6, 29, 67, 0.04);
+}
+
+.admin-review-page .admin-gallery-main {
+  width: 100%;
+  height: clamp(300px, 40vw, 490px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  background: #eef2f6;
+
+  color: #718096;
+
+  font-size: 0.8rem;
+}
+
+.admin-review-page .admin-gallery-main img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.admin-review-page .admin-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+
+  margin-top: 9px;
+
+  overflow-x: auto;
+
+  padding-bottom: 2px;
+}
+
+.admin-review-page .admin-gallery-thumbs button {
+  flex: 0 0 74px;
+
+  width: 74px;
+  height: 58px;
+
+  padding: 2px;
+
+  overflow: hidden;
+
+  border: 2px solid transparent;
+  border-radius: 7px;
+
+  background: #edf1f5;
+
+  cursor: pointer;
+}
+
+.admin-review-page .admin-gallery-thumbs button.active {
+  border-color: #ff8a00;
+}
+
+.admin-review-page .admin-gallery-thumbs img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  border-radius: 4px;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.admin-review-page .admin-review-card,
+.admin-review-page .admin-detail-card {
+  margin-bottom: 18px;
+
+  padding: 21px;
+
+  border: 1px solid #e0e6ee;
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 4px 18px rgba(6, 29, 67, 0.035);
+}
+
+.admin-review-page .admin-review-card h2,
+.admin-review-page .admin-detail-card h2 {
+  margin: 0 0 17px;
+
+  color: #061d43;
+
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+
+/* PROPERTY INFORMATION GRID */
+
+.admin-review-page .admin-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 9px;
+}
+
+.admin-review-page .admin-detail {
+  min-width: 0;
+
+  padding: 11px 12px;
+
+  border: 1px solid #e5eaf0;
+  border-radius: 8px;
+
+  background: #fafbfd;
+}
+
+.admin-review-page .admin-detail span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #7a8798;
+
+  font-size: 0.65rem;
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+
+  text-transform: uppercase;
+}
+
+.admin-review-page .admin-detail strong {
+  display: block;
+
+  overflow-wrap: anywhere;
+
+  color: #17243a;
+
+  font-size: 0.82rem;
+  font-weight: 750;
+
+  line-height: 1.4;
+}
+
+
+/* DESCRIPTION */
+
+.admin-review-page .admin-description {
+  margin-top: 18px;
+  padding-top: 17px;
+
+  border-top: 1px solid #e8edf3;
+}
+
+.admin-review-page .admin-description h3 {
+  margin: 0 0 7px;
+
+  color: #061d43;
+
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.admin-review-page .admin-description p {
+  margin: 0;
+
+  color: #58697e;
+
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+
+/* =========================================================
+   PROPERTY EDITOR
+   ========================================================= */
+
+.admin-review-page .property-editor-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  margin-bottom: 18px;
+}
+
+.admin-review-page .property-edit-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.admin-review-page .property-edit-grid label {
+  min-width: 0;
+
+  display: grid;
+
+  gap: 6px;
+
+  color: #52657d;
+
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.admin-review-page .property-edit-grid input,
+.admin-review-page .property-edit-grid textarea,
+.admin-review-page .property-edit-grid select {
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  padding: 10px 11px;
+
+  border: 1px solid #d7dfe8;
+  border-radius: 7px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #17243a;
+
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.admin-review-page .property-edit-grid input:focus,
+.admin-review-page .property-edit-grid textarea:focus,
+.admin-review-page .property-edit-grid select:focus {
+  border-color: #082d67;
+
+  box-shadow:
+    0 0 0 3px rgba(8, 45, 103, 0.08);
+}
+
+.admin-review-page .property-edit-grid textarea {
+  min-height: 120px;
+
+  resize: vertical;
+}
+
+
+/* =========================================================
+   MEDIA MANAGEMENT
+   ========================================================= */
+
+.admin-review-page .property-media-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.admin-review-page .property-media-item {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e0e6ee;
+  border-radius: 9px;
+
+  background: #ffffff;
+}
+
+.admin-review-page .property-media-item img {
+  width: 100%;
+  height: 125px;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.admin-review-page button {
+  font-family: inherit;
+}
+
+.admin-review-page .admin-primary-button,
+.admin-review-page .admin-review-button {
+  min-height: 40px;
+
+  padding: 0 15px;
+
+  border: 1px solid #082d67;
+  border-radius: 8px;
+
+  background: #082d67;
+
+  color: #ffffff;
+
+  font-size: 0.75rem;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.admin-review-page .admin-primary-button:hover,
+.admin-review-page .admin-review-button:hover {
+  background: #061d43;
+}
+
+.admin-review-page button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   DANGER ZONE
+   ========================================================= */
+
+.admin-review-page .admin-danger-zone {
+  margin-top: 22px;
+
+  padding: 19px;
+
+  border: 1px solid #efcaca;
+  border-radius: 10px;
+
+  background: #fffafa;
+}
+
+.admin-review-page .admin-danger-zone h2,
+.admin-review-page .admin-danger-zone h3 {
+  color: #9d2929;
+}
+
+.admin-review-page .admin-danger-button {
+  min-height: 40px;
+
+  padding: 0 14px;
+
+  border: 1px solid #c43a3a;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #b22f2f;
+
+  font-size: 0.74rem;
+  font-weight: 850;
+
+  cursor: pointer;
+}
+
+.admin-review-page .admin-danger-button:hover:not(:disabled) {
+  background: #b52e2e;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .admin-review-page .admin-review-layout {
+    grid-template-columns:
+      minmax(0, 1.45fr)
+      minmax(250px, 0.8fr);
+  }
+
+  .admin-review-page .property-media-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 850px) {
+  .admin-review-page .admin-review-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-review-page .admin-review-layout > aside {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .admin-review-page {
+    padding:
+      24px
+      15px
+      55px;
+  }
+
+  .admin-review-page .admin-review-header {
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+  .admin-review-page .admin-home-link {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+  .admin-review-page .admin-gallery-main {
+    height: 260px;
+  }
+
+  .admin-review-page .admin-detail-grid,
+  .admin-review-page .property-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-review-page .property-media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-review-page .property-editor-heading {
+    flex-direction: column;
+  }
+}

@@ -65,6 +65,10 @@ export default function AddPropertyPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
+  const isAdmin =
+    user?.role === "admin" ||
+    user?.role === "super_admin";
+
   const [form, setForm] = useState(initialForm);
 
   const [categories, setCategories] = useState([]);
@@ -359,9 +363,11 @@ export default function AddPropertyPage() {
     setSubmitting(true);
 
     try {
-      const result = await api.createProperty(
-        buildPayload()
-      );
+      const payload = buildPayload();
+
+      const result = isAdmin
+        ? await api.createAdminProperty(payload)
+        : await api.createProperty(payload);
 
       setCreatedProperty(result.data);
 
@@ -395,8 +401,6 @@ export default function AddPropertyPage() {
     setUploading(true);
 
     try {
-      const uploaded = [];
-
       for (const file of files) {
         if (!file.type.startsWith("image/")) {
           throw new Error(
@@ -409,20 +413,46 @@ export default function AddPropertyPage() {
             `${file.name} is larger than 10 MB.`
           );
         }
-
-        const result =
-          await api.uploadPropertyImage(
-            createdProperty.id,
-            file
-          );
-
-        uploaded.push(result.data);
       }
 
-      setImages((current) => [
-        ...current,
-        ...uploaded,
-      ]);
+      /*
+       * Upload concurrently instead of waiting for each
+       * photograph one at a time.
+       *
+       * Limit each batch to 4 simultaneous requests so we
+       * improve speed without unnecessarily overloading the
+       * development server or storage service.
+       */
+      const uploaded = [];
+
+      for (let index = 0; index < files.length; index += 4) {
+        const batch = files.slice(index, index + 4);
+
+        const results = await Promise.all(
+          batch.map((file) =>
+            api.uploadPropertyImage(
+              createdProperty.id,
+              file
+            )
+          )
+        );
+
+        uploaded.push(
+          ...results
+            .map((result) => result.data)
+            .filter(Boolean)
+        );
+      }
+
+      /*
+       * Refresh from the backend because simultaneous uploads
+       * may race when deciding which photograph is the first
+       * cover image.
+       */
+      const refreshed =
+        await api.propertyImages(createdProperty.id);
+
+      setImages(refreshed.data || uploaded);
 
       setSuccess(
         `${uploaded.length} photo${
@@ -444,6 +474,51 @@ export default function AddPropertyPage() {
       }
     } finally {
       setUploading(false);
+    }
+  }
+
+
+  async function publishAdminProperty() {
+    if (!isAdmin || !createdProperty?.id) {
+      return;
+    }
+
+    if (!images.length) {
+      setError(
+        "Upload at least one property photo before publishing."
+      );
+      return;
+    }
+
+    setError("");
+    setSuccess("");
+    setSubmitting(true);
+
+    try {
+      const result =
+        await api.publishAdminProperty(
+          createdProperty.id
+        );
+
+      setCreatedProperty((current) => ({
+        ...current,
+        ...(result.data || {}),
+        verification_status: "approved",
+        is_published: true,
+      }));
+
+      setSuccess(
+        "Property published successfully. It is now available to customers."
+      );
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -495,9 +570,11 @@ export default function AddPropertyPage() {
 
 
   const dashboardPath =
-    user?.role === "broker"
-      ? "/broker/dashboard"
-      : "/";
+    isAdmin
+      ? "/admin/dashboard"
+      : user?.role === "broker"
+        ? "/broker/dashboard"
+        : "/";
 
 
   if (loadingMetadata) {
@@ -544,9 +621,16 @@ export default function AddPropertyPage() {
           </h1>
 
           <p>
-            Properties submitted by brokers and owners
-            remain private until reviewed and approved
-            by Afro Trust Investments.
+            {isAdmin
+              ? (
+                "Create an official Afro Trust listing, add "
+                + "property photos and publish it when ready."
+              )
+              : (
+                "Properties submitted by brokers and owners "
+                + "remain private until reviewed and approved "
+                + "by Afro Trust Investments."
+              )}
           </p>
         </div>
 
@@ -1020,10 +1104,18 @@ export default function AddPropertyPage() {
               <CheckCircle2 />
 
               <p>
-                Saving creates a private pending
-                listing. You will add photographs
-                next. Afro Trust must approve the
-                listing before customers can see it.
+                {isAdmin
+                  ? (
+                    "Save the Afro Trust listing first, then "
+                    + "add photographs and publish it when "
+                    + "everything is ready."
+                  )
+                  : (
+                    "Saving creates a private pending listing. "
+                    + "You will add photographs next. Afro "
+                    + "Trust must approve the listing before "
+                    + "customers can see it."
+                  )}
               </p>
             </div>
 
@@ -1168,6 +1260,62 @@ export default function AddPropertyPage() {
             >
               Finish listing
             </button>
+
+            {isAdmin && (
+              <div
+                style={{
+                  marginTop: "28px",
+                  paddingTop: "24px",
+                  borderTop: "1px solid #e5e7eb",
+                }}
+              >
+                {!createdProperty?.is_published ? (
+                  <>
+                    <button
+                      type="button"
+                      className="primary form-submit"
+                      disabled={
+                        submitting ||
+                        uploading ||
+                        !images.length
+                      }
+                      onClick={publishAdminProperty}
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2
+                            size={18}
+                            className="spin"
+                          />
+                          Publishing property...
+                        </>
+                      ) : (
+                        "Publish Property"
+                      )}
+                    </button>
+
+                    {!images.length && (
+                      <p
+                        style={{
+                          marginTop: "10px",
+                          color: "#64748b",
+                        }}
+                      >
+                        Add at least one photograph to
+                        enable publishing.
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <div className="form-success">
+                    <CheckCircle2 size={19} />
+                    This Afro Trust property is published
+                    and visible to customers.
+                  </div>
+                )}
+              </div>
+            )}
+
           </section>
         )}
       </main>

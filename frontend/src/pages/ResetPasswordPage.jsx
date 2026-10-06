@@ -109,6 +109,107 @@ export default function ResetPasswordPage() {
         throw updateError;
       }
 
+      /*
+       * A password-recovery session is also used for first-time
+       * staff setup.
+       *
+       * Staff members remain inactive until they complete
+       * onboarding and management approves them, so we must not
+       * sign them out before checking whether this is an
+       * unfinished staff account.
+       */
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session?.access_token) {
+        throw new Error(
+          "Your password was changed, but the recovery session is no longer available. Please request a new recovery link."
+        );
+      }
+
+      let staffOnboarding = null;
+
+      try {
+        const response = await fetch(
+          "http://127.0.0.1:5000/api/operations/staff/onboarding/me",
+          {
+            method: "GET",
+            headers: {
+              Authorization:
+                `Bearer ${session.access_token}`,
+              Accept: "application/json",
+            },
+          }
+        );
+
+        if (response.ok) {
+          staffOnboarding = await response.json();
+        }
+      } catch (staffCheckError) {
+        console.warn(
+          "Unable to check staff onboarding status:",
+          staffCheckError
+        );
+      }
+
+      const staff =
+        staffOnboarding?.staff ||
+        staffOnboarding?.data?.staff ||
+        null;
+
+      const onboardingStatus =
+        staff?.onboarding_status || null;
+
+      const unfinishedStaffStatuses = [
+        "invited",
+        "profile_incomplete",
+        "profile_submitted",
+        "pending_approval",
+        "rejected",
+      ];
+
+      if (
+        staff &&
+        unfinishedStaffStatuses.includes(
+          onboardingStatus
+        )
+      ) {
+        localStorage.setItem(
+          "afro_trust_access_token",
+          session.access_token
+        );
+
+        if (session.refresh_token) {
+          localStorage.setItem(
+            "afro_trust_refresh_token",
+            session.refresh_token
+          );
+        }
+
+        localStorage.setItem(
+          "afro_trust_user",
+          JSON.stringify({
+            id: session.user.id,
+            email: session.user.email,
+            role: "staff",
+            is_active: false,
+            onboarding_status:
+              onboardingStatus,
+          })
+        );
+
+        navigate("/staff/setup", {
+          replace: true,
+          state: {
+            message:
+              "Password created successfully. Complete your employee profile to continue.",
+          },
+        });
+
+        return;
+      }
+
       await supabase.auth.signOut();
 
       localStorage.removeItem(

@@ -225,3 +225,51 @@ def get_current_property_supplier(
             "can submit properties."
         ),
     )
+
+
+def get_current_admin(
+    authorization: str | None = Header(default=None),
+):
+    """
+    Authenticate an Afro Trust administrator.
+
+    Both admin and super_admin may use ordinary administration
+    functions.
+    """
+
+    user = get_current_user(authorization)
+    user_id = str(user.id)
+    profile = get_user_profile(user_id)
+
+    if profile["role"] not in {"admin", "super_admin"}:
+        raise HTTPException(
+            status_code=403,
+            detail="Administrator access required.",
+        )
+
+    return {
+        "user": user,
+        "profile": profile,
+        "is_super_admin": profile["role"] == "super_admin",
+    }
+
+
+def get_current_super_admin(
+    authorization: str | None = Header(default=None),
+):
+    """
+    Authenticate a Super Admin.
+
+    Reserved for actions that should not be available to ordinary
+    administrators.
+    """
+
+    auth = get_current_admin(authorization)
+
+    if auth["profile"]["role"] != "super_admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Super Admin access required.",
+        )
+
+    return auth

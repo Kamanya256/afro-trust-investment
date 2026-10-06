@@ -6,6 +6,8 @@ from app.routes.broker import router as broker_router
 from app.routes.properties import router as properties_router
 from app.routes.locations import router as locations_router
 from app.routes.media import router as media_router
+from app.routes.admin import router as admin_router
+from app.routes.staff_operations import router as staff_operations_router
 from app.routes.supabase_test import router as supabase_router
 
 
@@ -47,4 +49,6 @@ app.include_router(broker_router)
 app.include_router(properties_router)
 app.include_router(locations_router)
 app.include_router(media_router)
+app.include_router(admin_router)
+app.include_router(staff_operations_router)
 app.include_router(supabase_router)

@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from app.config.supabase import supabase
 from app.middleware.auth import get_current_admin
-from app.models.property import PropertyCreateRequest
+from app.models.property import PropertyCreateRequest, PropertyUpdateRequest
 
 
 router = APIRouter(
@@ -75,7 +75,7 @@ def create_afro_trust_property(
         record_moderation(
             property_row=property_row,
             auth=auth,
-            action="created_internal",
+            action="approved",
             new_status="approved",
             new_published=False,
             notes="Property created internally by Afro Trust.",
@@ -378,6 +378,248 @@ def admin_property_detail(
             "supplier": supplier,
             "moderation_history": history,
         },
+    }
+
+
+
+
+@router.patch("/properties/{property_id}")
+def update_afro_trust_property(
+    property_id: str,
+    payload: PropertyUpdateRequest,
+    auth: dict = Depends(get_current_admin),
+):
+    """
+    Edit a property entered directly by Afro Trust.
+
+    Unlike supplier edits, this does not return the property
+    to pending approval and does not automatically unpublish it.
+    """
+    property_row = get_property_or_404(property_id)
+
+    if property_row.get("listing_source") != "afro_trust":
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "Direct editing is only available for "
+                "Afro Trust internal listings."
+            ),
+        )
+
+    changes = payload.model_dump(
+        exclude_unset=True,
+        exclude_none=True,
+        mode="json",
+    )
+
+    if not changes:
+        raise HTTPException(
+            status_code=400,
+            detail="No property changes supplied.",
+        )
+
+    # These workflow/security fields must never be changed
+    # through the general property editor.
+    protected = {
+        "id",
+        "submitted_by",
+        "listing_source",
+        "broker_id",
+        "owner_id",
+        "verification_status",
+        "is_published",
+        "is_featured",
+        "created_at",
+    }
+
+    for field in protected:
+        changes.pop(field, None)
+
+    if "title" in changes:
+        changes["slug"] = property_slug(changes["title"])
+
+    result = (
+        supabase.table("properties")
+        .update(changes)
+        .eq("id", property_id)
+        .eq("listing_source", "afro_trust")
+        .execute()
+    )
+
+    if not result.data:
+        raise HTTPException(
+            status_code=404,
+            detail="Afro Trust property not found.",
+        )
+
+    return {
+        "success": True,
+        "message": "Property details updated successfully.",
+        "data": result.data[0],
+    }
+
+
+@router.delete("/properties/{property_id}")
+def delete_afro_trust_property(
+    property_id: str,
+    auth: dict = Depends(get_current_admin),
+):
+    """
+    Permanently delete an Afro Trust internal listing.
+
+    Supplier listings are intentionally excluded from this
+    destructive endpoint.
+    """
+    property_row = get_property_or_404(property_id)
+
+    if property_row.get("listing_source") != "afro_trust":
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "Only Afro Trust internal listings can be "
+                "permanently deleted here."
+            ),
+        )
+
+    images = (
+        supabase.table("property_images")
+        .select("id,storage_path")
+        .eq("property_id", property_id)
+        .execute()
+    ).data or []
+
+    # Remove Storage objects first.
+    storage_paths = [
+        row["storage_path"]
+        for row in images
+        if row.get("storage_path")
+    ]
+
+    if storage_paths:
+        try:
+            supabase.storage.from_("property-images").remove(
+                storage_paths
+            )
+        except Exception:
+            # Database cleanup can still continue if a storage
+            # object was already missing.
+            pass
+
+    # Explicit cleanup avoids depending entirely on cascade rules.
+    cleanup_tables = [
+        "property_images",
+        "property_videos",
+        "property_moderation_history",
+    ]
+
+    for table in cleanup_tables:
+        try:
+            (
+                supabase.table(table)
+                .delete()
+                .eq("property_id", property_id)
+                .execute()
+            )
+        except Exception:
+            # Some optional related tables may have different
+            # FK behaviour. The final property delete will expose
+            # any real remaining FK restriction.
+            pass
+
+    try:
+        result = (
+            supabase.table("properties")
+            .delete()
+            .eq("id", property_id)
+            .eq("listing_source", "afro_trust")
+            .execute()
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "This property has related operational records "
+                "and cannot yet be permanently deleted. "
+                f"{exc}"
+            ),
+        )
+
+    return {
+        "success": True,
+        "message": "Property permanently deleted.",
+        "data": result.data,
+    }
+
+
+@router.post("/properties/{property_id}/publish")
+def publish_afro_trust_property(
+    property_id: str,
+    auth: dict = Depends(get_current_admin),
+):
+    """
+    Direct publishing workflow for listings entered internally
+    by Afro Trust Investments.
+
+    Broker and property-owner listings must continue through
+    the normal moderation/approval workflow.
+    """
+
+    property_row = get_property_or_404(property_id)
+
+    if property_row.get("listing_source") != "afro_trust":
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "Direct publishing is only available for "
+                "Afro Trust internal listings."
+            ),
+        )
+
+    images_result = (
+        supabase.table("property_images")
+        .select("id")
+        .eq("property_id", property_id)
+        .limit(1)
+        .execute()
+    )
+
+    if not images_result.data:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Upload at least one property photo before "
+                "publishing."
+            ),
+        )
+
+    result = (
+        supabase.table("properties")
+        .update(
+            {
+                "verification_status": "approved",
+                "is_published": True,
+            }
+        )
+        .eq("id", property_id)
+        .execute()
+    )
+
+    record_moderation(
+        property_row,
+        auth,
+        action="published",
+        new_status="approved",
+        new_published=True,
+        reason="Afro Trust internal listing published.",
+        notes=None,
+    )
+
+    return {
+        "success": True,
+        "message": (
+            "Afro Trust property published successfully."
+        ),
+        "data": result.data[0] if result.data else None,
     }
 
 
@@ -1767,8 +2009,8 @@ def update_admin_enquiry(
     allowed_statuses = {
         "new",
         "contacted",
-        "viewing_arranged",
-        "qualified",
+        "viewing_scheduled",
+        "negotiating",
         "closed",
         "lost",
     }
@@ -2066,7 +2308,7 @@ def create_viewing_from_enquiry(
         supabase.table("enquiries")
         .update(
             {
-                "status": "viewing_arranged",
+                "status": "viewing_scheduled",
             }
         )
         .eq("id", enquiry_id)

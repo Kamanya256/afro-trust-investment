@@ -148,8 +148,28 @@ export const api = {
     );
   },
 
-  publicProperties() {
-    return request("/api/properties");
+  publicProperties(params = {}) {
+    const query = new URLSearchParams();
+
+    Object.entries(params).forEach(
+      ([key, value]) => {
+        if (
+          value !== undefined &&
+          value !== null &&
+          value !== ""
+        ) {
+          query.set(key, String(value));
+        }
+      }
+    );
+
+    const suffix = query.toString()
+      ? `?${query.toString()}`
+      : "";
+
+    return request(
+      `/api/properties${suffix}`
+    );
   },
 
   myProperties() {
@@ -158,6 +178,39 @@ export const api = {
 
   property(id) {
     return request(`/api/properties/${id}`);
+  },
+
+  submitPropertyEnquiry(propertyId, payload) {
+    return request(
+      `/api/properties/${propertyId}/enquiries`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  trackPropertyView(propertyId, source = "website") {
+    return request(
+      `/api/properties/${propertyId}/track-view`,
+      {
+        method: "POST",
+        body: JSON.stringify({ source }),
+      }
+    );
+  },
+
+  trackWhatsAppClick(
+    propertyId,
+    source = "whatsapp"
+  ) {
+    return request(
+      `/api/properties/${propertyId}/track-whatsapp`,
+      {
+        method: "POST",
+        body: JSON.stringify({ source }),
+      }
+    );
   },
 
   createProperty(payload) {
@@ -195,6 +248,25 @@ export const api = {
 
   adminProperty(id) {
     return request(`/api/admin/properties/${id}`);
+  },
+
+  updateAdminProperty(id, payload) {
+    return request(`/api/admin/properties/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteAdminProperty(id) {
+    return request(`/api/admin/properties/${id}`, {
+      method: "DELETE",
+    });
+  },
+
+  publishAdminProperty(id) {
+    return request(`/api/admin/properties/${id}/publish`, {
+      method: "POST",
+    });
   },
 
   approveProperty(id, payload = {}) {

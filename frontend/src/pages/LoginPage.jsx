@@ -45,8 +45,24 @@ export default function LoginPage() {
     setSubmitting(true);
 
     try {
-      await login(form.email.trim(), form.password);
-      navigate("/broker/dashboard");
+      const result = await login(
+        form.email.trim(),
+        form.password
+      );
+
+      const role = result?.user?.role;
+
+      if (role === "super_admin" || role === "admin") {
+        navigate("/admin/dashboard", { replace: true });
+      } else if (role === "broker") {
+        navigate("/broker/dashboard", { replace: true });
+      } else if (role === "property_owner") {
+        navigate("/owner/dashboard", { replace: true });
+      } else if (role === "staff") {
+        navigate("/operations/dashboard", { replace: true });
+      } else {
+        navigate("/", { replace: true });
+      }
     } catch (err) {
       setError(err.message);
     } finally {

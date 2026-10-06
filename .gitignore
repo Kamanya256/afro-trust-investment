@@ -42,3 +42,10 @@ backend-node/
 *.accidental-backup
 *.duplicate-backup
 *.bak
+
+# Local development backups
+backups/
+*.backup-*
+*.backup-before-*
+*.backup-property-*
+*.backup-sidebar-*
