@@ -1,3 +1,4 @@
+from app.routes.marketplace_requests import router as marketplace_requests_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -55,3 +56,4 @@ app.include_router(media_router)
 app.include_router(admin_router)
 app.include_router(staff_operations_router)
 app.include_router(supabase_router)
+app.include_router(marketplace_requests_router)
