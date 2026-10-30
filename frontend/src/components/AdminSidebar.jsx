@@ -65,6 +65,13 @@ export default function AdminSidebar() {
 
             <NavLink
               className={navClass}
+              to="/admin/marketplace-providers"
+            >
+              Marketplace Providers
+            </NavLink>
+
+            <NavLink
+              className={navClass}
               to="/admin/brokers"
             >
               Broker Verification

@@ -20,3 +20,25 @@ if not SUPABASE_SECRET_KEY:
     raise RuntimeError(
         "SUPABASE_SECRET_KEY is missing from the .env file"
     )
+
+
+
+# Authentication verification strategy.
+#
+# remote:
+#   Verify access tokens through Supabase Auth.
+#
+# local:
+#   Reserved for locally verified Supabase JWTs.
+#   Do not enable until middleware integration and
+#   security testing are complete.
+#
+AUTH_VERIFICATION_MODE = os.getenv(
+    "AUTH_VERIFICATION_MODE",
+    "remote",
+).strip().lower()
+
+if AUTH_VERIFICATION_MODE not in {"remote", "local"}:
+    raise RuntimeError(
+        "AUTH_VERIFICATION_MODE must be 'remote' or 'local'."
+    )

@@ -1,4 +1,7 @@
--- Migration 018: Atomic marketplace request creation
+
+cd ~/Desktop/afro-trust-investments
+
+nano database/migrations/018_create_marketplace_request_rpc.sql-- Migration 018: Atomic marketplace request creation
 -- Requires migrations 013–017.
 
 BEGIN;
@@ -24,7 +27,22 @@ DECLARE
     v_item jsonb;
     v_item_kind text;
     v_product_id uuid;
-    v_service_id uuid;
+    v_servicecd ~/Desktop/afro-trust-investments
+
+nano database/migrations/018_create_marketplace_request_rpc.sql-- Migration 018: Atomic marketplace request creation
+-- Requires migrations 013–017.
+
+BEGIN;
+
+CREATE OR REPLACE FUNCTION public.create_marketplace_request(
+    p_customer_user_id uuid,
+    p_request_type text,
+    p_subject text,
+    p_message text,
+    p_contact_method text,
+    p_request_kind text,
+
+_id uuid;
     v_quantity numeric;
     v_has_product boolean := false;
     v_has_service boolean := false;
@@ -253,3 +271,4 @@ GRANT EXECUTE ON FUNCTION public.create_marketplace_request(
 ) TO service_role;
 
 COMMIT;
+

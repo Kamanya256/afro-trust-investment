@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function dashboardForRole(role) {
@@ -26,6 +26,7 @@ export default function ProtectedRoute({
   allowedRoles,
 }) {
   const { user, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -36,6 +37,13 @@ export default function ProtectedRoute({
   }
 
   if (!user) {
+    if (location.pathname === "/become-a-supplier") {
+      sessionStorage.setItem(
+        "afro_trust_login_return_to",
+        "/become-a-supplier"
+      );
+    }
+
     return <Navigate to="/login" replace />;
   }
 

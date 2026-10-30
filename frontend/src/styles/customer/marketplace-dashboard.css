@@ -1,0 +1,24 @@
+/* Customer marketplace upgrade — responsive, isolated styles */
+.at-customer-welcome{background:linear-gradient(115deg,#123d2c,#216846);color:#fff;padding:32px;border-radius:18px;margin-bottom:25px}
+.at-customer-welcome span{letter-spacing:.12em;font-size:12px;font-weight:700}
+.at-customer-welcome h1{color:#fff;margin:12px 0;font-size:clamp(27px,3vw,40px)}
+.at-customer-welcome p{color:#e5f5eb;max-width:650px}
+.at-customer-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.at-customer-category{display:block;text-decoration:none;color:#183d2c;background:white;border:1px solid #dce8df;border-radius:14px;padding:22px;transition:transform .15s,border-color .15s}
+.at-customer-category:hover{transform:translateY(-2px);border-color:#176b45}
+.at-customer-category h2{font-size:18px;margin:14px 0 8px;color:#153b29}
+.at-customer-category p{font-size:14px;color:#617468;line-height:1.5}
+.at-customer-category span{font-weight:700;color:#176b45}
+.at-shop-purchase{margin-top:14px}
+.at-shop-purchase label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.at-shop-quantity{display:flex;align-items:center;max-width:230px;gap:4px;margin-bottom:9px}
+.at-shop-quantity button{width:38px;height:38px;border:1px solid #cadbd0;background:#f5f9f6;border-radius:7px;cursor:pointer}
+.at-shop-quantity input{width:100px;min-width:0;text-align:center;height:38px;border:1px solid #cadbd0;border-radius:7px}
+.at-shop-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:8px;padding:12px;background:#176b45;color:white;font-weight:700;cursor:pointer}
+.at-shop-add:disabled{opacity:.55;cursor:not-allowed}
+.at-shop-estimate,.at-shop-notice{font-size:13px;margin:8px 0}
+.at-shop-notice a{color:#176b45;font-weight:700}
+.at-cart-quantity input{width:75px;text-align:center;min-width:0;padding:7px 3px;border:1px solid #d5e1d9;border-radius:5px}
+.at-supplier-navigation{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.at-supplier-navigation a{background:#fff;color:#155b3a;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:700}
+@media(max-width:700px){.at-customer-welcome{padding:22px}.at-customer-categories{grid-template-columns:1fr}.at-supplier-navigation{flex-direction:column}}

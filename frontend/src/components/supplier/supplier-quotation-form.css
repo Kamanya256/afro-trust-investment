@@ -1,0 +1,131 @@
+.at-quotation-form {
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid #dce5df;
+  border-radius: 14px;
+  background: #f8fbf9;
+  color: #20332a;
+}
+
+.at-quotation-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.at-quotation-form h3 {
+  margin-top: 0;
+}
+
+.at-quotation-table-wrap {
+  overflow-x: auto;
+}
+
+.at-quotation-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+
+.at-quotation-table th,
+.at-quotation-table td {
+  padding: 11px;
+  border-bottom: 1px solid #dce5df;
+  text-align: left;
+}
+
+.at-quotation-table input {
+  width: 150px;
+  max-width: 100%;
+}
+
+.at-quotation-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.at-quotation-fields label,
+.at-quotation-terms {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.at-quotation-form input,
+.at-quotation-form textarea {
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #b9c9bf;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.at-quotation-terms textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.at-quotation-totals {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #e8f2eb;
+}
+
+.at-quotation-totals p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.at-quotation-totals h3 {
+  margin: 14px 0 0;
+  text-align: right;
+}
+
+.at-quotation-error {
+  padding: 12px;
+  color: #991b1b;
+  background: #fee2e2;
+  border-radius: 7px;
+}
+
+.at-quotation-warning {
+  font-size: 0.9rem;
+  color: #5b655f;
+}
+
+.at-quotation-submit,
+.at-quotation-open {
+  padding: 11px 17px;
+  background: #176b43;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.at-quotation-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.at-quotation-open {
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .at-quotation-form {
+    padding: 12px;
+  }
+
+  .at-quotation-table {
+    min-width: 560px;
+  }
+}

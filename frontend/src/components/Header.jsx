@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Heart,
   KeyRound,
@@ -10,10 +10,42 @@ import {
 } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { api } from "../services/api";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { user, logout } = useAuth();
+  const [isSupplier, setIsSupplier] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    setIsSupplier(false);
+
+    if (user?.role !== "customer") {
+      return () => {
+        active = false;
+      };
+    }
+
+    api.accountRoles()
+      .then((response) => {
+        if (active) {
+          setIsSupplier(
+            response.data?.supplier?.registered === true
+          );
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setIsSupplier(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [user?.id, user?.role]);
 
   const accountPath =
     user?.role === "customer"
@@ -52,6 +84,24 @@ export default function Header() {
           <NavLink to="/properties?purpose=sale">Buy</NavLink>
           <NavLink to="/properties?purpose=rent">Rent</NavLink>
           <NavLink to="/properties?type=land">Land</NavLink>
+          <NavLink to="/marketplace/suppliers" onClick={() => setOpen(false)}>Suppliers</NavLink>
+          {user?.role === "customer" && isSupplier && (
+            <NavLink
+              to="/supplier/dashboard"
+              onClick={() => setOpen(false)}
+            >
+              Supplier Dashboard
+            </NavLink>
+          )}
+
+          {(!user || (user.role === "customer" && !isSupplier)) && (
+            <NavLink
+              to="/become-a-supplier"
+              onClick={() => setOpen(false)}
+            >
+              Become a Supplier
+            </NavLink>
+          )}
           <Link to="/#services">Property Management</Link>
           <Link to="/#brokers">Brokers</Link>
 

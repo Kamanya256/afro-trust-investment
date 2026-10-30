@@ -1,0 +1,7 @@
+/* Quotation party identification and printable customer document */
+.at-document-parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:14px 0;padding:16px;border:1px solid #d9e4dc;border-radius:10px;background:#f8fbf8}
+.at-document-parties strong{display:block;color:#176b45;margin-bottom:8px}
+.at-document-parties p{margin:4px 0;overflow-wrap:anywhere}
+.at-document-disclaimer{font-size:13px;color:#475569}
+.at-document-print{background:#176b45;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+@media print{header,.customer-account-nav,.at-document-print,button{display:none!important}.customer-account-page,.customer-account-container,.customer-account-content{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}.customer-record-card{break-inside:avoid;box-shadow:none!important}.at-document-parties{background:#fff!important}}

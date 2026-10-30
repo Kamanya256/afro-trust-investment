@@ -39,7 +39,158 @@ async function request(path, options = {}) {
   return data;
 }
 
+const pendingFavoritesRequests = new Map();
+
 export const api = {
+
+  // Account roles and supplier registration
+
+  supplierActivityCategories() {
+    return request("/api/providers/activity-categories");
+  },
+
+  accountRoles() {
+    return request("/api/account/roles");
+  },
+
+  supplierCatalogueProducts() {
+    return request("/api/supplier/catalogue/products");
+  },
+
+  supplierCatalogueOptions() {
+    return request("/api/supplier/catalogue/options");
+  },
+
+  createSupplierCategorySuggestion(payload) {
+    return request("/api/supplier/catalogue/category-suggestions", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  createSupplierProduct(payload) {
+    return request("/api/supplier/products", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  createSupplierCatalogueProduct(payload) {
+    return request("/api/supplier/catalogue/products/create", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  supplierProducts() {
+    return request("/api/supplier/products");
+  },
+
+  // Supplier inventory management
+
+  supplierInventoryHistory(productId) {
+    return request(
+      `/api/supplier/products/${productId}/inventory/history`
+    );
+  },
+
+  adjustSupplierInventory(productId, payload) {
+    return request(
+      `/api/supplier/products/${productId}/inventory/adjust`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  updateSupplierReorderLevel(productId, payload) {
+    return request(
+      `/api/supplier/products/${productId}/reorder-level`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+  // Supplier product photographs
+
+  supplierProductImages(productId) {
+    return request(
+      `/api/supplier/products/${productId}/images`
+    );
+  },
+
+  async uploadSupplierProductImage(productId, file) {
+    const token = localStorage.getItem(
+      "afro_trust_access_token"
+    );
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch(
+      `${API_URL}/api/supplier/products/${productId}/images`,
+      {
+        method: "POST",
+        headers: token
+          ? { Authorization: `Bearer ${token}` }
+          : {},
+        body: formData,
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      const message =
+        data.detail ||
+        data.message ||
+        "Photograph upload failed.";
+
+      throw new Error(
+        typeof message === "string"
+          ? message
+          : JSON.stringify(message)
+      );
+    }
+
+    return data;
+  },
+
+  setSupplierProductPrimaryImage(productId, imageId) {
+    return request(
+      `/api/supplier/products/${productId}/images/${imageId}/primary`,
+      { method: "PATCH" }
+    );
+  },
+
+  deleteSupplierProductImage(productId, imageId) {
+    return request(
+      `/api/supplier/products/${productId}/images/${imageId}`,
+      { method: "DELETE" }
+    );
+  },
+
+  supplierMe() {
+    return request("/api/providers/me");
+  },
+
+  updateSupplierProfile(payload) {
+    return request("/api/providers/me", {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  registerSupplier(payload) {
+    return request("/api/providers/register", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
   register(payload) {
     return request("/api/auth/register", {
       method: "POST",
@@ -186,7 +337,27 @@ export const api = {
   },
 
   favorites() {
-    return request("/api/favorites");
+    const token = localStorage.getItem(
+      "afro_trust_access_token"
+    );
+
+    const key = token || "anonymous";
+
+    if (pendingFavoritesRequests.has(key)) {
+      return pendingFavoritesRequests.get(key);
+    }
+
+    const pending = request("/api/favorites");
+
+    pendingFavoritesRequests.set(key, pending);
+
+    pending.finally(() => {
+      if (pendingFavoritesRequests.get(key) === pending) {
+        pendingFavoritesRequests.delete(key);
+      }
+    }).catch(() => {});
+
+    return pending;
   },
 
   favoriteStatus(propertyId) {

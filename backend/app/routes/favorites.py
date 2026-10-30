@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from time import perf_counter
 
 from app.config.supabase import supabase
 from app.middleware.auth import get_current_user
@@ -167,6 +168,7 @@ def list_my_favorites(
     Return the authenticated user's saved properties.
     """
     user_id = _user_id(user)
+    perf_start = perf_counter()
 
     favorite_result = (
         supabase.table("favorites")
@@ -176,6 +178,7 @@ def list_my_favorites(
         .execute()
     )
 
+    perf_favorites = perf_counter()
     favorites = favorite_result.data or []
 
     if not favorites:
@@ -208,9 +211,19 @@ def list_my_favorites(
         .execute()
     )
 
+    perf_properties = perf_counter()
     properties = property_result.data or []
 
     _attach_images(properties)
+    perf_images = perf_counter()
+    print(
+        "[PERF FAVORITES] "
+        f"favorites_query={perf_favorites-perf_start:.3f}s "
+        f"properties_query={perf_properties-perf_favorites:.3f}s "
+        f"images_query={perf_images-perf_properties:.3f}s "
+        f"total_queries={perf_images-perf_start:.3f}s",
+        flush=True,
+    )
 
     property_map = {
         row["id"]: row

@@ -49,3 +49,24 @@ backups/
 *.backup-before-*
 *.backup-property-*
 *.backup-sidebar-*
+
+# Development backups
+frontend-backup-*/
+document_upgrade_backups/
+marketplace_upgrade_backups/
+*.backup
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and frontend build files
+venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/

@@ -1,0 +1,147 @@
+.at-rfq {
+  min-height: 100vh;
+  padding: 35px 0 75px;
+  background: #f5f7f6;
+  color: #193c2d;
+}
+
+.at-rfq-container {
+  width: min(1000px, calc(100% - 32px));
+  margin: auto;
+}
+
+.at-rfq-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #176b45;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.at-rfq h1 {
+  margin: 28px 0 10px;
+  font-size: 34px;
+}
+
+.at-rfq-intro {
+  color: #66776c;
+  margin-bottom: 28px;
+}
+
+.at-rfq-card,
+.at-rfq-success {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e1e9e3;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.at-rfq-card h2 {
+  margin-top: 0;
+}
+
+.at-rfq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.at-rfq-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.at-rfq-grid input,
+.at-rfq-grid select,
+.at-rfq-grid textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd8ce;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.at-rfq-wide {
+  grid-column: 1 / -1;
+}
+
+.at-rfq-supplier {
+  padding: 18px 0;
+  border-top: 1px solid #e5ebe7;
+}
+
+.at-rfq-supplier h3 {
+  color: #176b45;
+}
+
+.at-rfq-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 9px 0;
+}
+
+.at-rfq-disclaimer {
+  color: #68776c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.at-rfq-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #176b45;
+  color: white;
+  border: 0;
+  padding: 15px 24px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.at-rfq-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.at-rfq-success {
+  border-color: #86c5a1;
+  background: #effaf2;
+}
+
+.at-rfq-success h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.at-rfq-error {
+  padding: 18px;
+  margin-bottom: 20px;
+  background: #fff1f0;
+  color: #a32222;
+  border: 1px solid #e8b0ab;
+  border-radius: 10px;
+  white-space: pre-line;
+}
+
+@media (max-width: 650px) {
+  .at-rfq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .at-rfq-wide {
+    grid-column: auto;
+  }
+
+  .at-rfq-item {
+    flex-direction: column;
+    gap: 3px;
+  }
+}

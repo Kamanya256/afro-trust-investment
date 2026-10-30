@@ -1,3 +1,19 @@
+import CustomerQuotationsPage from "./pages/CustomerQuotationsPage";
+import CustomerMarketplaceDashboardPage from "./pages/CustomerMarketplaceDashboardPage";
+import MarketplaceQuotationPage from "./pages/MarketplaceQuotationPage";
+import MarketplaceCartPage from "./pages/MarketplaceCartPage";
+import PublicMarketplaceProductsPage from "./pages/PublicMarketplaceProductsPage";
+import SupplierLayout from "./components/supplier/SupplierLayout";
+import SupplierDashboardPage from "./pages/SupplierDashboardPage";
+import SupplierBusinessPage from "./pages/SupplierBusinessPage";
+import SupplierProductsPage from "./pages/SupplierProductsPage";
+import SupplierInventoryPage from "./pages/SupplierInventoryPage";
+import SupplierSettingsPage from "./pages/SupplierSettingsPage";
+import SupplierQuotationRequestsPage from "./pages/SupplierQuotationRequestsPage";
+import BecomeSupplierPage from "./pages/BecomeSupplierPage";
+import PublicSuppliersPage from "./pages/PublicSuppliersPage";
+import AdminMarketplaceProviderReviewPage from "./pages/AdminMarketplaceProviderReviewPage";
+import AdminMarketplaceProvidersPage from "./pages/AdminMarketplaceProvidersPage";
 import {
   Navigate,
   Route,
@@ -40,7 +56,82 @@ import StaffOperationsDashboardPage from "./pages/StaffOperationsDashboardPage";
 export default function App() {
   return (
     <Routes>
+      <Route
+        path="/admin/marketplace-providers/:id"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminMarketplaceProviderReviewPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/marketplace-providers"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
+            <AdminMarketplaceProvidersPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/become-a-supplier"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <BecomeSupplierPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/supplier"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <SupplierLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route
+          path="dashboard"
+          element={<SupplierDashboardPage />}
+        />
+        <Route
+          path="business"
+          element={<SupplierBusinessPage />}
+        />
+        <Route
+          path="products"
+          element={<SupplierProductsPage />}
+        />
+        <Route
+          path="inventory"
+          element={<SupplierInventoryPage />}
+        />
+        <Route
+          path="quotations"
+          element={<SupplierQuotationRequestsPage />}
+        />
+        <Route path="settings" element={<SupplierSettingsPage />} />
+      </Route>
+
+
+      <Route
+        path="/customer/quotations"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <CustomerQuotationsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="/customer/dashboard" element={
+        <ProtectedRoute allowedRoles={["customer"]}><CustomerMarketplaceDashboardPage /></ProtectedRoute>
+      } />
       <Route path="/" element={<HomePage />} />
+      <Route path="/marketplace/suppliers" element={<PublicSuppliersPage />} />
+      <Route path="/marketplace/products" element={<PublicMarketplaceProductsPage />} />
+      <Route path="/marketplace/cart" element={<MarketplaceCartPage />} />
+      <Route path="/marketplace/quotation" element={<MarketplaceQuotationPage />} />
 
       <Route
         path="/properties"

@@ -1,8 +1,18 @@
+from app.routes.customer_quotations import router as customer_quotations_router
+from app.routes.supplier_products import router as supplier_products_router
+from app.routes.supplier_product_images import router as supplier_product_images_router
+from app.routes.supplier_inventory import router as supplier_inventory_router
+from app.routes.account_roles import router as account_roles_router
+from app.routes.public_providers import router as public_providers_router
+from app.routes.admin_providers import router as admin_providers_router
+from app.routes.providers import router as providers_router
 from app.routes.marketplace_requests import router as marketplace_requests_router
+from app.routes.public_marketplace_products import router as public_marketplace_products_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.auth import router as auth_router
+from app.routes import supplier_quotations
 from app.routes import favorites, customer
 from app.routes.broker import router as broker_router
 from app.routes.properties import router as properties_router
@@ -46,6 +56,7 @@ def health_check():
     }
 
 
+app.include_router(supplier_quotations.router)
 app.include_router(auth_router)
 app.include_router(broker_router)
 app.include_router(properties_router)
@@ -57,3 +68,13 @@ app.include_router(admin_router)
 app.include_router(staff_operations_router)
 app.include_router(supabase_router)
 app.include_router(marketplace_requests_router)
+app.include_router(public_marketplace_products_router)
+app.include_router(providers_router)
+app.include_router(public_providers_router)
+app.include_router(admin_providers_router)
+app.include_router(account_roles_router)
+app.include_router(supplier_products_router)
+app.include_router(supplier_product_images_router)
+app.include_router(supplier_inventory_router)
+
+app.include_router(customer_quotations_router)

@@ -1,4 +1,5 @@
 from fastapi import Header, HTTPException
+from time import perf_counter
 
 from app.config.supabase import supabase
 
@@ -29,7 +30,17 @@ def get_current_user(
         )
 
     try:
-        result = supabase.auth.get_user(token)
+        auth_start = perf_counter()
+
+        try:
+            result = supabase.auth.get_user(token)
+        finally:
+            auth_duration = perf_counter() - auth_start
+
+            print(
+                f"[PERF AUTH] get_user={auth_duration:.3f}s",
+                flush=True,
+            )
 
         if not result or not result.user:
             raise HTTPException(
