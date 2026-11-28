@@ -1,6 +1,7 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 
 from app.config.supabase import supabase
+from app.middleware.auth import get_current_admin
 
 
 router = APIRouter(
@@ -10,7 +11,7 @@ router = APIRouter(
 
 
 @router.get("/connection")
-def test_supabase_connection():
+def test_supabase_connection(admin=Depends(get_current_admin)):
     try:
         response = (
             supabase
@@ -34,7 +35,6 @@ def test_supabase_connection():
             status_code=500,
             detail={
                 "success": False,
-                "message": "Supabase connection failed.",
-                "error": str(error)
+                "message": "Supabase connection failed."
             }
         )

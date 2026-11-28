@@ -1,8 +1,11 @@
+import { useContext } from "react";
+import { WorkspaceContext } from "../WorkspaceContext";
 import { NavLink } from "react-router-dom";
-import { Home, Heart, MessageCircle, CalendarDays, FileText, ShoppingCart, Package, Store, LayoutDashboard, Wrench } from "lucide-react";
+import { Home, Heart, MessageCircle, CalendarDays, FileText, ShoppingCart, Package, Store, LayoutDashboard, Wrench, UserRound } from "lucide-react";
 
 const links = [
   ["/customer/dashboard", "Marketplace Dashboard", LayoutDashboard],
+  ["/customer/account", "Account & Business", UserRound],
   ["/properties", "Houses & Land", Home],
   ["/marketplace/products", "Building Materials", Package],
   ["/marketplace/suppliers", "Suppliers & Providers", Store],
@@ -15,6 +18,8 @@ const links = [
 ];
 
 export default function CustomerAccountNav() {
+  const embedded = useContext(WorkspaceContext);
+  if (embedded) return null;
   return (
     <aside className="customer-account-nav">
       <div className="customer-nav-heading"><strong>My Afro Trust Account</strong><span>Explore the marketplace</span></div>

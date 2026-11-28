@@ -2995,7 +2995,7 @@ async def upload_staff_profile_image(
 
         raise HTTPException(
             status_code=400,
-            detail=f"Profile photo upload failed: {exc}",
+            detail="Profile photo upload failed.",
         )
 
 
@@ -3234,7 +3234,7 @@ async def upload_staff_document(
 
         raise HTTPException(
             status_code=400,
-            detail=f"Document upload failed: {exc}",
+            detail="Document upload failed.",
         )
 
 

@@ -1,0 +1,2 @@
+import {getValidAccessToken} from '../services/authSession';
+export async function call(path,method='GET',body){const token=await getValidAccessToken();if(!token)throw Error('Please sign in first.');const r=await fetch((import.meta.env.VITE_API_URL||window.location.origin).replace(/\/$/,'')+'/api/business-engagement'+path,{method,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Request failed');return j;}

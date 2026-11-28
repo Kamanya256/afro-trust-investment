@@ -57,15 +57,23 @@ export default function AdminMarketplaceProviderReviewPage() {
       suspended: "Suspend Business",
     };
 
-    const reason = window.prompt(
-      `Reason for: ${labels[status]}`
-    );
+    let reason = "";
 
-    if (reason === null) return;
+    if (["rejected", "suspended"].includes(status)) {
+      const response = window.prompt(
+        `Please explain why the business is being ${status}:`
+      );
 
-    if (!reason.trim()) {
-      setActionError("Please provide a review reason.");
-      return;
+      if (response === null) return;
+
+      reason = response.trim();
+
+      if (!reason) {
+        setActionError(
+          "A reason is required for rejection or suspension."
+        );
+        return;
+      }
     }
 
     const confirmed = window.confirm(
@@ -102,15 +110,23 @@ export default function AdminMarketplaceProviderReviewPage() {
     setActionError("");
     setActionMessage("");
 
-    const reason = window.prompt(
-      `Reason for ${status} activity: ${activity.category_name}`
-    );
+    let reason = "";
 
-    if (reason === null) return;
+    if (["rejected", "suspended"].includes(status)) {
+      const response = window.prompt(
+        `Please explain why ${activity.category_name} is being ${status}:`
+      );
 
-    if (!reason.trim()) {
-      setActionError("A review reason is required.");
-      return;
+      if (response === null) return;
+
+      reason = response.trim();
+
+      if (!reason) {
+        setActionError(
+          "A reason is required for rejection or suspension."
+        );
+        return;
+      }
     }
 
     const confirmed = window.confirm(

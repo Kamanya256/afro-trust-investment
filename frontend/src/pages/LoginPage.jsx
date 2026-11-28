@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   ArrowRight,
@@ -5,7 +6,10 @@ import {
   EyeOff,
   LockKeyhole,
   Mail,
+  ShieldCheck,
+  Building2,
 } from "lucide-react";
+
 import {
   Link,
   useLocation,
@@ -14,6 +18,8 @@ import {
 
 import Header from "../components/Header";
 import { useAuth } from "../context/AuthContext";
+import { continueWithGoogle } from "../services/googleAuth";
+import { destinationForUser } from "../services/authNavigation";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -25,24 +31,14 @@ export default function LoginPage() {
     password: "",
   });
 
-  const [showPassword, setShowPassword] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-
-  const message = location.state?.message || "";
-
-  function change(event) {
-    setForm({
-      ...form,
-      [event.target.name]: event.target.value,
-    });
-  }
+  const [busy, setBusy] = useState(false);
 
   async function submit(event) {
     event.preventDefault();
-
     setError("");
-    setSubmitting(true);
+    setBusy(true);
 
     try {
       const result = await login(
@@ -50,49 +46,52 @@ export default function LoginPage() {
         form.password
       );
 
-      const role = result?.user?.role;
-
-      const storedReturnTo =
-        sessionStorage.getItem(
-          "afro_trust_login_return_to"
-        );
-
-      sessionStorage.removeItem(
-        "afro_trust_login_return_to"
+      // A previous signup consent may be pending
+      // until the email address is confirmed.
+      const pendingEmail = localStorage.getItem(
+        "afro_trust_pending_consent_email"
       );
 
-      const safeReturnTo =
-        storedReturnTo &&
-        storedReturnTo.startsWith("/") &&
-        !storedReturnTo.startsWith("//")
-          ? storedReturnTo
-          : "";
-
-      if (role === "customer" && safeReturnTo) {
-        navigate(safeReturnTo, { replace: true });
-      } else if (
-        role === "super_admin" ||
-        role === "admin"
+      if (
+        pendingEmail &&
+        pendingEmail.toLowerCase() ===
+          result.user?.email?.toLowerCase()
       ) {
-        navigate("/admin/dashboard", { replace: true });
-      } else if (role === "broker") {
-        navigate("/broker/dashboard", { replace: true });
-      } else if (role === "property_owner") {
-        navigate("/owner/dashboard", { replace: true });
-      } else if (role === "staff") {
-        navigate("/operations/dashboard", { replace: true });
-      } else if (role === "customer") {
-        navigate(
-          "/customer/saved-properties",
-          { replace: true }
+        const { api } = await import("../services/api");
+
+        await api.acceptLegalDocuments({
+          accept_terms: true,
+          accept_privacy: true,
+        });
+
+        localStorage.removeItem(
+          "afro_trust_pending_consent_email"
         );
-      } else {
-        navigate("/", { replace: true });
       }
+
+      const destination = await destinationForUser(
+        result.user
+      );
+
+      navigate(destination, {
+        replace: true,
+      });
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Unable to sign in.");
     } finally {
-      setSubmitting(false);
+      setBusy(false);
+    }
+  }
+
+  async function googleLogin() {
+    setError("");
+    setBusy(true);
+
+    try {
+      await continueWithGoogle();
+    } catch (err) {
+      setError(err.message || "Google sign-in failed.");
+      setBusy(false);
     }
   }
 
@@ -100,129 +99,165 @@ export default function LoginPage() {
     <>
       <Header />
 
-      <main className="auth-page">
-        <section className="auth-card">
-          <div className="auth-brand">
-            <img
-              src="/afro-trust-logo.jpg"
-              alt="Afro Trust Investments"
-            />
+      <main className="at-auth-page">
+        <section className="at-auth-shell">
+          <aside className="at-auth-aside">
+            <div className="at-auth-logo">
+              <img
+                src="/afro-trust-logo.jpg"
+                alt="Afro Trust Investments"
+              />
+              <span>AFRO TRUST INVESTMENTS</span>
+            </div>
 
-            <span className="kicker">WELCOME BACK</span>
+            <div className="at-auth-aside-content">
+              <span className="at-auth-eyebrow">
+                YOUR PROPERTY & BUSINESS NETWORK
+              </span>
 
-            <h1>Access your property account.</h1>
+              <h1>
+                Welcome back to
+                <br />
+                <em>new opportunities.</em>
+              </h1>
 
-            <p>
-              Manage listings, enquiries, property activity
-              and your broker account through Afro Trust
-              Investments.
-            </p>
-          </div>
+              <p>
+                Access properties, connect with trusted
+                professionals and manage your marketplace
+                activities from one secure account.
+              </p>
 
-          <form onSubmit={submit} className="auth-form">
-            <div>
-              <span className="kicker">SECURE LOGIN</span>
+              <div className="at-auth-benefit">
+                <Building2 size={21} />
+                <span>Discover property opportunities</span>
+              </div>
+
+              <div className="at-auth-benefit">
+                <ShieldCheck size={21} />
+                <span>Manage your account securely</span>
+              </div>
+            </div>
+
+            <small>
+              Property • Construction • Investment
+            </small>
+          </aside>
+
+          <section className="at-auth-content">
+            <div className="at-auth-heading">
+              <span className="at-auth-eyebrow">
+                SECURE ACCOUNT ACCESS
+              </span>
               <h2>Sign in</h2>
-              <p className="form-intro">
-                Enter your account details to continue.
+              <p>
+                Enter your details to continue to Afro Trust.
               </p>
             </div>
 
-            {message && (
-              <div className="form-success">
-                {message}
+            {location.state?.message && (
+              <div className="at-auth-success">
+                {location.state.message}
               </div>
             )}
 
             {error && (
-              <div className="form-error">
+              <div className="at-auth-error" role="alert">
                 {error}
               </div>
             )}
 
-            <label>
-              Email address
+            <form onSubmit={submit} className="at-auth-form">
+              <label htmlFor="login-email">
+                Email address
+              </label>
 
-              <div className="input-icon">
-                <Mail size={18} />
-
+              <div className="at-auth-input">
+                <Mail size={19} />
                 <input
+                  id="login-email"
                   type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={change}
-                  placeholder="name@example.com"
                   autoComplete="email"
+                  placeholder="name@example.com"
+                  value={form.email}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      email: e.target.value,
+                    })
+                  }
                   required
                 />
               </div>
-            </label>
 
-            <label>
-              <div className="password-label">
-                <span>Password</span>
+              <div className="at-auth-label-row">
+                <label htmlFor="login-password">
+                  Password
+                </label>
 
                 <Link to="/forgot-password">
                   Forgot password?
                 </Link>
               </div>
 
-              <div className="input-icon password-input">
-                <LockKeyhole size={18} />
-
+              <div className="at-auth-input">
+                <LockKeyhole size={19} />
                 <input
-                  type={
-                    showPassword ? "text" : "password"
-                  }
-                  name="password"
-                  value={form.password}
-                  onChange={change}
-                  placeholder="Enter your password"
+                  id="login-password"
+                  type={visible ? "text" : "password"}
                   autoComplete="current-password"
+                  placeholder="Enter your password"
+                  value={form.password}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      password: e.target.value,
+                    })
+                  }
                   required
                 />
 
                 <button
                   type="button"
-                  className="password-toggle"
-                  onClick={() =>
-                    setShowPassword(!showPassword)
-                  }
+                  className="at-auth-eye"
+                  onClick={() => setVisible(!visible)}
                   aria-label={
-                    showPassword
-                      ? "Hide password"
-                      : "Show password"
+                    visible ? "Hide password" : "Show password"
                   }
                 >
-                  {showPassword ? (
-                    <EyeOff size={19} />
-                  ) : (
-                    <Eye size={19} />
-                  )}
+                  {visible ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
-            </label>
+
+              <button
+                className="at-auth-submit"
+                disabled={busy}
+              >
+                {busy ? "Please wait..." : "Sign in"}
+                {!busy && <ArrowRight size={19} />}
+              </button>
+            </form>
+
+            <div className="at-auth-divider">
+              <span>or continue with</span>
+            </div>
 
             <button
-              className="primary form-submit"
-              disabled={submitting}
+              type="button"
+              className="at-google-button"
+              onClick={googleLogin}
+              disabled={busy}
             >
-              {submitting
-                ? "Signing in..."
-                : "Sign in"}
-
-              {!submitting && (
-                <ArrowRight size={18} />
-              )}
+              <span className="at-google-g">G</span>
+              Continue with Google
             </button>
 
-            <p className="auth-switch">
-              Don't have an account?{" "}
+            <p className="at-auth-bottom">
+              New to Afro Trust?{" "}
               <Link to="/register">
                 Create an account
               </Link>
             </p>
-          </form>
+          </section>
         </section>
       </main>
     </>

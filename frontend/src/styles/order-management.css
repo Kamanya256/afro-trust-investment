@@ -1,0 +1,33 @@
+/* Afro Trust Marketplace Order Management */
+
+.order-management {
+  width: 100%;
+  color: #172033;
+}
+
+.order-management button {
+  cursor: pointer;
+}
+
+.order-management input,
+.order-management select,
+.order-management textarea {
+  font: inherit;
+}
+
+.order-management table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order-management th,
+.order-management td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.order-management button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

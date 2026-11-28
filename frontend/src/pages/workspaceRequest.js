@@ -1,0 +1,3 @@
+import {getValidAccessToken} from '../services/authSession';
+const base=(import.meta.env.VITE_API_URL||window.location.origin).replace(/\/$/,'')+'/api/workspace-plus';
+export async function request(path,method='GET',body,publicCall=false){const token=publicCall?null:await getValidAccessToken();if(!publicCall&&!token)throw Error('Please sign in first.');const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{})});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Request failed');return j;}

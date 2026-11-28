@@ -96,7 +96,7 @@ def create_afro_trust_property(
     except Exception as exc:
         raise HTTPException(
             status_code=400,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 

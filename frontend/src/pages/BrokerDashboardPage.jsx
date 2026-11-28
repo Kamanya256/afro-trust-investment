@@ -39,6 +39,7 @@ export default function BrokerDashboardPage() {
       <Header />
 
       <main className="dashboard-page">
+<Link to="/account" className="primary">My account &amp; SocialConnect</Link>
         <div className="dashboard-heading">
           <div>
             <span className="kicker">BROKER WORKSPACE</span>

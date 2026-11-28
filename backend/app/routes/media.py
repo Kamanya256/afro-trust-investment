@@ -98,7 +98,7 @@ def owned_property(property_id: UUID, auth):
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=f"Could not verify property ownership: {exc}",
+            detail="Could not verify property ownership.",
         )
 
 
@@ -124,7 +124,7 @@ def property_images(
         }
 
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail="Unable to complete the request.")
 
 
 @router.post("/{property_id}/images", status_code=201)
@@ -246,7 +246,7 @@ async def upload_property_image(
 
         raise HTTPException(
             status_code=400,
-            detail=f"Image upload failed: {exc}",
+            detail="Image upload failed.",
         )
 
 
@@ -301,7 +301,7 @@ def set_cover_image(
         raise
 
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail="Unable to complete the request.")
 
 
 @router.delete(
@@ -374,4 +374,4 @@ def delete_property_image(
         raise
 
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail="Unable to complete the request.")

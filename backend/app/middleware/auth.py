@@ -48,6 +48,7 @@ def get_current_user(
                 detail="Invalid or expired access token.",
             )
 
+        get_user_profile(str(result.user.id))
         return result.user
 
     except HTTPException:
@@ -101,7 +102,7 @@ def get_user_profile(user_id: str):
 
         profile = result.data[0]
 
-        if not profile.get("is_active", True):
+        if profile.get("is_active") is not True:
             raise HTTPException(
                 status_code=403,
                 detail="This account is inactive.",
@@ -115,7 +116,7 @@ def get_user_profile(user_id: str):
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=f"Could not load account profile: {exc}",
+            detail=f"Could not load account profile",
         )
 
 
@@ -158,7 +159,7 @@ def get_current_broker(
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=f"Could not load broker account: {exc}",
+            detail=f"Could not load broker account",
         )
 
 
@@ -212,7 +213,7 @@ def get_current_property_supplier(
         except Exception as exc:
             raise HTTPException(
                 status_code=500,
-                detail=f"Could not load broker account: {exc}",
+                detail=f"Could not load broker account",
             )
 
     if role == "property_owner":
@@ -246,7 +247,7 @@ def get_current_property_supplier(
         except Exception as exc:
             raise HTTPException(
                 status_code=500,
-                detail=f"Could not load property-owner account: {exc}",
+                detail=f"Could not load property-owner account",
             )
 
     raise HTTPException(

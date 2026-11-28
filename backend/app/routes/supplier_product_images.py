@@ -7,7 +7,7 @@ from PIL import Image, UnidentifiedImageError
 
 from app.config.supabase import supabase
 from app.middleware.auth import get_current_user
-from app.routes.supplier_products import get_verified_supplier
+from app.routes.supplier_products import get_material_supplier
 
 
 logger = logging.getLogger(__name__)
@@ -31,7 +31,7 @@ Image.MAX_IMAGE_PIXELS = 25_000_000
 
 
 def verify_owned_product(product_id: UUID, user):
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     try:
         result = (

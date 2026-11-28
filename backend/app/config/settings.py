@@ -42,3 +42,11 @@ if AUTH_VERIFICATION_MODE not in {"remote", "local"}:
     raise RuntimeError(
         "AUTH_VERIFICATION_MODE must be 'remote' or 'local'."
     )
+
+
+# Public Supabase key used for customer authentication.
+# Never substitute the secret/service-role key.
+SUPABASE_PUBLISHABLE_KEY = os.getenv(
+    "SUPABASE_PUBLISHABLE_KEY",
+    "",
+)

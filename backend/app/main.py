@@ -1,3 +1,14 @@
+from app.routes.business_engagement import router as business_engagement_router
+from app.routes.socialconnect import router as socialconnect_router
+from app.routes.provider_showcase import router as provider_showcase_router
+from app.routes.estate_content import router as estate_content_router
+from app.routes.admin_customers import router as admin_customers_router
+from app.routes.admin_activity_approvals import router as admin_activity_approvals_router
+from app.routes.smartconnect import router as smartconnect_router
+from app.routes.reviews_analytics import router as reviews_analytics_router
+from app.routes.marketplace_comments import router as marketplace_comments_router
+from app.routes.order_workflow import router as order_workflow_router
+from app.routes.supplier_orders import router as supplier_orders_router
 from app.routes.customer_quotations import router as customer_quotations_router
 from app.routes.supplier_products import router as supplier_products_router
 from app.routes.supplier_product_images import router as supplier_product_images_router
@@ -21,6 +32,7 @@ from app.routes.media import router as media_router
 from app.routes.admin import router as admin_router
 from app.routes.staff_operations import router as staff_operations_router
 from app.routes.supabase_test import router as supabase_router
+from app.routes import business_documents
 
 
 app = FastAPI(
@@ -78,3 +90,33 @@ app.include_router(supplier_product_images_router)
 app.include_router(supplier_inventory_router)
 
 app.include_router(customer_quotations_router)
+app.include_router(supplier_orders_router)
+
+app.include_router(order_workflow_router)
+
+app.include_router(reviews_analytics_router)
+app.include_router(marketplace_comments_router)
+
+app.include_router(business_documents.router)
+
+app.include_router(smartconnect_router)
+
+app.include_router(admin_customers_router)
+app.include_router(admin_activity_approvals_router)
+
+app.include_router(estate_content_router)
+
+app.include_router(provider_showcase_router)
+
+# AFRO_SOCIALCONNECT_V2
+app.include_router(socialconnect_router)
+
+app.include_router(business_engagement_router)
+
+from app.routes.workspace_plus import router as workspace_plus_router
+app.include_router(workspace_plus_router)
+from app.routes.release_centre import router as release_centre_router
+app.include_router(release_centre_router)
+
+from app.routes.public_image_upload import router as public_image_upload_router
+app.include_router(public_image_upload_router)

@@ -1,0 +1,126 @@
+/* V3 brand system: red, green and white, matching the requested logo palette. */
+:root{--afro-brand-red:#b3262f;--afro-brand-green:#103B79;--afro-brand-black:#111714;--afro-brand-white:#fff}
+header .nav{max-width:1500px}header .nav nav{gap:clamp(5px,.65vw,11px)}
+header .nav .afro-join-trigger{background:var(--afro-brand-green);color:white;border-radius:999px;padding:11px 15px;font-weight:800}
+header .nav .afro-join-dropdown .afro-nav-panel{left:auto;right:0;min-width:265px}
+header .nav .afro-nav-panel{border-color:#e0e7df;color:var(--afro-brand-black)}
+header .nav .afro-nav-panel a{color:var(--afro-brand-black)!important}
+header .nav .afro-nav-panel a:hover{background:#e8f3eb;color:var(--afro-brand-green)!important}
+.afro-v3-join,.afro-v3-network{max-width:1320px;margin:56px auto;padding:0 26px}
+.afro-v3-join{background:var(--afro-brand-green);color:white;border-radius:26px;padding:42px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.afro-v3-eyebrow{font-size:12px;letter-spacing:.16em;font-weight:900;color:var(--afro-brand-green)}
+.afro-v3-join .afro-v3-eyebrow{color:#a5dfb6}.afro-v3-join h2{font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.1;margin:14px 0}.afro-v3-join p{color:#e4e9e4;line-height:1.7;max-width:590px}
+.afro-v3-join-actions{display:grid;gap:10px}.afro-v3-join-actions button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-radius:13px;border:1px solid #ffffff33;background:var(--afro-brand-green);color:white;font:inherit;font-weight:800;cursor:pointer;text-align:left}
+.afro-v3-join-actions button:first-child{background:var(--afro-brand-red)}.afro-v3-join-actions button:hover{filter:brightness(1.15)}.afro-v3-join .afro-v3-join-note{grid-column:1/-1;margin:0;font-size:13px}
+.afro-v3-section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:24px}.afro-v3-section-head h2{font-size:clamp(1.9rem,3.2vw,3rem);margin:10px 0}.afro-v3-section-head p{color:#505b53;margin:0}.afro-v3-section-head>button{display:flex;align-items:center;gap:9px;background:var(--afro-brand-green);color:white;border:0;border-radius:99px;padding:12px 20px;cursor:pointer;font-weight:750;white-space:nowrap}
+.afro-v3-network-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.afro-v3-partner{background:white;border:1px solid #e1e6e1;border-radius:18px;padding:0;overflow:hidden;text-align:left;cursor:pointer;color:var(--afro-brand-black)}.afro-v3-partner-media{height:190px;background:#e9f0e9;display:grid;place-items:center;color:var(--afro-brand-green)}.afro-v3-partner-media img{width:100%;height:100%;object-fit:cover}.afro-v3-partner-copy{padding:18px;display:grid;grid-template-columns:1fr auto;gap:7px}.afro-v3-partner-copy strong{font-size:16px}.afro-v3-partner-copy small{grid-column:1;color:#58665c}.afro-v3-partner-copy svg{grid-column:2;grid-row:1/3;color:var(--afro-brand-red)}.afro-v3-network-empty{grid-column:1/-1;background:#f1f6f1;padding:32px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:20px}.afro-v3-network-empty button{border:0;background:var(--afro-brand-green);color:white;padding:12px 18px;border-radius:30px;display:flex;align-items:center;gap:8px;cursor:pointer}
+/* Override new page's blue/cyan/lime decorative accents using the four logo colors. */
+.afro-next-home,.afro-about{--afro-accent:var(--afro-brand-green)}
+.afro-next-home .afro-next-main-cta,.afro-about .afro-about-actions a{background:var(--afro-brand-green);color:white}
+.afro-next-home .afro-next-overline,.afro-about .afro-about-kicker{color:var(--afro-brand-green)}
+.afro-about .afro-about-hero,.afro-about .afro-about-contact{background:var(--afro-brand-green)}
+.afro-about .afro-about-hero h1 em,.afro-about .afro-about-contact a{color:#a5dfb6}
+.afro-about .afro-about-actions a+a{background:transparent;color:white}
+.afro-next-home .afro-service-media{background:linear-gradient(130deg,var(--afro-brand-green),#ffffff)}
+@media(max-width:1050px){.afro-v3-network-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.afro-v3-join{grid-template-columns:1fr}}
+@media(max-width:700px){.afro-v3-network-grid{grid-template-columns:1fr}.afro-v3-join,.afro-v3-network{margin:30px 12px;padding:22px}.afro-v3-section-head{align-items:start;flex-direction:column}.afro-v3-network-empty{flex-direction:column;align-items:start}header .nav .afro-join-dropdown .afro-nav-panel{min-width:0}}
+
+
+/* AFRO_CORPORATE_BRAND_PHASE1 */
+
+/*
+ * Corporate palette.
+ * Legacy --afro-brand-green now resolves to corporate blue.
+ * Semantic success indicators remain unchanged.
+ */
+
+:root {
+  --afro-corporate-navy: #082D5B;
+  --afro-corporate-blue: #103B79;
+  --afro-corporate-gold: #F39221;
+  --afro-corporate-white: #FFFFFF;
+  --afro-corporate-surface: #F3F6FA;
+  --afro-corporate-text: #152B46;
+}
+
+/* Navigation actions */
+header .nav .afro-join-trigger {
+  background: var(--afro-corporate-blue);
+  color: var(--afro-corporate-white);
+  border-color: var(--afro-corporate-blue);
+}
+
+header .nav .afro-join-trigger:hover {
+  background: var(--afro-corporate-navy);
+  color: var(--afro-corporate-white);
+}
+
+/* Dropdown interaction */
+header .nav .afro-nav-panel a:hover {
+  background: #FFF3E3;
+  color: var(--afro-corporate-navy) !important;
+}
+
+/* Visible keyboard focus */
+header .nav .afro-join-trigger:focus-visible,
+header .nav .afro-nav-panel a:focus-visible {
+  outline: 3px solid var(--afro-corporate-gold);
+  outline-offset: 3px;
+}
+
+/* AFRO_CORPORATE_BRAND_PHASE2 */
+
+/* Override remaining decorative green navigation accents */
+header .nav .afro-nav-panel a:hover,
+header .nav .afro-nav-panel a.active {
+  background: #FFF2DE;
+  color: #082D5B !important;
+}
+
+/* Homepage service cards */
+.afro-service-media {
+  background: linear-gradient(135deg, #082D5B, #103B79);
+}
+
+.afro-service-placeholder {
+  color: #FFFFFF;
+}
+
+.afro-service-badge {
+  background: #FFF2DE;
+  color: #082D5B;
+}
+
+/* Network and partnership sections */
+.afro-v3-partner-media {
+  background: #F3F6FA;
+  color: #103B79;
+}
+
+.afro-v3-network-empty {
+  background: #F3F6FA;
+}
+
+.afro-v3-partner {
+  border-color: #DCE5F0;
+}
+
+.afro-v3-partner-copy svg {
+  color: #F39221;
+}
+
+/* Homepage and About decorative accents */
+.afro-v3-join .afro-v3-eyebrow,
+.afro-about .afro-about-hero h1 em,
+.afro-about .afro-about-contact a {
+  color: #F39221;
+}
+
+.afro-v3-join-actions button:first-child {
+  background: #F39221;
+  color: #082D5B;
+}
+
+.afro-v3-join-actions button:first-child:hover {
+  background: #FFAD4D;
+}

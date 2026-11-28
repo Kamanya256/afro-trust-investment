@@ -1,0 +1,53 @@
+:root {
+    /* Official corporate identity */
+
+    --afro-navy: #06265D;
+    --afro-midnight: #04183D;
+    --afro-blue: #0B397D;
+
+    --afro-orange: #FF9000;
+    --afro-orange-dark: #E67800;
+    --afro-orange-light: #FFF3E0;
+
+    --afro-white: #FFFFFF;
+    --afro-background: #F5F7FB;
+    --afro-surface: #FFFFFF;
+    --afro-border: #E2E8F0;
+
+    --afro-text: #0F172A;
+    --afro-text-secondary: #64748B;
+
+    /* Functional colours */
+
+    --afro-success: #16A34A;
+    --afro-warning: #D97706;
+    --afro-danger: #DC2626;
+    --afro-info: #2563EB;
+
+    /* Typography */
+
+    --afro-font: "Inter", "Plus Jakarta Sans",
+                 system-ui, sans-serif;
+
+    /* Modern interface */
+
+    --afro-radius-sm: 8px;
+    --afro-radius-md: 12px;
+    --afro-radius-lg: 18px;
+    --afro-radius-xl: 24px;
+
+    --afro-shadow-sm:
+        0 2px 8px rgba(6, 38, 93, 0.06);
+
+    --afro-shadow-md:
+        0 8px 24px rgba(6, 38, 93, 0.10);
+
+    --afro-shadow-lg:
+        0 16px 40px rgba(6, 38, 93, 0.14);
+
+    --afro-gradient:
+        linear-gradient(135deg, #04183D, #0B397D);
+
+    --afro-transition:
+        all 180ms ease;
+}

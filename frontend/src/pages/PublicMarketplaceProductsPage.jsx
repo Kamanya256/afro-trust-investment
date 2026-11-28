@@ -284,7 +284,7 @@ export default function PublicMarketplaceProductsPage() {
                   </div>
 
                   <div className="at-marketplace-card-body">
-                    <h3>{product.product_name}</h3>
+                    <h3><Link to={`/marketplace/products/${product.id}`}>{product.product_name}</Link></h3>
 
                     <p className="at-marketplace-description">
                       {product.description ||
@@ -304,7 +304,7 @@ export default function PublicMarketplaceProductsPage() {
                     <div className="at-marketplace-supplier">
                       <MapPin size={16} />
                       <span>
-                        {product.supplier?.name || "Verified supplier"}
+                        <Link to={`/marketplace/suppliers/${product.supplier?.id}`}>{product.supplier?.name || "Verified supplier"}</Link>
                       </span>
                     </div>
 

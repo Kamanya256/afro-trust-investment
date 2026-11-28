@@ -19,7 +19,7 @@ import "../styles/customer/marketplace-dashboard.css";
 
 const API_URL =
   import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:5000";
+  window.location.origin;
 
 const PAGE_SIZE = 12;
 
@@ -129,6 +129,7 @@ export default function PublicSuppliersPage() {
       setError("");
 
       const params = new URLSearchParams({
+        activity_group: "materials",
         page: String(page),
         page_size: String(PAGE_SIZE),
       });
@@ -455,7 +456,7 @@ export default function PublicSuppliersPage() {
                         </div>
 
                         <div className="supplier-card-body">
-                          <h3>{name}</h3>
+                          <h3><Link to={`/marketplace/suppliers/${provider.id}`}>{name}</Link></h3>
 
                           <p className="supplier-location">
                             <MapPin size={16} />

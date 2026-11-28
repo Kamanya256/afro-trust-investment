@@ -1,3 +1,4 @@
+from app.activity_access import approved_activities, SERVICE_GROUPS
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -64,13 +65,20 @@ def get_account_roles(user=Depends(get_current_user)):
         else None
     )
 
+    activities = approved_activities(provider['id']) if provider else []
+    active = bool(provider and provider['is_active'] and provider['verification_status'] == 'verified')
+    sales = active and any(a['activity_group'] == 'materials' for a in activities)
+    services = active and any(a['activity_group'] in SERVICE_GROUPS for a in activities)
     return {
         "success": True,
         "data": {
             "primary_role": primary_role,
             "roles": roles,
+            "approved_activities": activities,
+            "provider_registered": provider is not None,
+            "service_provider": {"registered": services, "verification_status": provider['verification_status'] if provider else None},
             "supplier": {
-                "registered": provider is not None,
+                "registered": sales,
                 "provider_id": provider["id"] if provider else None,
                 "display_name": (
                     provider["display_name"]

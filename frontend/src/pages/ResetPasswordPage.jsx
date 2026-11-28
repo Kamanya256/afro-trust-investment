@@ -132,7 +132,7 @@ export default function ResetPasswordPage() {
 
       try {
         const response = await fetch(
-          "http://127.0.0.1:5000/api/operations/staff/onboarding/me",
+          (window.location.origin + '/api/operations/staff/onboarding/me'),
           {
             method: "GET",
             headers: {

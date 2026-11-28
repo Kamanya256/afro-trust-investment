@@ -1,0 +1,482 @@
+
+/* AFRO TRUST — AUTHENTICATION EXPERIENCE */
+
+.at-auth-page {
+  min-height: calc(100vh - 78px);
+  padding: 48px 22px 80px;
+  background:
+    radial-gradient(circle at 5% 5%, #e4ecfa, transparent 35%),
+    linear-gradient(135deg, #f5f7fc, #edf2f8);
+}
+
+.at-auth-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+  border-radius: 25px;
+  box-shadow: 0 25px 75px rgba(6, 29, 67, .12);
+}
+
+.at-auth-aside {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,138,0,.2), transparent 40%),
+    linear-gradient(145deg, #082d67, #061d43 80%);
+  color: white;
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  min-height: 680px;
+}
+
+.at-auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 800 13px Manrope, sans-serif;
+  letter-spacing: 1px;
+}
+
+.at-auth-logo img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: white;
+  padding: 5px;
+}
+
+.at-auth-aside-content {
+  margin: auto 0;
+  padding: 45px 0;
+}
+
+.at-auth-eyebrow {
+  display: inline-block;
+  color: #ff9e29;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.at-auth-aside h1 {
+  font: 800 clamp(31px, 3.5vw, 48px)/1.12 Manrope, sans-serif;
+  letter-spacing: -1.6px;
+  margin: 20px 0;
+}
+
+.at-auth-aside h1 em {
+  color: #ffa535;
+  font-style: normal;
+}
+
+.at-auth-aside p {
+  color: #d3dfef;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 430px;
+  margin-bottom: 35px;
+}
+
+.at-auth-benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+  color: #eef4ff;
+  font-size: 14px;
+}
+
+.at-auth-benefit svg {
+  color: #ffa535;
+  flex-shrink: 0;
+}
+
+.at-auth-aside > small {
+  color: #b9c8df;
+  font-size: 12px;
+}
+
+.at-auth-content {
+  padding: 50px clamp(26px, 4vw, 65px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.at-auth-heading {
+  margin-bottom: 25px;
+}
+
+.at-auth-heading h2 {
+  font: 800 32px Manrope, sans-serif;
+  letter-spacing: -1px;
+  color: #061d43;
+  margin: 9px 0;
+}
+
+.at-auth-heading p {
+  color: #6b7787;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.at-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.at-auth-form > label,
+.at-auth-label-row label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #26364b;
+}
+
+.at-auth-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dce4ef;
+  border-radius: 11px;
+  padding: 0 13px;
+  min-height: 51px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.at-auth-input:focus-within {
+  border-color: #082d67;
+  box-shadow: 0 0 0 3px rgba(8,45,103,.08);
+}
+
+.at-auth-input > svg {
+  color: #8190a5;
+  flex-shrink: 0;
+}
+
+.at-auth-input input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 14px 11px;
+  outline: none;
+  min-width: 0;
+  color: #13233a;
+}
+
+.at-auth-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.at-auth-label-row a,
+.at-auth-bottom a,
+.at-auth-consent a {
+  color: #082d67;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.at-auth-label-row a {
+  font-size: 12px;
+}
+
+.at-auth-eye {
+  border: 0;
+  background: transparent;
+  color: #77849a;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+
+.at-auth-submit {
+  background: #082d67;
+  color: white;
+  border: 0;
+  border-radius: 11px;
+  min-height: 51px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.at-auth-submit:hover {
+  background: #0d3d85;
+}
+
+.at-auth-submit:disabled,
+.at-google-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.at-auth-divider {
+  text-align: center;
+  position: relative;
+  margin: 24px 0;
+  color: #8591a2;
+  font-size: 12px;
+}
+
+.at-auth-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #e5eaf1;
+}
+
+.at-auth-divider span {
+  position: relative;
+  background: white;
+  padding: 0 15px;
+}
+
+.at-google-button {
+  width: 100%;
+  min-height: 51px;
+  border: 1px solid #dce4ef;
+  background: white;
+  border-radius: 11px;
+  color: #24334a;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.at-google-button:hover {
+  background: #f8faff;
+}
+
+.at-google-g {
+  font: 800 22px Arial, sans-serif;
+  color: #4285f4;
+}
+
+.at-auth-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: #758296;
+  margin-top: 24px;
+}
+
+.at-auth-consent {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 12px;
+  font-weight: 500 !important;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+.at-auth-consent input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: #082d67;
+}
+
+.at-auth-error,
+.at-auth-success {
+  padding: 13px 15px;
+  border-radius: 10px;
+  margin-bottom: 17px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.at-auth-error {
+  background: #fff1f1;
+  border: 1px solid #ffd1d1;
+  color: #a52323;
+}
+
+.at-auth-success {
+  background: #eaf9f0;
+  border: 1px solid #b9ebcb;
+  color: #17683a;
+}
+
+.at-auth-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #77849a;
+  font-size: 11px;
+  margin-top: 21px;
+  text-align: center;
+}
+
+.at-auth-security svg {
+  flex-shrink: 0;
+}
+
+.at-auth-callback {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f3f6fb;
+  padding: 20px;
+}
+
+.at-auth-callback-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 45px;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(6,29,67,.1);
+}
+
+.at-auth-callback-card img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.at-auth-callback-card h1 {
+  font: 800 25px Manrope, sans-serif;
+  color: #082d67;
+}
+
+.at-auth-callback-card p {
+  line-height: 1.7;
+  color: #68758a;
+}
+
+@media (max-width: 850px) {
+  .at-auth-shell {
+    grid-template-columns: 1fr;
+    max-width: 570px;
+  }
+
+  .at-auth-aside {
+    min-height: auto;
+    padding: 30px;
+  }
+
+  .at-auth-aside-content {
+    padding: 25px 0 10px;
+  }
+
+  .at-auth-aside h1 {
+    font-size: 31px;
+  }
+
+  .at-auth-aside > small {
+    display: none;
+  }
+
+  .at-auth-content {
+    padding: 35px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .at-auth-page {
+    padding: 18px 12px 45px;
+  }
+
+  .at-auth-shell {
+    border-radius: 15px;
+  }
+
+  .at-auth-aside {
+    padding: 25px;
+  }
+
+  .at-auth-content {
+    padding: 28px 22px;
+  }
+
+  .at-auth-heading h2 {
+    font-size: 27px;
+  }
+
+  .at-auth-aside h1 {
+    font-size: 27px;
+  }
+}
+
+
+/* =====================================================
+   AFRO TRUST — ENHANCED LOGO BRANDING
+   ===================================================== */
+
+.at-auth-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.at-auth-logo img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 20px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
+}
+
+.at-auth-logo span {
+  color: #ffffff;
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.at-auth-aside-content {
+  text-align: center;
+}
+
+.at-auth-aside p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.at-auth-benefit {
+  justify-content: center;
+}
+
+.at-auth-aside > small {
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .at-auth-logo img {
+    width: 115px;
+    height: 115px;
+    padding: 9px;
+  }
+
+  .at-auth-logo span {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+}
