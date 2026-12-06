@@ -1,3 +1,4 @@
+import "../styles/admin/admin-modern.css";
 import AdminSidebar from "./AdminSidebar";
 
 export default function AdminLayout({ children }) {

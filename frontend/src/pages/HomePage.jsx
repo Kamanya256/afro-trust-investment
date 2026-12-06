@@ -1,3 +1,4 @@
+import CorporateHomeSections from "./CorporateHomeSections";
 import { startNetworkApplication } from "../services/networkRegistration";
 import { useNavigate } from "react-router-dom";
 import "../styles/public/public-properties.css";
@@ -177,14 +178,14 @@ const services = [
   {
     icon: KeyRound,
     title: "Property Management",
-    href: "/about#contact",
+    href: "/contact",
     text:
       "Tenant management, rent collection, property records, maintenance coordination and owner reporting.",
   },
   {
     icon: BriefcaseBusiness,
     title: "Real Estate Consultancy",
-    href: "/about#contact",
+    href: "/contact",
     text:
       "Practical property and investment guidance for buyers, sellers, landlords, developers and investors.",
   },
@@ -219,7 +220,7 @@ const services = [
   {
     icon: FileCheck2,
     title: "Land Title Processing",
-    href: "/about#contact",
+    href: "/contact",
     text:
       "Support with land searches, transfers, title processing and coordination of relevant land documentation.",
   },
@@ -713,6 +714,7 @@ function HomePage() {
         </section>
 
 
+        <CorporateHomeSections />
         <section className="afro-next-command" aria-label="Discover Afro Trust services">
           <div className="afro-next-command-head">
             <div><span className="afro-next-overline"><Zap size={14} /> YOUR NEXT MOVE STARTS HERE</span>
@@ -1021,7 +1023,7 @@ function HomePage() {
             <button
               type="button"
               className="orange"
-              onClick={() => navigate("/about#contact")}
+              onClick={() => navigate("/contact")}
             >
               Enquire about management services
               <ArrowRight size={17} />
@@ -1263,6 +1265,8 @@ function HomePage() {
             <a href="/insights">Insights &amp; news <ArrowUpRight size={15}/></a>
             <a href="/estate-tips">Estate tips <ArrowUpRight size={15}/></a>
             <a href="/industry-updates">Industry updates <ArrowUpRight size={15}/></a>
+            <a href="/contact">Contact us <ArrowUpRight size={15}/></a>
+            <a href="/global-sourcing">Global sourcing <ArrowUpRight size={15}/></a>
             <a href="/about">About Afro Trust <ArrowUpRight size={15}/></a>
             <a href="/register">Join our network <ArrowUpRight size={15}/></a>
           </nav>

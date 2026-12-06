@@ -1,6 +1,7 @@
+import {boundedFetch,deadline} from "./requestDeadline";
 import { getValidAccessToken } from "./authSession";
 
-const API_URL = import.meta.env.VITE_API_URL || window.location.origin;
+const API_URL = (import.meta.env.VITE_API_URL || window.location.origin).replace(/\/$/, "");
 
 async function request(path, options = {}) {
   let token = null;
@@ -23,7 +24,7 @@ async function request(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await boundedFetch(`${API_URL}${path}`, {
     ...options,
     headers,
   });
@@ -31,7 +32,7 @@ async function request(path, options = {}) {
   let data;
 
   try {
-    data = await response.json();
+    data = await deadline(()=>response.json());
   } catch {
     data = {};
   }
@@ -182,7 +183,7 @@ export const api = {
       let message = `Download failed (${response.status})`;
 
       try {
-        const data = await response.json();
+        const data = await deadline(()=>response.json());
 
         if (data.detail) {
           message = typeof data.detail === "string"
@@ -363,7 +364,7 @@ export const api = {
       }
     );
 
-    const data = await response.json().catch(() => ({}));
+    const data = await deadline(()=>response.json()).catch(() => ({}));
 
     if (!response.ok) {
       const message =
@@ -494,7 +495,7 @@ export const api = {
       }
     );
 
-    const data = await response.json().catch(() => ({}));
+    const data = await deadline(()=>response.json()).catch(() => ({}));
 
     if (!response.ok) {
       throw new Error(

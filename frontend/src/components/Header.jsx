@@ -1,3 +1,4 @@
+import NotificationBell from "./NotificationBell";
 import { useContext } from "react";
 import { WorkspaceContext } from "./WorkspaceContext";
 import { useEffect, useState } from "react";
@@ -111,7 +112,7 @@ function SiteHeader() {
           </div>
           <NavLink to="/investments" onClick={closeNav}>Investments</NavLink>
           <NavLink to="/about" onClick={closeNav}>About us</NavLink>
-          <NavLink to="/about#contact" onClick={closeNav}>Contact</NavLink>
+          <NavLink to="/contact" onClick={closeNav}>Contact</NavLink>
           <div className="afro-nav-dropdown afro-join-dropdown">
             <button type="button" className="afro-nav-trigger afro-join-trigger" aria-expanded={dropdown === "join"} onClick={() => setDropdown(dropdown === "join" ? "" : "join")}>Join our network <ChevronDown size={14}/></button>
             <div className={dropdown === "join" ? "afro-nav-panel visible" : "afro-nav-panel"}>
@@ -122,6 +123,7 @@ function SiteHeader() {
           </div>
           {user ? (
             <>
+              <NotificationBell key={user.id} onNavigate={closeNav}/>
               <Link
                 className="outline"
                 to={accountPath}

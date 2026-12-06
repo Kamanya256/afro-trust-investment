@@ -1,0 +1,17 @@
+**
+!frontend/
+!frontend/**
+!deployment049/
+!deployment049/Caddyfile
+**/.env*
+**/node_modules
+**/venv
+**/.venv
+**/dist
+**/__pycache__
+**/*backup*
+**/.git
+**/*.pem
+**/*.key
+**/uploads
+**/media

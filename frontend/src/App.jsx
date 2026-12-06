@@ -1,8 +1,18 @@
+const ContactPage=lazy(()=>import("./pages/ContactPage"));
+const GlobalSourcing=lazy(()=>import("./pages/GlobalSourcing"));
+const InvestorRelations=lazy(()=>import("./pages/InvestorRelations"));
+const ResearchDetail=lazy(()=>import("./pages/InvestmentResearch").then(m=>({default:m.ResearchDetail})));
+const ResearchEditor=lazy(()=>import("./pages/InvestmentResearch").then(m=>({default:m.ResearchEditor})));
 import PropertyManagementPage from "./pages/PropertyManagementPage";
 import UnifiedOverview from "./pages/UnifiedOverview";
 import {lazy,Suspense} from "react";
 const ReleaseCentre=lazy(()=>import("./pages/ReleaseCentre"));
 const WorkspacePlus=lazy(()=>import("./pages/WorkspacePlus"));
+const PropertyManagement=lazy(()=>import("./pages/PropertyManagement"));
+const Billing=lazy(()=>import("./pages/Billing"));
+const BusinessPlans=lazy(()=>import("./pages/BusinessPlans"));
+const CommercialOperations=lazy(()=>import("./pages/CommercialOperations"));
+const NotificationCentre=lazy(()=>import("./pages/NotificationCentre"));
 const BusinessEngagement=lazy(()=>import("./pages/BusinessEngagement"));
 import WorkspaceShell from "./components/WorkspaceShell";
 const AccountCentre=lazy(()=>import("./pages/AccountCentre"));
@@ -83,7 +93,9 @@ const CustomerSavedPropertiesPage=lazy(()=>import("./pages/CustomerSavedProperti
 const CustomerEnquiriesPage=lazy(()=>import("./pages/CustomerEnquiriesPage"));
 const CustomerViewingsPage=lazy(()=>import("./pages/CustomerViewingsPage"));
 const ForgotPasswordPage=lazy(()=>import("./pages/ForgotPasswordPage"));
-const HomePage=lazy(()=>import("./pages/HomePage"));
+const LegacyHome=lazy(()=>import("./pages/HomePage"));
+const HomePage=lazy(()=>import("./pages/BusinessHome"));
+const IntelligenceInbox=lazy(()=>import("./pages/IntelligenceInbox"));
 const PropertyDetailPage=lazy(()=>import("./pages/PropertyDetailPage"));
 const PropertiesPage=lazy(()=>import("./pages/PropertiesPage"));
 const LoginPage=lazy(()=>import("./pages/LoginPage"));
@@ -97,8 +109,15 @@ export default function App() {
   return (
     <Suspense fallback={<div className="page-loading">Loading Afro Trust…</div>}><Routes>
       <Route element={<ProtectedRoute><WorkspaceShell /></ProtectedRoute>}>
+<Route path="/account/investor-relations" element={<InvestorRelations/>}/>
+<Route path="/account/global-sourcing" element={<GlobalSourcing workspace/>}/>
 <Route path="/account/collection" element={<WorkspacePlus/>}/>
 <Route path="/account/business-centre" element={<ReleaseCentre/>}/>
+<Route path="/account/notifications" element={<NotificationCentre/>}/>
+<Route path="/account/property-management" element={<PropertyManagement/>}/>
+<Route path="/account/billing" element={<Billing/>}/>
+<Route path="/account/business-plans" element={<BusinessPlans/>}/>
+<Route path="/account/commercial" element={<CommercialOperations/>}/>
 <Route path="/account/connections" element={<BusinessEngagement/>}/>
 <Route path="/account" element={<ProtectedRoute><UnifiedAccount/></ProtectedRoute>}/>
 <Route path="/socialconnect" element={<ProtectedRoute ><SocialConnectPage /></ProtectedRoute>} />
@@ -249,7 +268,9 @@ export default function App() {
         }
       />
 <Route path="/estate-tips/write" element={<PublisherGate><EstateWriterPage /></PublisherGate>} />
-<Route
+
+      </Route>
+      <Route
         path="/admin/investment-publishing"
         element={
           <ProtectedRoute allowedRoles={["super_admin"]}>
@@ -257,7 +278,6 @@ export default function App() {
           </ProtectedRoute>
         }
       />
-      </Route>
       
       
       
@@ -269,12 +289,17 @@ export default function App() {
 
       <Route path="/insights" element={<AfroInsightsPage />} />
       <Route path="/about" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/property-management" element={<PropertyManagementPage />} />
       <Route path="/estate-tips" element={<EstateTipsPage />} />
       <Route path="/estate-tips/:slug" element={<EstateArticlePage />} />
       <Route path="/industry-updates" element={<EstateTipsPage kind="industry_update" />} />
       <Route path="/newsletters" element={<EstateTipsPage kind="newsletter" />} />
-      <Route path="/investments" element={<InvestmentsPage />} />
+      <Route path="/investment-research/:slug" element={<ResearchDetail />} />
+      <Route path="/admin/intelligence-inbox" element={<ProtectedRoute allowedRoles={["super_admin"]}><IntelligenceInbox /></ProtectedRoute>} />
+      <Route path="/admin/investment-research" element={<ProtectedRoute allowedRoles={["super_admin"]}><ResearchEditor /></ProtectedRoute>} />
+      <Route path="/global-sourcing" element={<GlobalSourcing/>}/>
+<Route path="/investments" element={<InvestmentsPage />} />
       <Route path="/investments/:slug" element={<InvestmentDetailPage />} />
       
       {/* AFRO_EDITORIAL_PHASE4_V1 */}
@@ -396,6 +421,7 @@ export default function App() {
 
       
       <Route path="/" element={<HomePage />} />
+      <Route path="/marketplace-home" element={<LegacyHome />} />
       <Route path="/brokers" element={<BusinessDirectory kind="broker"/>}/>
       <Route path="/brokers/:id" element={<BusinessProfile kind="broker"/>}/>
       <Route path="/professionals" element={<BusinessDirectory kind="professional"/>}/>

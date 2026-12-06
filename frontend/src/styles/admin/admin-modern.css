@@ -1,0 +1,83 @@
+/* Scoped Afro Trust admin design system */
+.admin-shell {display:grid!important;grid-template-columns:270px minmax(0,1fr)!important;align-items:start;min-height:100vh;background:#f3f6fb;color:#102745;}
+.admin-shell .admin-sidebar {position:sticky!important;top:0;width:100%!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:20px;padding:24px 16px!important;background:linear-gradient(165deg,#082d5b,#061d3d)!important;overflow:auto!important;scrollbar-width:thin;scrollbar-color:#57718e transparent;box-sizing:border-box;}
+.admin-shell .admin-sidebar-top {display:flex!important;flex-direction:column!important;min-width:0;gap:12px;}
+.admin-shell .admin-brand {padding:0 8px 16px!important;display:flex!important;flex-direction:column!important;gap:4px;border-bottom:1px solid #ffffff20;}
+.admin-shell .admin-brand strong {font-size:21px;color:white;letter-spacing:.06em;}
+.admin-shell .admin-brand span {color:#f9b35e;font-weight:800;}
+.admin-shell .admin-brand small {color:#c6d5e7;line-height:1.5;}
+.admin-shell .admin-role {align-self:flex-start;margin:0 8px 8px!important;padding:7px 10px!important;border:1px solid #ffffff30;border-radius:8px;color:#fff;font-size:11px;letter-spacing:.1em;}
+.admin-shell .admin-sidebar .admin-nav,.admin-shell .admin-sidebar .admin-nav-section {display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0;gap:4px!important;}
+.admin-shell .admin-sidebar .admin-nav-section {margin:0 0 14px!important;}
+.admin-shell .admin-sidebar .admin-nav-section>span {display:block!important;width:100%!important;padding:6px 10px!important;margin:0!important;color:#aebfd5!important;font-size:10px!important;letter-spacing:.12em;font-weight:800;line-height:1.5;}
+.admin-shell .admin-sidebar .admin-nav a {display:flex!important;align-items:center!important;justify-content:flex-start!important;position:relative;width:100%!important;min-width:0;min-height:39px;padding:10px 12px!important;margin:0!important;box-sizing:border-box;white-space:normal!important;overflow-wrap:anywhere;line-height:1.4!important;font-size:13px!important;font-weight:550;color:#e0e9f5!important;text-decoration:none!important;border-radius:9px;transition:background .15s;}
+.admin-shell .admin-sidebar .admin-nav a:hover {background:#ffffff12!important;color:white!important;}
+.admin-shell .admin-sidebar .admin-nav a.active {background:#ffffff19!important;color:white!important;font-weight:750;box-shadow:inset 3px 0 #f39221;}
+.admin-shell .admin-sidebar .admin-nav a.active::before {display:none!important;}
+.admin-shell .admin-sidebar-bottom {display:grid!important;gap:8px;margin:0!important;padding:14px 0 0!important;border-top:1px solid #ffffff25;}
+.admin-shell .admin-public-link,.admin-shell .admin-logout {display:flex!important;align-items:center;justify-content:center;min-height:42px;width:100%;border-radius:9px;color:white!important;text-decoration:none!important;box-sizing:border-box;}
+.admin-shell .admin-logout {background:#ffffff0b;border:1px solid #ffffff35;cursor:pointer;}
+.admin-shell :is(a,button,input,select,textarea):focus-visible {outline:3px solid #f39221;outline-offset:3px;}
+.admin-shell .admin-main {min-width:0;width:100%;box-sizing:border-box;padding:clamp(16px,2.5vw,40px)!important;}
+.admin-shell .admin-main .admin-topbar {display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:26px!important;margin:0 0 24px!important;border-radius:16px;background:#fff!important;border:1px solid #e0e7ef;box-shadow:0 5px 18px #082d5b08;}
+.admin-shell .admin-topbar h1 {font-size:clamp(24px,3vw,38px)!important;line-height:1.2!important;margin:6px 0 10px!important;color:#082d5b!important;}
+.admin-shell .admin-topbar p {position:static!important;margin:0!important;line-height:1.6;color:#53657b;}
+.admin-shell .admin-topbar .admin-eyebrow {color:#a65a00;font-size:11px;letter-spacing:.14em;font-weight:800;}
+.admin-shell .admin-home-link {background:#103b79!important;color:white!important;padding:12px 18px;border-radius:9px;text-decoration:none;}
+.admin-shell .at-admin-marketplace-grid,.admin-shell .admin-stats,.admin-shell .admin-secondary-stats {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))!important;gap:16px!important;}
+.admin-shell .at-admin-marketplace-card,.admin-shell .admin-stat-card,.admin-shell .admin-properties-panel,.admin-shell .admin-secondary-stats>div {background:#fff!important;border:1px solid #e0e7ef;border-radius:14px!important;padding:20px!important;box-shadow:0 4px 16px #082d5b08;min-width:0;}
+.admin-shell .admin-stat-card.accent {border-color:#f39221;}
+.admin-shell .admin-stat-card strong {display:block;font-size:30px;color:#082d5b;}
+.admin-shell .admin-property-row {min-width:0;flex-wrap:wrap;gap:14px;}
+@media(max-width:900px){.admin-shell{grid-template-columns:230px minmax(0,1fr)!important;}.admin-shell .admin-main{padding:18px!important;}}
+@media(max-width:700px){.admin-shell{display:block!important;}.admin-shell .admin-sidebar{position:relative!important;height:auto!important;max-height:55dvh!important;}.admin-shell .admin-main{padding:14px!important;}.admin-shell .admin-main .admin-topbar{padding:18px!important;}}
+@media(prefers-reduced-motion:reduce){.admin-shell *{transition:none!important;}}
+
+/* 045C: keep dashboard headings in normal document flow. */
+.admin-shell .admin-main > header.admin-topbar {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  width: 100% !important;
+  align-items: center !important;
+}
+.admin-shell .admin-main > header.admin-topbar > div {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  flex: 1 1 360px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  gap: 8px !important;
+}
+.admin-shell .admin-main > header.admin-topbar :is(h1,p) {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+.admin-shell .admin-main > header.admin-topbar .admin-home-link {
+  position: static !important;
+  flex: 0 0 auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.admin-shell .admin-main > .at-admin-marketplace-section {
+  position: relative !important;
+  inset: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 24px !important;
+  min-width: 0;
+}
+.admin-shell .at-admin-marketplace-heading {margin-bottom: 20px !important;}
+@media(max-width:700px){.admin-shell .admin-main > header.admin-topbar > div{flex-basis:100% !important;}}

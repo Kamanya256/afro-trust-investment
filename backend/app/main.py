@@ -1,3 +1,4 @@
+from app.routes.notifications import router as notifications_router
 from app.routes.business_engagement import router as business_engagement_router
 from app.routes.socialconnect import router as socialconnect_router
 from app.routes.provider_showcase import router as provider_showcase_router
@@ -112,6 +113,9 @@ app.include_router(provider_showcase_router)
 app.include_router(socialconnect_router)
 
 app.include_router(business_engagement_router)
+app.include_router(notifications_router)
+from app.routes.commercial import router as commercial_router
+app.include_router(commercial_router)
 
 from app.routes.workspace_plus import router as workspace_plus_router
 app.include_router(workspace_plus_router)
@@ -120,3 +124,20 @@ app.include_router(release_centre_router)
 
 from app.routes.public_image_upload import router as public_image_upload_router
 app.include_router(public_image_upload_router)
+
+from app.routes.business_plans import router as business_plans_router
+app.include_router(business_plans_router)
+from app.routes.billing import router as billing_router
+app.include_router(billing_router)
+
+from app.routes.property_management import router as property_management_router
+app.include_router(property_management_router)
+
+from app.routes.investment_research import router as investment_research_router
+app.include_router(investment_research_router)
+
+from app.routes.investor_relations import router as investor_relations_router
+app.include_router(investor_relations_router)
+
+from app.routes.global_sourcing import router as global_sourcing_router
+app.include_router(global_sourcing_router)

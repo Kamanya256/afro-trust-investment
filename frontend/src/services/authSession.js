@@ -1,3 +1,4 @@
+import {deadline} from "./requestDeadline";
 import { supabase } from "./supabase";
 
 const ACCESS_TOKEN_KEY =
@@ -34,7 +35,7 @@ export async function getValidAccessToken() {
   const {
     data,
     error,
-  } = await supabase.auth.getSession();
+  } = await deadline(()=>supabase.auth.getSession());
 
   if (error) {
     throw error;

@@ -1,0 +1,10 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS public.at_global_suppliers(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, country text NOT NULL, sector text NOT NULL, website text NOT NULL DEFAULT '', description text NOT NULL DEFAULT '', verified boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS public.at_sourcing_requests(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL REFERENCES public.profiles(id), product text NOT NULL, quantity text NOT NULL, destination text NOT NULL, specifications text NOT NULL, status text NOT NULL DEFAULT 'new' CHECK(status IN ('new','reviewing','quoted','closed')), created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE public.at_global_suppliers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.at_sourcing_requests ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.at_global_suppliers,public.at_sourcing_requests FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT,UPDATE ON public.at_global_suppliers,public.at_sourcing_requests TO service_role;
+CREATE INDEX IF NOT EXISTS at_sourcing_owner_idx ON public.at_sourcing_requests(user_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS at_global_supplier_country_idx ON public.at_global_suppliers(country,sector) WHERE verified;
+COMMIT;
