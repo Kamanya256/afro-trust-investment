@@ -163,3 +163,6 @@ private-documents/
 .DS_Store
 .idea/
 .vscode/
+
+# Generated deployment configuration
+.build.env
