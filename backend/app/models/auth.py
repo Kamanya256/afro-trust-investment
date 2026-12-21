@@ -27,6 +27,7 @@ class RegisterRequest(BaseModel):
     )
 
     role: AccountRole = "customer"
+    signup_intent: Literal["customer", "broker", "supplier", "professional"] = "customer"
 
     password: str = Field(
         ...,

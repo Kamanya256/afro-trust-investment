@@ -1,3 +1,4 @@
+from fastapi import Header
 import re, secrets, logging
 from datetime import datetime, timezone
 from uuid import UUID
@@ -41,8 +42,20 @@ def admin_list(auth=Depends(get_current_super_admin)):
  return execute(table().select("*").order("created_at",desc=True).limit(100))
 @router.post("/admin")
 def create(payload:Research,auth=Depends(get_current_super_admin)):
- slug=re.sub(r"[^a-z0-9]+","-",payload.title.lower()).strip("-")[:90]+"-"+secrets.token_hex(4)
- return execute(table().insert({**payload.model_dump(mode="json"),"slug":slug,"author_id":str(auth["profile"]["id"])}))[0]
+ import hashlib, json
+ data=payload.model_dump(mode="json")
+ if not data["sources"]: raise HTTPException(422,"At least one original source is required")
+ fingerprint=hashlib.sha256(json.dumps([" ".join(payload.title.lower().split())," ".join(payload.body.split())],ensure_ascii=False).encode()).hexdigest()
+ slug="research-"+fingerprint
+ existing=execute(table().select("*").eq("slug",slug).limit(1))
+ if existing: return existing[0]
+ try:
+  return table().insert({**data,"slug":slug,"author_id":str(auth["profile"]["id"])}).execute().data[0]
+ except Exception:
+  existing=execute(table().select("*").eq("slug",slug).limit(1))
+  if existing: return existing[0]
+  log.exception("Research import failed")
+  raise HTTPException(503,"Research import unavailable")
 @router.put("/admin/{ident}")
 def edit(ident:UUID,payload:Research,auth=Depends(get_current_super_admin)):
  rows=execute(table().update(payload.model_dump(mode="json")).eq("id",str(ident)).eq("status","draft"))
@@ -61,3 +74,22 @@ def detail(slug:str):
  rows=execute(table().select("slug,title,sector,country,summary,body,sources,image_url,match_query,published_at").eq("slug",slug).eq("status","published").limit(1))
  if not rows: raise HTTPException(404,"Article not found")
  return rows[0]
+
+# Phase 052B: restricted draft-only integration.
+@router.post("/integration/drafts")
+def integration_draft(payload:Research, authorization:str=Header(default="")):
+ import os, hmac
+ key=os.environ.get("AFRO_INTELLIGENCE_KEY", "")
+ actor=os.environ.get("AFRO_INTELLIGENCE_AUTHOR", "")
+ if len(key)<43 or not actor:
+  raise HTTPException(503,"Intelligence integration disabled")
+ if not hmac.compare_digest(authorization.encode(), ("Bearer "+key).encode()):
+  raise HTTPException(401,"Invalid integration credential")
+ try: actor=str(UUID(actor))
+ except ValueError: raise HTTPException(503,"Integration author not configured")
+ if payload.title.strip().lower().startswith("test only"):
+  raise HTTPException(422,"Test articles are not accepted")
+ profiles=execute(supabase.table("profiles").select("id").eq("id",actor).eq("role","super_admin").eq("is_active",True).limit(1))
+ if not profiles: raise HTTPException(503,"Integration author unavailable")
+ row=create(payload,{"profile":{"id":actor}})
+ return {"id":row["id"],"slug":row["slug"],"status":row["status"]}

@@ -50,21 +50,6 @@ export default function AuthCallbackPage() {
           );
         }
 
-        const accepted = sessionStorage.getItem(
-          "afro_trust_google_consent"
-        );
-
-        if (accepted === "accepted") {
-          await api.acceptLegalDocuments({
-            accept_terms: true,
-            accept_privacy: true,
-          });
-
-          sessionStorage.removeItem(
-            "afro_trust_google_consent"
-          );
-        }
-
         if (!cancelled) {
           const destination = await destinationForUser(
             profile

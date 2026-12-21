@@ -116,9 +116,9 @@ function SiteHeader() {
           <div className="afro-nav-dropdown afro-join-dropdown">
             <button type="button" className="afro-nav-trigger afro-join-trigger" aria-expanded={dropdown === "join"} onClick={() => setDropdown(dropdown === "join" ? "" : "join")}>Join our network <ChevronDown size={14}/></button>
             <div className={dropdown === "join" ? "afro-nav-panel visible" : "afro-nav-panel"}>
-              <Link to={user ? "/broker/dashboard" : "/register"} onClick={() => {startNetworkApplication("broker");closeNav();}}>Become a broker</Link>
-              <Link to={user && isSupplier ? "/account?view=sales" : user ? "/become-a-supplier" : "/register"} onClick={() => {startNetworkApplication("supplier");closeNav();}}>Become a supplier</Link>
-              <Link to={user && isProvider ? "/account" : user ? "/become-a-service-provider" : "/register"} onClick={() => {startNetworkApplication("service_provider");closeNav();}}>Become a service provider</Link>
+              <Link to={user ? (user.capabilities?.broker_access===true?"/broker/dashboard":"/business-onboarding?kind=broker") : "/register"} onClick={() => {startNetworkApplication("broker");closeNav();}}>Become a broker</Link>
+              <Link to={user && isSupplier ? "/account?view=sales" : user ? "/business-onboarding?kind=supplier" : "/register"} onClick={() => {startNetworkApplication("supplier");closeNav();}}>Become a supplier</Link>
+              <Link to={user && isProvider ? "/account" : user ? "/business-onboarding?kind=professional" : "/register"} onClick={() => {startNetworkApplication("service_provider");closeNav();}}>Become a service provider</Link>
             </div>
           </div>
           {user ? (
@@ -155,7 +155,7 @@ function SiteHeader() {
             </Link>
           )}
 
-          {user?.role === "broker" ? (
+          {user?.capabilities?.broker_access === true ? (
             <Link
               className="primary"
               to="/broker/properties/new"

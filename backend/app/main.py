@@ -141,3 +141,5 @@ app.include_router(investor_relations_router)
 
 from app.routes.global_sourcing import router as global_sourcing_router
 app.include_router(global_sourcing_router)
+from app.routes.business_connect import router as business_connect_router
+app.include_router(business_connect_router)

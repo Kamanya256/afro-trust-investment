@@ -73,6 +73,11 @@ export async function destinationForUser(user) {
     return dashboardForRole(role);
   }
 
+  const intent=user?.signup_intent;
+  if (["broker","supplier","professional"].includes(intent)) {
+    try {const {api}=await import("./api");const r=await api.onboardingStatus(intent);if(!r.data?.registered || intent==="broker")return "/business-onboarding?kind="+intent;return intent==="supplier"?"/account?view=sales":"/service-provider/dashboard";} catch {return "/business-onboarding?kind="+intent;}
+  }
+  if(requested==="/broker/dashboard")return "/business-onboarding?kind=broker";
   // Only honour explicitly permitted customer destinations.
   if (ALLOWED_CUSTOMER_RETURN_PATHS.has(requested.split(/[?#]/)[0]) && !requested.startsWith("/broker/dashboard")) {
     return requested;

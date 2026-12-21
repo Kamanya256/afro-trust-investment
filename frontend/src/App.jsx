@@ -1,3 +1,15 @@
+
+import {
+    lazy as legalPreviewLazy,
+    Suspense as LegalPreviewSuspense
+} from "react";
+
+const LegalPreview059B = import.meta.env.DEV
+    ? legalPreviewLazy(
+        () => import("./legal/v21/LegalPreview.jsx")
+      )
+    : null;
+
 const ContactPage=lazy(()=>import("./pages/ContactPage"));
 const GlobalSourcing=lazy(()=>import("./pages/GlobalSourcing"));
 const InvestorRelations=lazy(()=>import("./pages/InvestorRelations"));
@@ -70,6 +82,7 @@ import {
 } from "react-router-dom";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import {LegalPage} from "./legal/Legal";
 
 const AddPropertyPage=lazy(()=>import("./pages/AddPropertyPage"));
 const AdminBrokerReviewPage=lazy(()=>import("./pages/AdminBrokerReviewPage"));
@@ -100,15 +113,18 @@ const PropertyDetailPage=lazy(()=>import("./pages/PropertyDetailPage"));
 const PropertiesPage=lazy(()=>import("./pages/PropertiesPage"));
 const LoginPage=lazy(()=>import("./pages/LoginPage"));
 const RegisterPage=lazy(()=>import("./pages/RegisterPage"));
+const BusinessOnboarding=lazy(()=>import("./pages/BusinessOnboarding"));
 const ResetPasswordPage=lazy(()=>import("./pages/ResetPasswordPage"));
 const StaffSetupPage=lazy(()=>import("./pages/StaffSetupPage"));
 const StaffOperationsDashboardPage=lazy(()=>import("./pages/StaffOperationsDashboardPage"));
 
+const BusinessConnect=lazy(()=>import("./pages/BusinessConnect"));
 function UnifiedAccount(){return <UnifiedOverview Personal={CustomerMarketplaceDashboardPage} Supplier={SupplierDashboardPage} Other={AccountCentre}/>;}
 export default function App() {
   return (
     <Suspense fallback={<div className="page-loading">Loading Afro Trust…</div>}><Routes>
       <Route element={<ProtectedRoute><WorkspaceShell /></ProtectedRoute>}>
+<Route path="/account/business-connect" element={<ProtectedRoute allowedRoles={["staff","admin","super_admin"]}><BusinessConnect/></ProtectedRoute>}/>
 <Route path="/account/investor-relations" element={<InvestorRelations/>}/>
 <Route path="/account/global-sourcing" element={<GlobalSourcing workspace/>}/>
 <Route path="/account/collection" element={<WorkspacePlus/>}/>
@@ -315,6 +331,7 @@ export default function App() {
       
 
       <Route path="/auth/callback" element={<AuthCallbackPage />} />
+      <Route path="/business-onboarding" element={<ProtectedRoute allowedRoles={["customer"]}><BusinessOnboarding/></ProtectedRoute>} />
 
       
 
@@ -421,6 +438,23 @@ export default function App() {
 
       
       <Route path="/" element={<HomePage />} />
+            {import.meta.env.DEV && (
+                <Route
+                    path="/legal-preview/*"
+                    element={
+                        <LegalPreviewSuspense
+                            fallback={<p>Loading legal documents...</p>}
+                        >
+                            <LegalPreview059B />
+                        </LegalPreviewSuspense>
+                    }
+                />
+            )}
+
+<Route path="/privacy" element={<LegalPage/>} />
+<Route path="/terms" element={<LegalPage/>} />
+<Route path="/account-terms" element={<LegalPage/>} />
+<Route path="/cookies" element={<LegalPage/>} />
       <Route path="/marketplace-home" element={<LegacyHome />} />
       <Route path="/brokers" element={<BusinessDirectory kind="broker"/>}/>
       <Route path="/brokers/:id" element={<BusinessProfile kind="broker"/>}/>

@@ -166,3 +166,14 @@ private-documents/
 
 # Generated deployment configuration
 .build.env
+
+# Afro Trust project hygiene
+.mypy_cache/
+.ruff_cache/
+!.env.sample
+/backend-backup*/
+/frontend-backup*/
+/backend-before-property-module/
+/frontend-before-property-module/
+/document_upgrade_backups/
+/marketplace_upgrade_backups/

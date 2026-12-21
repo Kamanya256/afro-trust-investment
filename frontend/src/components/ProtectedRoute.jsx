@@ -47,9 +47,42 @@ export default function ProtectedRoute({
     return <Navigate to="/login" replace />;
   }
 
+  // Broker workspaces require a verified commercial
+  // capability, not merely a legacy primary role.
+  const brokerOnly =
+    allowedRoles?.length === 1 &&
+    allowedRoles[0] === "broker";
+
+  if (brokerOnly && user.capabilities?.broker_access !== true) {
+    return (
+      <main style={{
+        maxWidth: 720,
+        margin: "4rem auto",
+        padding: "2rem"
+      }}>
+        <h1>Broker verification required</h1>
+        <p>
+          This workspace is available to verified brokers.
+          Check your application status or refresh your account.
+        </p>
+        {user.role === "customer" && (
+          <p>
+            <Link to="/business-onboarding?kind=broker">
+              Manage broker application
+            </Link>
+          </p>
+        )}
+        <p>
+          <Link to="/">Return to homepage</Link>
+        </p>
+      </main>
+    );
+  }
+
   if (
     allowedRoles &&
-    !allowedRoles.includes(user.role)
+    !allowedRoles.includes(user.role) &&
+    !(brokerOnly && user.capabilities?.broker_access === true)
   ) {
     if (["/become-a-supplier", "/become-a-service-provider"].includes(location.pathname)) {
       const type = location.pathname === "/become-a-supplier" ? "supplier" : "service provider";

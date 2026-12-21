@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import "./onboarding053.css";
 import {
   ArrowRight,
   Eye,
@@ -20,6 +21,7 @@ import { continueWithGoogle } from "../services/googleAuth";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const [kind,setKind]=useState(()=>({broker:"broker",supplier:"supplier",service_provider:"professional"}[getNetworkApplication()]||"customer"));
 
   const [form, setForm] = useState({
     full_name: "",
@@ -73,16 +75,10 @@ export default function RegisterPage() {
       const result = await api.register({
         ...form,
         role: "customer",
+        signup_intent: kind,
         phone: null,
         whatsapp_number: null,
       });
-
-      // The user explicitly accepted both documents.
-      // Record them after the confirmed account signs in.
-      localStorage.setItem(
-        "afro_trust_pending_consent_email",
-        form.email.trim().toLowerCase()
-      );
 
       navigate("/login", {
         state: {
@@ -185,9 +181,7 @@ export default function RegisterPage() {
               </span>
               <h2>Create your account</h2>
               <p>
-                Register as a customer. You can apply to
-                become a broker, supplier or service provider
-                after joining.
+                Choose your account type. Business applicants complete their profile after confirming their email.
               </p>
             </div>
 
@@ -197,6 +191,7 @@ export default function RegisterPage() {
               </div>
             )}
 
+            <div className="at053-role" role="group" aria-label="Account type">{["customer","broker","supplier","professional"].map(k=><button type="button" key={k} aria-pressed={kind===k} onClick={()=>setKind(k)}>{k[0].toUpperCase()+k.slice(1)}</button>)}</div>
             <form onSubmit={submit} className="at-auth-form">
               <label htmlFor="register-name">
                 Full name
@@ -307,7 +302,7 @@ export default function RegisterPage() {
                   I accept the{" "}
                   <Link to="/terms" target="_blank">
                     Terms & Conditions
-                  </Link>
+                  </Link> and <Link to="/account-terms" target="_blank">Account Agreement</Link>
                   .
                 </span>
               </label>
@@ -345,7 +340,7 @@ export default function RegisterPage() {
               type="button"
               className="at-google-button"
               onClick={googleRegister}
-              disabled={busy}
+              disabled={busy || kind!=="customer"}
             >
               <span className="at-google-g">G</span>
               Continue with Google

@@ -126,11 +126,8 @@ def get_current_broker(
     user = get_current_user(authorization)
     profile = get_user_profile(str(user.id))
 
-    if profile["role"] != "broker":
-        raise HTTPException(
-            status_code=403,
-            detail="This account is not registered as a broker.",
-        )
+    # Commercial authorization is based on
+    # the verified broker profile.
 
     try:
         result = (
@@ -146,6 +143,9 @@ def get_current_broker(
                 status_code=403,
                 detail="Broker profile was not found.",
             )
+
+        if result.data[0].get("verification_status") != "verified":
+            raise HTTPException(403, "Broker verification is required.")
 
         return {
             "user": user,
@@ -182,6 +182,25 @@ def get_current_property_supplier(
 
     role = profile["role"]
 
+    if role == "customer":
+        try:
+            broker_rows = (
+                supabase.table("brokers")
+                .select("id")
+                .eq("user_id", user_id)
+                .eq("verification_status", "verified")
+                .limit(1)
+                .execute()
+                .data or []
+            )
+        except Exception:
+            raise HTTPException(
+                503, "Unable to verify commercial access."
+            )
+
+        if broker_rows:
+            role = "broker"
+
     if role == "broker":
         try:
             result = (
@@ -197,6 +216,9 @@ def get_current_property_supplier(
                     status_code=403,
                     detail="Broker profile was not found.",
                 )
+
+            if result.data[0].get("verification_status") != "verified":
+                raise HTTPException(403, "Broker verification is required.")
 
             return {
                 "user": user,

@@ -572,7 +572,7 @@ export default function AddPropertyPage() {
   const dashboardPath =
     isAdmin
       ? "/admin/dashboard"
-      : user?.role === "broker"
+      : user?.capabilities?.broker_access === true
         ? "/broker/dashboard"
         : "/";
 

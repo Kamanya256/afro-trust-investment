@@ -55,6 +55,11 @@ const pendingFavoritesRequests = new Map();
 
 
 export const api = {
+  fieldBusinesses(){return request("/api/business-connect/drafts");},
+  createFieldBusiness(payload){return request("/api/business-connect/drafts",{method:"POST",body:JSON.stringify(payload)});},
+  updateFieldBusiness(id,payload){return request("/api/business-connect/drafts/"+encodeURIComponent(id),{method:"PUT",body:JSON.stringify(payload)});},
+  onboardingStatus(kind){return request("/api/auth/onboarding?kind="+encodeURIComponent(kind));},
+  submitOnboarding(payload){return request("/api/auth/onboarding",{method:"POST",body:JSON.stringify(payload)});},
   customerProfile() {
     return request("/api/customer/profile");
   },
@@ -69,6 +74,8 @@ export const api = {
   authMe() {
     return request("/api/auth/me");
   },
+
+  legalStatus() { return request("/api/auth/legal-status"); },
 
   acceptLegalDocuments(payload) {
     return request("/api/auth/legal-acceptance", {

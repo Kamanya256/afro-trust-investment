@@ -1270,7 +1270,24 @@ function HomePage() {
             <a href="/about">About Afro Trust <ArrowUpRight size={15}/></a>
             <a href="/register">Join our network <ArrowUpRight size={15}/></a>
           </nav>
-          <div className="afro-footer-contact">
+
+{/* AFRO_LEGAL_FOOTER_V2 */}
+<nav className="afro-footer-links afro-footer-legal"
+     aria-label="Legal and privacy">
+  <h3>Legal &amp; Privacy</h3>
+  <a href="/terms">Terms &amp; Conditions</a>
+  <a href="/privacy">Privacy Policy</a>
+  <a href="/account-terms">Account Agreement</a>
+  <a href="/cookies">Cookie Policy</a>
+  <button type="button"
+    onClick={() => window.dispatchEvent(
+      new Event("afro-cookie-preferences")
+    )}>
+    Cookie Preferences
+  </button>
+</nav>
+
+<div className="afro-footer-contact">
             <h3>Get in touch</h3>
             <a href="tel:+256774488956" className="afro-footer-contact-row"><Phone size={19}/><span><small>Call our team</small><strong>+256 774 488 956</strong></span></a>
             <a href="https://wa.me/256774488956" target="_blank" rel="noopener noreferrer" className="afro-footer-contact-row"><MessageCircle size={19}/><span><small>Message us</small><strong>WhatsApp <ExternalLink size={13}/></strong></span></a>

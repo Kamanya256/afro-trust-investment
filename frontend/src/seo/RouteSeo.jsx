@@ -1,7 +1,7 @@
 import {useEffect} from 'react';
 import {useLocation} from 'react-router-dom';
 import {pages,detail,excluded,brand,siteOrigin} from './catalog';
-const origin=siteOrigin(import.meta.env.VITE_PUBLIC_SITE_URL);
+const origin=import.meta.env.VITE_INDEXING_APPROVED === "yes" ? siteOrigin(import.meta.env.VITE_PUBLIC_SITE_URL) : "";
 function setMeta(key,value,property=false){const attr=property?'property':'name';let el=document.head.querySelector(`meta[${attr}="${key}"]`);if(!value){el?.remove();return}if(!el){el=document.createElement('meta');el.setAttribute(attr,key);document.head.append(el)}el.content=value;}
 function canonical(url){let el=document.head.querySelector('link[rel="canonical"]');if(!url){el?.remove();return}if(!el){el=document.createElement('link');el.rel='canonical';document.head.append(el)}el.href=url;}
 export function applySeo(path,entry,article=false){const title=entry[0]+' | '+brand;const desc=entry[1];const url=origin?origin+path:'';document.title=title;setMeta('description',desc);setMeta('robots',entry[2]&&origin?'index,follow':'noindex,follow');canonical(entry[2]?url:'');setMeta('og:title',title,true);setMeta('og:description',desc,true);setMeta('og:type',article?'article':'website',true);setMeta('og:url',entry[2]?url:'',true);setMeta('og:site_name',brand,true);let img='';try{const u=new URL(entry[3]||'/afro-trust-logo.jpg',origin||window.location.origin);if(u.protocol==='https:'&&origin)img=u.href}catch{}setMeta('og:image',img,true);setMeta('twitter:card','summary');setMeta('twitter:title',title);setMeta('twitter:description',desc);setMeta('twitter:image',img);}

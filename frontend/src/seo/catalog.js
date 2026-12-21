@@ -1,4 +1,9 @@
 export const pages = {
+  "/privacy": ["Privacy and Data Protection Policy", "Afro Trust Investments legal information and user obligations."],
+  "/terms": ["General Terms and Conditions", "Afro Trust Investments legal information and user obligations."],
+  "/account-terms": ["Account Registration and Access Agreement", "Afro Trust Investments legal information and user obligations."],
+  "/cookies": ["Cookie and Browser Storage Policy", "Afro Trust Investments legal information and user obligations."],
+
   '/': ['Property, Construction & Business Opportunities in Uganda', 'Discover land, homes, construction suppliers, professional services, international sourcing and investment research with Afro Trust Investments.'],
   '/about': ['About Afro Trust Investments', 'Learn about our integrated property, construction, procurement and investment business ecosystem in Uganda.'],
   '/contact': ['Contact Afro Trust Investments', 'Contact our team for property, procurement, business partnerships and investment enquiries.'],

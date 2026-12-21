@@ -46,29 +46,6 @@ export default function LoginPage() {
         form.password
       );
 
-      // A previous signup consent may be pending
-      // until the email address is confirmed.
-      const pendingEmail = localStorage.getItem(
-        "afro_trust_pending_consent_email"
-      );
-
-      if (
-        pendingEmail &&
-        pendingEmail.toLowerCase() ===
-          result.user?.email?.toLowerCase()
-      ) {
-        const { api } = await import("../services/api");
-
-        await api.acceptLegalDocuments({
-          accept_terms: true,
-          accept_privacy: true,
-        });
-
-        localStorage.removeItem(
-          "afro_trust_pending_consent_email"
-        );
-      }
-
       const destination = await destinationForUser(
         result.user
       );

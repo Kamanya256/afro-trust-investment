@@ -51,6 +51,24 @@ export function AuthProvider({ children }) {
     const result = await api.authMe();
     const profile = result.user;
 
+    // Commercial permissions must come from the backend.
+    if (profile) {
+      profile.capabilities = {};
+      profile.accountCapabilities = null;
+
+      try {
+        const response = await api.accountRoles();
+        const account = response.data || response;
+
+        profile.capabilities = account.capabilities || {};
+        profile.accountCapabilities = account;
+      } catch {
+        // Fail closed for commercial permissions.
+        profile.capabilities = {};
+        profile.accountCapabilities = null;
+      }
+    }
+
     if (!profile?.id || !profile?.role) {
       throw new Error("Account profile is unavailable.");
     }
@@ -62,7 +80,7 @@ export function AuthProvider({ children }) {
 
     setUser(profile);
 
-    if (profile.role === "broker") {
+    if (profile.capabilities?.broker_access === true) {
       try {
         const response = await api.brokerMe();
         setBroker(response.data || response);
