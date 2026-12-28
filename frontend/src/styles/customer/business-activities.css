@@ -1,0 +1,251 @@
+.at-ba-panel {
+  margin-top: 30px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e5edf5;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(15, 39, 69, .04);
+}
+
+.at-ba-heading,
+.at-ba-provider,
+.at-ba-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.at-ba-kicker,
+.at-ba-provider span,
+.at-ba-group {
+  display: block;
+  color: #64819e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.at-ba-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  color: #102e50;
+  font-size: 23px;
+}
+
+.at-ba-heading p,
+.at-ba-muted,
+.at-ba-empty p {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.at-ba-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #dbe6f1;
+  border-radius: 9px;
+  background: #fff;
+  color: #164d87;
+  cursor: pointer;
+}
+
+.at-ba-provider {
+  margin: 22px 0;
+  padding: 18px;
+  background: #f3f7fc;
+  border-radius: 12px;
+}
+
+.at-ba-provider strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  color: #183b60;
+}
+
+.at-ba-section-title {
+  margin: 24px 0 15px;
+}
+
+.at-ba-section-title h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #183b60;
+  font-size: 17px;
+}
+
+.at-ba-section-title > span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.at-ba-activity-grid,
+.at-ba-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.at-ba-activity {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e5edf5;
+  border-radius: 11px;
+}
+
+.at-ba-activity h4 {
+  margin: 8px 0 0;
+  color: #183b60;
+  font-size: 14px;
+}
+
+.at-ba-status {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.at-ba-status-approved {
+  background: #e6f7ec;
+  color: #197144;
+}
+
+.at-ba-status-pending {
+  background: #fff5df;
+  color: #946200;
+}
+
+.at-ba-status-rejected,
+.at-ba-status-suspended {
+  background: #ffebeb;
+  color: #a42b2b;
+}
+
+.at-ba-category-group {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #e4edf6;
+  border-radius: 12px;
+}
+
+.at-ba-category-group legend {
+  padding: 0 8px;
+  color: #164d87;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.at-ba-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #f7f9fc;
+  border-radius: 9px;
+  color: #334155;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.at-ba-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #0b4b96;
+}
+
+.at-ba-submit,
+.at-ba-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 9px;
+  background: #0b4b96;
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.at-ba-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.at-ba-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  margin: 14px 0;
+  background: #edf4fc;
+  border-radius: 9px;
+  color: #164d87;
+  font-size: 13px;
+}
+
+.at-ba-error {
+  background: #fff1f1;
+  color: #a42b2b;
+}
+
+.at-ba-success {
+  background: #e6f7ec;
+  color: #197144;
+}
+
+.at-ba-empty {
+  padding: 25px;
+  margin-top: 20px;
+  text-align: center;
+  background: #f7f9fc;
+  border-radius: 12px;
+}
+
+.at-ba-empty h3 {
+  color: #183b60;
+}
+
+.at-ba-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .at-ba-panel {
+    padding: 18px;
+  }
+
+  .at-ba-heading,
+  .at-ba-provider {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .at-ba-activity-grid,
+  .at-ba-category-grid {
+    grid-template-columns: 1fr;
+  }
+}

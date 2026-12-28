@@ -1,0 +1,32 @@
+{
+  "bundleVersion": "2.1",
+  "status": "draft",
+  "effectiveDate": null,
+  "required": {
+    "terms": "2.1",
+    "account_terms": "2.1",
+    "privacy_policy": "2.1"
+  },
+  "cookieVersion": "2.1",
+  "cookieStorageKey": "afro_cookie_v2",
+  "cookiePreferenceDays": 180,
+  "optionalTrackingEnabled": false,
+  "documents": {
+    "/privacy": {
+      "title": "Privacy and Data Protection Policy",
+      "sha256": "3295454676ab4ed3cdac64734a8f19127aaa580019193209d780a444ea8b456f"
+    },
+    "/terms": {
+      "title": "General Terms and Conditions",
+      "sha256": "bd26879f8d05a9f6b6fe349f425fcefd661ac16b0caa0ab20f5de5029bf64b82"
+    },
+    "/account-terms": {
+      "title": "Account Registration and Access Agreement",
+      "sha256": "9843bc4ae7a46d1edf0e8b8ae42dc894ce23efa9f7858f7fbb1c2013ff9aa0c7"
+    },
+    "/cookies": {
+      "title": "Cookie and Browser Storage Policy",
+      "sha256": "e7c6729370778dd1383ea91db9760ccd7658dd8bdf53e743a4d69fd3bcad27a5"
+    }
+  }
+}

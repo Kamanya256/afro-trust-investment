@@ -1,0 +1,12 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS public.at_investor_preferences(user_id uuid PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE, interests text NOT NULL DEFAULT '', country text NOT NULL DEFAULT '', updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS public.at_investor_saved(user_id uuid REFERENCES public.profiles(id) ON DELETE CASCADE, research_id uuid REFERENCES public.at_investment_research(id) ON DELETE CASCADE, created_at timestamptz DEFAULT now(), PRIMARY KEY(user_id,research_id));
+CREATE TABLE IF NOT EXISTS public.at_investor_messages(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL REFERENCES public.profiles(id), subject text NOT NULL, message text NOT NULL, status text NOT NULL DEFAULT 'new' CHECK(status IN ('new','reviewing','closed')), created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE public.at_investor_preferences ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.at_investor_saved ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.at_investor_messages ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.at_investor_preferences,public.at_investor_saved,public.at_investor_messages FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT,UPDATE ON public.at_investor_preferences,public.at_investor_messages TO service_role;
+GRANT SELECT,INSERT,DELETE ON public.at_investor_saved TO service_role;
+CREATE INDEX IF NOT EXISTS at_investor_messages_owner_idx ON public.at_investor_messages(user_id,created_at DESC);
+COMMIT;

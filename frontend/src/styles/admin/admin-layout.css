@@ -441,3 +441,54 @@
     margin-top: 24px;
   }
 }
+
+/* AFRO_CORPORATE_BRAND_PHASE2 */
+
+/* Administrator shell */
+.admin-shell {
+  background: #F3F6FA;
+}
+
+.admin-sidebar {
+  background: #082D5B;
+  color: #FFFFFF;
+}
+
+.admin-brand span {
+  color: #F39221;
+}
+
+/* Navigation */
+.admin-nav a:hover,
+.admin-nav .admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+.admin-nav a.active,
+.admin-nav .admin-nav-link.active {
+  background: rgba(243, 146, 33, 0.16);
+  color: #FFFFFF;
+}
+
+.admin-nav a.active::before,
+.admin-nav .admin-nav-link.active::before {
+  background: #F39221;
+}
+
+.admin-nav .admin-nav-add-property,
+.admin-nav .admin-nav-add {
+  color: #F39221 !important;
+}
+
+.admin-nav a:focus-visible,
+.admin-public-link:focus-visible,
+.admin-logout:focus-visible {
+  outline: 3px solid #F39221;
+  outline-offset: 2px;
+}
+
+.admin-logout:hover {
+  border-color: #F39221;
+  background: rgba(243, 146, 33, 0.12);
+}

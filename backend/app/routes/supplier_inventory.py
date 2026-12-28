@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.config.supabase import supabase
 from app.middleware.auth import get_current_user
-from app.routes.supplier_products import get_verified_supplier
+from app.routes.supplier_products import get_material_supplier
 
 
 logger = logging.getLogger(__name__)
@@ -87,7 +87,7 @@ def update_supplier_reorder_level(
     payload: ReorderLevelUpdate,
     user=Depends(get_current_user),
 ):
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     try:
         existing = (
@@ -150,7 +150,7 @@ def adjust_inventory(
     payload: InventoryAdjustment,
     user=Depends(get_current_user),
 ):
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     try:
         result = supabase.rpc(
@@ -217,7 +217,7 @@ def get_inventory_history(
     product_id: UUID,
     user=Depends(get_current_user),
 ):
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     try:
         product_result = (

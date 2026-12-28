@@ -1,3 +1,4 @@
+from app.activity_access import approved_activities
 from app.models.supplier_created_product import SupplierCreatedProductCreate
 import logging
 import time
@@ -45,10 +46,11 @@ def get_verified_supplier(user):
 
     profile = get_user_profile(user_id)
 
-    if profile.get("role") != "customer":
+    if profile.get("role") not in {
+        "customer", "broker", "supplier", "property_owner"
+    }:
         raise HTTPException(
-            status_code=403,
-            detail="A customer account is required.",
+            403, "A personal commercial account is required."
         )
 
     try:
@@ -91,6 +93,25 @@ def get_verified_supplier(user):
             detail="Supplier verification is required.",
         )
 
+    from app.activity_access import approved_activities
+
+    activities = approved_activities(supplier["id"])
+
+    if not any(
+        activity.get("activity_group") == "materials"
+        for activity in activities
+    ):
+        raise HTTPException(
+            403, "Approved material supply activity is required."
+        )
+
+    return supplier
+
+
+def get_material_supplier(user):
+    supplier = get_verified_supplier(user)
+    if not any(a['activity_group'] == 'materials' for a in approved_activities(supplier['id'])):
+        raise HTTPException(403, 'An approved materials supply activity is required.')
     return supplier
 
 
@@ -99,7 +120,7 @@ def list_supplier_catalogue_products(
     user=Depends(get_current_user),
 ):
     # Only active, verified suppliers can use this catalogue.
-    get_verified_supplier(user)
+    get_material_supplier(user)
 
     try:
         result = (
@@ -160,7 +181,7 @@ def list_supplier_catalogue_products(
 def list_my_supplier_products(
     user=Depends(get_current_user),
 ):
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     try:
         result = (
@@ -332,7 +353,7 @@ def create_my_supplier_product(
     Supplier identity comes from the authenticated account.
     """
 
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     try:
         result = supabase.rpc(
@@ -398,7 +419,7 @@ def create_category_suggestion(
     payload: CategorySuggestionCreate,
     user=Depends(get_current_user),
 ):
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     name = payload.suggested_name.strip()
     normalized_name = " ".join(name.casefold().split())
@@ -515,7 +536,7 @@ def create_supplier_catalogue_product(
     payload: SupplierCreatedProductCreate,
     user=Depends(get_current_user),
 ):
-    supplier = get_verified_supplier(user)
+    supplier = get_material_supplier(user)
 
     try:
         result = supabase.rpc(
@@ -583,7 +604,7 @@ def get_supplier_catalogue_options(
     user=Depends(get_current_user),
 ):
     # Always verify the supplier before serving cached data.
-    get_verified_supplier(user)
+    get_material_supplier(user)
 
     with _catalogue_cache_lock:
         now = time.monotonic()

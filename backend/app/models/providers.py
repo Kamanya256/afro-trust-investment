@@ -15,7 +15,7 @@ class ProviderRegistrationCreate(BaseModel):
 
     display_name: str = Field(
         min_length=2,
-        max_length=200
+        max_length=5000
     )
 
     business_name: str | None = Field(

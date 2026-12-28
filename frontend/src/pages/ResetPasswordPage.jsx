@@ -47,7 +47,7 @@ export default function ResetPasswordPage() {
         data: { session },
       } = await supabase.auth.getSession();
 
-      if (mounted && session) {
+      if (mounted && session && !new URLSearchParams(window.location.hash.slice(1)).has("error") && !new URLSearchParams(window.location.search).has("error")) {
         setRecoveryReady(true);
       }
 
@@ -56,7 +56,12 @@ export default function ResetPasswordPage() {
       }
     }
 
-    checkRecoverySession();
+    checkRecoverySession().catch(() => {
+      if (mounted) {
+        setRecoveryReady(false);
+        setChecking(false);
+      }
+    });
 
     const {
       data: { subscription },
@@ -82,6 +87,7 @@ export default function ResetPasswordPage() {
     event.preventDefault();
 
     setError("");
+    if (!recoveryReady || checking || submitting) return;
 
     if (password.length < 8) {
       setError(
@@ -132,7 +138,7 @@ export default function ResetPasswordPage() {
 
       try {
         const response = await fetch(
-          "http://127.0.0.1:5000/api/operations/staff/onboarding/me",
+          (window.location.origin + '/api/operations/staff/onboarding/me'),
           {
             method: "GET",
             headers: {

@@ -1,0 +1,410 @@
+.afro-documents{max-width:1280px;margin:auto;padding:28px;font-family:Inter,system-ui,sans-serif;color:#142e29}.doc-header,.doc-controls,.doc-pagination,.doc-preview-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.doc-header{margin-bottom:26px}.doc-header h1{font-size:2rem;margin:5px 0}.doc-header p{color:#65726f}.eyebrow{font-size:.7rem;letter-spacing:.15em;color:#118261;font-weight:700}.business-label{font-weight:700;text-align:right}.business-label small{display:block;color:#697774}.doc-controls{background:#f1f7f4;border-radius:14px;padding:15px;margin-bottom:18px}.doc-controls input,.doc-controls select{padding:11px;border:1px solid #cdded5;border-radius:9px;min-width:160px;background:white}.doc-controls input{flex:1}.afro-documents button{background:#096b50;color:white;border:0;border-radius:8px;padding:9px 13px;margin:2px;cursor:pointer}.afro-documents button:disabled{opacity:.4;cursor:not-allowed}.doc-table-wrap{overflow-x:auto;background:white;border:1px solid #e0e9e5;border-radius:14px}.afro-documents table{width:100%;border-collapse:collapse;text-align:left}.afro-documents th,.afro-documents td{padding:14px;border-bottom:1px solid #e8efec}.afro-documents th{background:#f6faf8;font-size:.85rem}.doc-pill{display:inline-block;border-radius:30px;padding:5px 11px;background:#e6e8eb;text-transform:capitalize}.doc-pill.issued{background:#d9f5e7;color:#076e3f}.doc-pill.cancelled{background:#ffe0df;color:#a92323}.doc-pagination{padding:18px 0}.doc-error{color:#a92323;background:#fff0ef;padding:12px;border-radius:9px}.doc-modal-backdrop{position:fixed;inset:0;background:#14241fbb;display:flex;justify-content:center;align-items:flex-start;overflow:auto;z-index:1000;padding:20px}.doc-preview{width:min(900px,100%);background:#fff;border-radius:12px;padding:18px}.doc-preview-tools{justify-content:flex-end}.doc-paper{background:#fff;padding:35px;min-height:600px}.doc-paper header{display:flex;justify-content:space-between;gap:20px}.doc-paper h2{margin-top:0}.doc-totals{text-align:right;margin-top:22px}.doc-totals p{margin:5px 0}@media(max-width:600px){.afro-documents{padding:12px}.doc-paper{padding:12px}.doc-paper header{display:block}}@media print{@page{size:A4;margin:12mm}body *{visibility:hidden!important}.doc-paper,.doc-paper *{visibility:visible!important}.doc-paper{position:absolute;top:0;left:0;width:100%;padding:0}.doc-modal-backdrop{background:none;padding:0}.doc-preview-tools{display:none!important}.doc-preview{padding:0;box-shadow:none}}
+
+
+/* AFRO_DOCUMENT_LAYOUT_REPAIR_V1 */
+
+/* Corporate document page */
+.afro-documents {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(14px, 2.5vw, 32px);
+  color: #152B46;
+}
+
+.afro-documents .doc-header {
+  align-items: flex-start;
+}
+
+.afro-documents .doc-header h1 {
+  color: #082D5B;
+  line-height: 1.2;
+}
+
+.afro-documents .eyebrow {
+  color: #103B79;
+}
+
+.afro-documents .doc-controls {
+  background: #F3F6FA;
+  border: 1px solid #DCE5F0;
+}
+
+.afro-documents .doc-controls input,
+.afro-documents .doc-controls select {
+  min-width: 0;
+  max-width: 100%;
+  border-color: #DCE5F0;
+  color: #152B46;
+}
+
+.afro-documents button {
+  background: #103B79;
+  color: #FFFFFF;
+}
+
+.afro-documents button:hover:not(:disabled) {
+  background: #082D5B;
+}
+
+.afro-documents button:focus-visible {
+  outline: 3px solid #F39221;
+  outline-offset: 2px;
+}
+
+.afro-documents .doc-table-wrap {
+  max-width: 100%;
+  border-color: #DCE5F0;
+}
+
+.afro-documents .doc-table-wrap table {
+  min-width: 720px;
+}
+
+.afro-documents .doc-table-wrap th {
+  background: #F3F6FA;
+  color: #082D5B;
+}
+
+.afro-documents .doc-table-wrap td {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.afro-documents .doc-modal-backdrop {
+  z-index: 9999;
+  background: rgba(5, 22, 46, 0.76);
+}
+
+.afro-documents .doc-preview {
+  width: min(960px, 100%);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.afro-documents .doc-paper {
+  min-width: 0;
+  color: #152B46;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.afro-documents .doc-paper header {
+  position: static;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+}
+
+.afro-documents .doc-paper header > div {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.afro-documents .doc-paper table {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .afro-documents .doc-header {
+    flex-direction: column;
+  }
+
+  .afro-documents .business-label {
+    text-align: left;
+  }
+
+  .afro-documents .doc-controls {
+    align-items: stretch;
+  }
+
+  .afro-documents .doc-controls input,
+  .afro-documents .doc-controls select {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .afro-documents .doc-preview {
+    padding: 10px;
+  }
+
+  .afro-documents .doc-paper {
+    padding: 12px;
+  }
+
+  .afro-documents .doc-paper header {
+    display: block;
+  }
+}
+
+@media print {
+  .afro-documents .doc-modal-backdrop {
+    position: static;
+    inset: auto;
+    display: block;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+  }
+
+  .afro-documents .doc-preview {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .afro-documents .doc-paper {
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+    color: #152B46;
+  }
+
+  .afro-documents .doc-paper header {
+    display: flex;
+    gap: 20px;
+  }
+}
+
+
+/* Business Documents PDF Download */
+
+.afro-documents .doc-download-button {
+    background: #16836b;
+    color: #ffffff;
+    border: 1px solid #16836b;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    margin: 3px;
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.afro-documents .doc-download-button:hover:not(:disabled) {
+    background: #106b57;
+    border-color: #106b57;
+    box-shadow: 0 4px 12px rgba(22, 131, 107, 0.18);
+    transform: translateY(-1px);
+}
+
+.afro-documents .doc-download-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.afro-documents .doc-download-button:focus-visible {
+    outline: 3px solid rgba(22, 131, 107, 0.3);
+    outline-offset: 2px;
+}
+
+.afro-documents .doc-preview-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.afro-documents .doc-table-wrap td:last-child {
+    min-width: 180px;
+}
+
+@media (max-width: 768px) {
+    .afro-documents .doc-download-button {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .afro-documents .doc-preview-tools {
+        justify-content: center;
+    }
+}
+
+@media print {
+    .afro-documents .doc-download-button,
+    .afro-documents .doc-preview-tools {
+        display: none !important;
+    }
+}
+
+
+/* AFRO CORPORATE DESIGN V2 */
+
+.afro-documents {
+    font-family: var(--afro-font);
+    color: var(--afro-text);
+    background: var(--afro-background);
+}
+
+.afro-documents .doc-header {
+    background: var(--afro-gradient);
+    color: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--afro-shadow-md);
+    margin-bottom: 24px;
+}
+
+.afro-documents .doc-header h1 {
+    color: white;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.afro-documents .doc-header p {
+    color: #DCE7F8;
+}
+
+.afro-documents .eyebrow {
+    color: var(--afro-orange);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.afro-documents .business-label {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: white;
+}
+
+.afro-documents .business-label small {
+    color: #DCE7F8;
+}
+
+.afro-documents .doc-controls {
+    background: white;
+    border: 1px solid var(--afro-border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--afro-shadow-sm);
+}
+
+.afro-documents .doc-controls input,
+.afro-documents .doc-controls select {
+    background: #F8FAFC;
+    border: 1px solid var(--afro-border);
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 10px 14px;
+    color: var(--afro-text);
+    transition: var(--afro-transition);
+}
+
+.afro-documents .doc-controls input:focus,
+.afro-documents .doc-controls select:focus {
+    outline: none;
+    border-color: var(--afro-orange);
+    box-shadow: 0 0 0 3px rgba(255,144,0,0.12);
+}
+
+.afro-documents .doc-table-wrap {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--afro-border);
+    box-shadow: var(--afro-shadow-sm);
+    overflow-x: auto;
+}
+
+.afro-documents .doc-table-wrap thead {
+    background: var(--afro-navy);
+    color: white;
+}
+
+.afro-documents .doc-table-wrap th {
+    background: var(--afro-navy);
+    color: white;
+    font-weight: 600;
+    padding: 16px;
+}
+
+.afro-documents .doc-table-wrap td {
+    padding: 14px;
+    border-bottom: 1px solid var(--afro-border);
+}
+
+.afro-documents .doc-table-wrap tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.afro-documents .doc-download-button {
+    background: var(--afro-orange);
+    border-color: var(--afro-orange);
+    color: var(--afro-midnight);
+    font-weight: 700;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(255,144,0,0.15);
+}
+
+.afro-documents .doc-download-button:hover:not(:disabled) {
+    background: var(--afro-orange-dark);
+    border-color: var(--afro-orange-dark);
+    color: var(--afro-midnight);
+}
+
+.afro-documents .doc-preview {
+    border-radius: 20px;
+    box-shadow: var(--afro-shadow-lg);
+}
+
+.afro-documents .doc-preview-tools {
+    background: var(--afro-navy);
+    padding: 16px;
+    border-radius: 16px 16px 0 0;
+}
+
+.afro-documents .doc-paper {
+    background: white;
+}
+
+.afro-documents .doc-paper h2 {
+    color: var(--afro-navy);
+}
+
+.afro-documents .doc-totals strong {
+    display: block;
+    background: var(--afro-navy);
+    color: white;
+    border-left: 5px solid var(--afro-orange);
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.afro-documents .doc-pagination {
+    background: white;
+    border: 1px solid var(--afro-border);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+@media (max-width: 768px) {
+    .afro-documents .doc-header {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .afro-documents .doc-controls {
+        padding: 12px;
+    }
+
+    .afro-documents .doc-table-wrap {
+        border-radius: 12px;
+    }
+}
+
+@media print {
+    .afro-documents .doc-paper {
+        box-shadow: none;
+    }
+}

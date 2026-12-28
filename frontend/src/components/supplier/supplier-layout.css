@@ -97,3 +97,55 @@
   font-size: 10px;
   color: #cbd5e1;
 }
+
+/* AFRO_CORPORATE_BRAND_PHASE2 */
+
+/* Supplier portal */
+.supplier-layout {
+  background: #F3F6FA;
+}
+
+.supplier-sidebar {
+  background: #082D5B;
+  color: #FFFFFF;
+}
+
+.supplier-sidebar-heading span {
+  color: #F39221;
+}
+
+.supplier-sidebar-heading h2 {
+  color: #FFFFFF;
+}
+
+.supplier-nav-link {
+  color: #E2E8F0;
+}
+
+.supplier-nav-link:hover,
+.supplier-nav-link.active {
+  background: #F39221;
+  color: #082D5B;
+  font-weight: 700;
+}
+
+.supplier-nav-link:focus-visible {
+  outline: 3px solid #F39221;
+  outline-offset: 2px;
+}
+
+.supplier-main {
+  min-width: 0;
+  background: #F3F6FA;
+}
+
+.supplier-nav-disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+  .supplier-sidebar nav {
+    scrollbar-width: thin;
+    scrollbar-color: #F39221 #082D5B;
+  }
+}

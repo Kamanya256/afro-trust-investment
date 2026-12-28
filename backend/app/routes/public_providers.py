@@ -1,3 +1,4 @@
+from uuid import UUID
 import logging
 
 from fastapi import APIRouter, HTTPException, Query
@@ -28,6 +29,7 @@ def list_public_providers(
     city_id: int | None = Query(default=None, ge=1),
     area_id: int | None = Query(default=None, ge=1),
     activity_category_id: int | None = Query(default=None, ge=1),
+    activity_group: str | None = Query(default=None),
     page: int = Query(default=1, ge=1, le=10000),
     page_size: int = Query(default=20, ge=1, le=50),
 ):
@@ -128,7 +130,7 @@ def list_public_providers(
                         activity["activity_category_id"]
                     )
 
-                    if not category:
+                    if not category or (activity_group and category["activity_group"] != activity_group):
                         continue
 
                     approved_activities.append({
@@ -178,3 +180,12 @@ def list_public_providers(
             status_code=500,
             detail="Unable to load marketplace providers.",
         )
+
+
+@router.get("/public/{provider_id}")
+def public_provider_detail(provider_id: UUID):
+    rows = supabase.table("provider_profiles").select(PUBLIC_PROFILE_FIELDS).eq("id", str(provider_id)).eq("verification_status", "verified").eq("is_active", True).limit(1).execute().data or []
+    if not rows: raise HTTPException(404, "Provider not found")
+    activities = supabase.table("provider_activities").select("id,description,provider_activity_categories!inner(name,activity_group,is_active)").eq("provider_id", str(provider_id)).eq("status", "approved").eq("provider_activity_categories.is_active", True).execute().data or []
+    if not activities: raise HTTPException(404, "Provider not found")
+    return {"data": {**rows[0], "activities": activities}}

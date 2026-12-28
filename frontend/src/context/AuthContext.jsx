@@ -1,104 +1,89 @@
+
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
 } from "react";
 
 import { api } from "../services/api";
+import { supabase } from "../services/supabase";
+
+import {
+  saveMarketplaceSession,
+  clearMarketplaceSession,
+} from "../services/authSession";
 
 const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem(
-      "afro_trust_user"
+function cachedUser() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("afro_trust_user") || "null"
     );
+  } catch {
+    return null;
+  }
+}
 
-    try {
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(cachedUser);
   const [broker, setBroker] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  async function loadAccount() {
-    const token = localStorage.getItem(
-      "afro_trust_access_token"
-    );
+  const refreshAccount = useCallback(async () => {
+    const { data, error } = await supabase.auth.getSession();
 
-    const savedUser = localStorage.getItem(
-      "afro_trust_user"
-    );
+    if (error) throw error;
 
-    if (!token || !savedUser) {
-      setLoading(false);
-      return;
-    }
-
-    let currentUser;
-
-    try {
-      currentUser = JSON.parse(savedUser);
-    } catch {
-      logout();
-      setLoading(false);
-      return;
-    }
-
-    try {
-      if (currentUser.role === "broker") {
-        const result = await api.brokerMe();
-        setBroker(result.data || result);
-      } else {
-        setBroker(null);
-      }
-    } catch {
+    if (!data.session) {
+      clearMarketplaceSession();
+      setUser(null);
       setBroker(null);
-    } finally {
-      setLoading(false);
+      return null;
     }
-  }
 
-  useEffect(() => {
-    loadAccount();
-  }, []);
+    saveMarketplaceSession(data.session);
 
-  async function login(email, password) {
-    const result = await api.login({
-      email,
-      password,
-    });
+    // The backend, not localStorage or OAuth metadata,
+    // determines the account's actual role.
+    const result = await api.authMe();
+    const profile = result.user;
 
-    localStorage.setItem(
-      "afro_trust_access_token",
-      result.access_token
-    );
+    // Commercial permissions must come from the backend.
+    if (profile) {
+      profile.capabilities = {};
+      profile.accountCapabilities = null;
 
-    if (result.refresh_token) {
-      localStorage.setItem(
-        "afro_trust_refresh_token",
-        result.refresh_token
-      );
+      try {
+        const response = await api.accountRoles();
+        const account = response.data || response;
+
+        profile.capabilities = account.capabilities || {};
+        profile.accountCapabilities = account;
+      } catch {
+        // Fail closed for commercial permissions.
+        profile.capabilities = {};
+        profile.accountCapabilities = null;
+      }
+    }
+
+    if (!profile?.id || !profile?.role) {
+      throw new Error("Account profile is unavailable.");
     }
 
     localStorage.setItem(
       "afro_trust_user",
-      JSON.stringify(result.user)
+      JSON.stringify(profile)
     );
 
-    setUser(result.user);
+    setUser(profile);
 
-    if (result.user.role === "broker") {
+    if (profile.capabilities?.broker_access === true) {
       try {
-        const brokerResult = await api.brokerMe();
-
-        setBroker(
-          brokerResult.data || brokerResult
-        );
+        const response = await api.brokerMe();
+        setBroker(response.data || response);
       } catch {
         setBroker(null);
       }
@@ -106,24 +91,80 @@ export function AuthProvider({ children }) {
       setBroker(null);
     }
 
-    return result;
+    return profile;
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function initialize() {
+      try {
+        await refreshAccount();
+      } catch (error) {
+        console.error("Account initialization:", error);
+
+        if (active) {
+          setUser(null);
+          setBroker(null);
+          localStorage.removeItem("afro_trust_user");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    initialize();
+
+    const { data: { subscription } } =
+      supabase.auth.onAuthStateChange((event, session) => {
+        if (session) {
+          saveMarketplaceSession(session);
+        }
+
+        if (event === "SIGNED_OUT") {
+          clearMarketplaceSession();
+          setUser(null);
+          setBroker(null);
+        }
+      });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [refreshAccount]);
+
+  async function login(email, password) {
+    const result = await api.login({ email, password });
+
+    if (!result.access_token || !result.refresh_token) {
+      throw new Error("Login session was incomplete.");
+    }
+
+    const { data, error } = await supabase.auth.setSession({
+      access_token: result.access_token,
+      refresh_token: result.refresh_token,
+    });
+
+    if (error || !data.session) {
+      throw new Error("Unable to initialize your session.");
+    }
+
+    saveMarketplaceSession(data.session);
+
+    const profile = await refreshAccount();
+
+    return { ...result, user: profile };
   }
 
-  function logout() {
-    localStorage.removeItem(
-      "afro_trust_access_token"
-    );
-
-    localStorage.removeItem(
-      "afro_trust_refresh_token"
-    );
-
-    localStorage.removeItem(
-      "afro_trust_user"
-    );
-
-    setUser(null);
-    setBroker(null);
+  async function logout() {
+    try {
+      await supabase.auth.signOut();
+    } finally {
+      clearMarketplaceSession();
+      setUser(null);
+      setBroker(null);
+    }
   }
 
   return (
@@ -134,8 +175,8 @@ export function AuthProvider({ children }) {
         loading,
         login,
         logout,
-        refreshAccount: loadAccount,
-        refreshBroker: loadAccount,
+        refreshAccount,
+        refreshBroker: refreshAccount,
       }}
     >
       {children}

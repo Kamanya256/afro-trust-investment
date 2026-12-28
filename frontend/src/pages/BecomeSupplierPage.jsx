@@ -1,3 +1,5 @@
+import { useNetworkDraft } from "../services/useNetworkDraft";
+import "./become-supplier.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../services/api";
@@ -27,6 +29,7 @@ export default function BecomeSupplierPage() {
   const { user } = useAuth();
 
   const [form, setForm] = useState(initialForm);
+  const draftStatus = useNetworkDraft("supplier", user?.id, form, setForm);
   const [categories, setCategories] = useState([]);
   const [account, setAccount] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -96,7 +99,6 @@ export default function BecomeSupplierPage() {
         };
       }
 
-      if (selected.length >= 20) return previous;
 
       return {
         ...previous,
@@ -156,39 +158,50 @@ export default function BecomeSupplierPage() {
             {account.supplier.verification_status}
           </p>
 
-          <Link to="/">Return to Homepage</Link>
+          <Link
+  to="/supplier/dashboard"
+  style={{
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "13px 22px",
+    borderRadius: "10px",
+    background: "#082d67",
+    color: "#ffffff",
+    fontWeight: 800,
+    textDecoration: "none",
+    marginTop: "12px",
+  }}
+>
+  Go to Supplier Dashboard →
+</Link>
         </section>
       </main>
     );
   }
 
   return (
-    <main
-      style={{
-        background: "#f4f7fb",
-        minHeight: "100vh",
-        padding: "40px 20px",
-      }}
-    >
-      <div style={{ maxWidth: 1050, margin: "0 auto" }}>
-        <header style={{ marginBottom: 30 }}>
-          <p style={{ color: "#ea580c", fontWeight: 700 }}>
+    <main className="become-supplier-page">
+      <div className="become-supplier-container">
+        <header className="become-supplier-header">
+          <p className="become-supplier-brand">
             AFRO TRUST INVESTMENTS
           </p>
 
-          <h1 style={{ color: "#142c49", fontSize: "2rem" }}>
+          <h1 className="become-supplier-title">
             Become a Supplier
           </h1>
 
-          <p style={{ color: "#475569" }}>
-            Join our marketplace and connect with customers looking for
-            construction materials, property services and qualified
-            professionals.
+          <p className="become-supplier-description">
+            Join our marketplace and connect with customers
+            looking for construction materials, property services
+            and qualified professionals.
           </p>
 
           {user && (
-            <p>
-              Applying as: <strong>{user.full_name || user.email}</strong>
+            <p className="become-supplier-applicant">
+              Applying as:{" "}
+              <strong>{user.full_name || user.email}</strong>
             </p>
           )}
         </header>
@@ -289,17 +302,17 @@ export default function BecomeSupplierPage() {
           <h2>3. Select Your Business Activities</h2>
 
           <p>
-            Select between 1 and 20 activities that best describe
+            Select all applicable activities that best describe
             your business.
           </p>
 
-          <p style={{ color: "#ea580c", fontWeight: 700 }}>
-            Selected: {form.activity_category_ids.length} / 20
+          <p style={{ color: "#b91c1c", fontWeight: 700 }}>
+            Selected: {form.activity_category_ids.length} activities
           </p>
 
           {Object.entries(groupedCategories).map(([group, items]) => (
             <div key={group} style={{ marginBottom: 28 }}>
-              <h3 style={{ color: "#142c49" }}>
+              <h3 style={{ color: "#08783e" }}>
                 {groupLabels[group] || group.replaceAll("_", " ")}
               </h3>
 
@@ -329,11 +342,7 @@ export default function BecomeSupplierPage() {
                       checked={form.activity_category_ids.includes(
                         category.id
                       )}
-                      disabled={
-                        form.activity_category_ids.length >= 20 &&
-                        !form.activity_category_ids.includes(category.id)
-                      }
-                      onChange={() => toggleCategory(category.id)}
+                                            onChange={() => toggleCategory(category.id)}
                     />
 
                     {category.name}

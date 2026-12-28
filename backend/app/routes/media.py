@@ -1,4 +1,8 @@
+# AFRO_PROPERTY_MEDIA_063B
 import mimetypes
+import io
+from PIL import Image, ImageOps
+from starlette.concurrency import run_in_threadpool
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -98,7 +102,7 @@ def owned_property(property_id: UUID, auth):
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=f"Could not verify property ownership: {exc}",
+            detail="Could not verify property ownership.",
         )
 
 
@@ -124,7 +128,7 @@ def property_images(
         }
 
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail="Unable to complete the request.")
 
 
 @router.post("/{property_id}/images", status_code=201)
@@ -143,7 +147,7 @@ async def upload_property_image(
             detail="Only JPG, PNG and WebP images are allowed.",
         )
 
-    content = await file.read()
+    content = await file.read(MAX_FILE_SIZE + 1)
 
     if not content:
         raise HTTPException(
@@ -157,14 +161,64 @@ async def upload_property_image(
             detail="Image must not exceed 10 MB.",
         )
 
-    extension = ALLOWED_TYPES.get(content_type)
+    def optimize_image(raw):
+        with Image.open(io.BytesIO(raw)) as image:
+            if image.format not in {"JPEG", "PNG", "WEBP"}:
+                raise ValueError("Unsupported image format")
 
-    if not extension:
-        extension = (
-            Path(file.filename or "").suffix.lower()
-            or mimetypes.guess_extension(content_type)
-            or ".jpg"
+            if image.width * image.height > 25000000:
+                raise ValueError("Image dimensions too large")
+
+            if getattr(image, "is_animated", False):
+                raise ValueError("Animated images are unsupported")
+
+            image = ImageOps.exif_transpose(image)
+
+            if image.mode in ("RGBA", "LA") or (
+                "transparency" in image.info
+            ):
+                rgba = image.convert("RGBA")
+                background = Image.new(
+                    "RGB", rgba.size, "white"
+                )
+                background.paste(
+                    rgba, mask=rgba.getchannel("A")
+                )
+                image = background
+            else:
+                image = image.convert("RGB")
+
+            image.thumbnail(
+                (2400, 2400),
+                Image.Resampling.LANCZOS
+            )
+
+            output = io.BytesIO()
+
+            image.save(
+                output,
+                format="WEBP",
+                quality=85,
+                method=4
+            )
+
+            return output.getvalue()
+
+    try:
+        content = await run_in_threadpool(
+            optimize_image, content
         )
+    except Exception:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Invalid or unsupported photograph. "
+                "Use JPG, PNG or WebP under 25 megapixels."
+            ),
+        )
+
+    content_type = "image/webp"
+    extension = ".webp"
 
     storage_path = (
         f"properties/{property_id}/{uuid4()}{extension}"
@@ -207,7 +261,7 @@ async def upload_property_image(
                 "property_id": str(property_id),
                 "image_url": image_url,
                 "storage_path": storage_path,
-                "alt_text": file.filename,
+                "alt_text": "Property photograph",
                 "sort_order": len(existing.data or []),
                 "is_cover": is_first,
             })
@@ -246,7 +300,7 @@ async def upload_property_image(
 
         raise HTTPException(
             status_code=400,
-            detail=f"Image upload failed: {exc}",
+            detail="Image upload failed.",
         )
 
 
@@ -301,7 +355,7 @@ def set_cover_image(
         raise
 
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail="Unable to complete the request.")
 
 
 @router.delete(
@@ -374,4 +428,4 @@ def delete_property_image(
         raise
 
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail="Unable to complete the request.")

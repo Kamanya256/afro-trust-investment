@@ -1,7 +1,19 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
+import {boundedFetch,deadline} from "./requestDeadline";
+import { getValidAccessToken } from "./authSession";
+
+const API_URL = (import.meta.env.VITE_API_URL || window.location.origin).replace(/\/$/, "");
 
 async function request(path, options = {}) {
-  const token = localStorage.getItem("afro_trust_access_token");
+  let token = null;
+
+  try {
+    token = await getValidAccessToken();
+  } catch (error) {
+    console.error(
+      "Authentication session error:",
+      error.message
+    );
+  }
 
   const headers = {
     "Content-Type": "application/json",
@@ -12,7 +24,7 @@ async function request(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await boundedFetch(`${API_URL}${path}`, {
     ...options,
     headers,
   });
@@ -20,7 +32,7 @@ async function request(path, options = {}) {
   let data;
 
   try {
-    data = await response.json();
+    data = await deadline(()=>response.json());
   } catch {
     data = {};
   }
@@ -41,9 +53,227 @@ async function request(path, options = {}) {
 
 const pendingFavoritesRequests = new Map();
 
+
 export const api = {
+  fieldBusinesses(){return request("/api/business-connect/drafts");},
+  createFieldBusiness(payload){return request("/api/business-connect/drafts",{method:"POST",body:JSON.stringify(payload)});},
+  updateFieldBusiness(id,payload){return request("/api/business-connect/drafts/"+encodeURIComponent(id),{method:"PUT",body:JSON.stringify(payload)});},
+  onboardingStatus(kind){return request("/api/auth/onboarding?kind="+encodeURIComponent(kind));},
+  submitOnboarding(payload){return request("/api/auth/onboarding",{method:"POST",body:JSON.stringify(payload)});},
+  customerProfile() {
+    return request("/api/customer/profile");
+  },
+
+  updateCustomerProfile(payload) {
+    return request("/api/customer/profile", {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  authMe() {
+    return request("/api/auth/me");
+  },
+
+  legalStatus() { return request("/api/auth/legal-status"); },
+
+  acceptLegalDocuments(payload) {
+    return request("/api/auth/legal-acceptance", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+
+  // SmartConnect API
+
+  smartConnectSearch(query, districtId = null) {
+    const params = new URLSearchParams({ q: query });
+
+    if (districtId) {
+      params.set("district_id", String(districtId));
+    }
+
+    return request(`/api/smartconnect/search?${params}`);
+  },
+
+  smartConnectCategories() {
+    return request("/api/smartconnect/categories");
+  },
+
+  smartConnectProjects() {
+    return request("/api/smartconnect/projects");
+  },
+
+  smartConnectCreateProject(payload) {
+    return request("/api/smartconnect/projects", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  smartConnectProject(id) {
+    return request(
+      `/api/smartconnect/projects/${encodeURIComponent(id)}`
+    );
+  },
+
+  smartConnectAddRequirement(projectId, payload) {
+    return request(
+      `/api/smartconnect/projects/${encodeURIComponent(projectId)}/requirements`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    );
+  },
+
+
+
+  // Business Documents API
+  businessDocuments(params = {}) {
+    const query = new URLSearchParams();
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== "") {
+        query.set(key, String(value));
+      }
+    });
+
+    const suffix = query.toString() ? `?${query}` : "";
+
+    return request(`/api/supplier/business-documents${suffix}`);
+  },
+
+  businessDocumentProfile() {
+    return request("/api/supplier/business-documents/business-profile");
+  },
+
+  businessDocumentSettings() {
+    return request("/api/supplier/business-documents/settings");
+  },
+
+  updateBusinessDocumentSettings(payload) {
+    return request("/api/supplier/business-documents/settings", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  businessDocumentTemplates() {
+    return request("/api/supplier/business-documents/templates");
+  },
+
+
+  async downloadBusinessDocument(id) {
+    const token = await getValidAccessToken();
+
+    if (!token) {
+      throw new Error(
+        "Your session has expired. Please sign in again."
+      );
+    }
+
+    const response = await fetch(
+      `${API_URL}/api/supplier/business-documents/${encodeURIComponent(id)}/download`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/pdf",
+        },
+        cache: "no-store",
+      }
+    );
+
+    if (!response.ok) {
+      let message = `Download failed (${response.status})`;
+
+      try {
+        const data = await deadline(()=>response.json());
+
+        if (data.detail) {
+          message = typeof data.detail === "string"
+            ? data.detail
+            : JSON.stringify(data.detail);
+        }
+      } catch {
+        // Preserve the original error message.
+      }
+
+      throw new Error(message);
+    }
+
+    const contentType =
+      response.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/pdf")) {
+      throw new Error(
+        "The server did not return a valid PDF document."
+      );
+    }
+
+    return await response.blob();
+  },
+
+  businessDocument(id) {
+    return request(
+      `/api/supplier/business-documents/${encodeURIComponent(id)}`
+    );
+  },
+
+  businessDocumentEvents(id) {
+    return request(
+      `/api/supplier/business-documents/${encodeURIComponent(id)}/events`
+    );
+  },
+
+  createBusinessDocument(payload) {
+    return request("/api/supplier/business-documents", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteBusinessDocument(id) {
+    return request(
+      `/api/supplier/business-documents/${encodeURIComponent(id)}`,
+      { method: "DELETE" }
+    );
+  },
+
+  issueBusinessDocument(id) {
+    return request(
+      `/api/supplier/business-documents/${encodeURIComponent(id)}/issue`,
+      { method: "POST" }
+    );
+  },
+
+  cancelBusinessDocument(id, reason) {
+    return request(
+      `/api/supplier/business-documents/${encodeURIComponent(id)}/cancel`,
+      {
+        method: "POST",
+        body: JSON.stringify({ reason }),
+      }
+    );
+  },
+
+
 
   // Account roles and supplier registration
+
+
+  myBusinessActivities() {
+    return request("/api/providers/my-activities");
+  },
+
+  requestBusinessActivities(activity_category_ids) {
+    return request("/api/providers/my-activities", {
+      method: "POST",
+      body: JSON.stringify({ activity_category_ids }),
+    });
+  },
 
   supplierActivityCategories() {
     return request("/api/providers/activity-categories");
@@ -141,7 +371,7 @@ export const api = {
       }
     );
 
-    const data = await response.json().catch(() => ({}));
+    const data = await deadline(()=>response.json()).catch(() => ({}));
 
     if (!response.ok) {
       const message =
@@ -272,7 +502,7 @@ export const api = {
       }
     );
 
-    const data = await response.json().catch(() => ({}));
+    const data = await deadline(()=>response.json()).catch(() => ({}));
 
     if (!response.ok) {
       throw new Error(

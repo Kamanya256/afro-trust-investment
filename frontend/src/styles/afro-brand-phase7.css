@@ -1,0 +1,54 @@
+/* AFRO TRUST PHASE 7 — scoped brand harmonisation; preserve status/error colors */
+:root {
+  --afro-primary: #103B79;
+  --afro-primary-dark: #082D5B;
+  --afro-accent: #F39221;
+  --afro-accent-light: #FFF2DE;
+  --afro-background: #F5F8FC;
+  --afro-text: #152B46;
+  --afro-border: #DCE5F0;
+  --ati-navy: #103B79;
+  --ati-navy-dark: #082D5B;
+  --ati-orange: #F39221;
+  --ati-bg: #F5F8FC;
+  --ati-text: #152B46;
+  --ati-border: #DCE5F0;
+  --accent: #F39221;
+  --accent-bg: #FFF2DE;
+  --accent-border: #F39221;
+  color-scheme: light;
+}
+/* Use precise component selectors rather than globally changing button semantics. */
+.nav .brand strong, .nav .brand span { color: var(--afro-primary-dark); }
+.nav .brand span { color: #C66A09; }
+.nav .primary, .nav .afro-join-trigger { background: var(--afro-primary); border-color: var(--afro-primary); color: #fff; }
+.nav .primary:hover, .nav .afro-join-trigger:hover { background: var(--afro-primary-dark); }
+.nav a:focus-visible, .nav button:focus-visible, .afro-next-home button:focus-visible {
+  outline: 3px solid var(--afro-accent); outline-offset: 3px;
+}
+.supplier-sidebar { background: var(--afro-primary-dark); }
+.supplier-sidebar-heading span { color: var(--afro-accent); }
+.supplier-nav-link:hover, .supplier-nav-link.active { background: var(--afro-accent); color: var(--afro-primary-dark); }
+.admin-sidebar { background: var(--afro-primary-dark); }
+.admin-primary-button, .admin-review-button { background: var(--afro-primary); border-color: var(--afro-primary); color: #fff; }
+.admin-primary-button:hover, .admin-review-button:hover { background: var(--afro-primary-dark); }
+.afro-next-home .hero { position: relative; background-color: var(--afro-primary-dark); }
+.afro-next-home .heroShade { background: linear-gradient(100deg, rgba(5, 24, 53, .92), rgba(8, 45, 91, .70) 60%, rgba(8, 45, 91, .35)); }
+.afro-phase7-slide-accent { position: absolute; top: 0; left: 0; width: 7px; height: 100%; background: var(--afro-accent); z-index: 1; pointer-events: none; }
+.afro-phase7-slide-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 16px 0 20px; position: relative; z-index: 2; }
+.afro-phase7-slide-arrow { width: 35px; height: 35px; border: 1px solid rgba(255,255,255,.65); background: rgba(8,45,91,.58); color: #fff; border-radius: 50%; font-size: 23px; line-height: 1; cursor: pointer; }
+.afro-phase7-slide-dot { width: 12px; height: 12px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
+.afro-phase7-slide-dot.active { background: var(--afro-accent); border-color: var(--afro-accent); }
+.afro-phase7-slide-link { border: 1px solid rgba(255,255,255,.55); background: rgba(8,45,91,.6); color: #fff; padding: 9px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.afro-phase7-slide-link:hover { background: var(--afro-accent); color: var(--afro-primary-dark); }
+.afro-next-home .afro-next-journey.selected { border-color: var(--afro-accent); }
+.afro-next-home .afro-next-overline, .afro-next-home .afro-v3-eyebrow { color: var(--afro-primary); }
+.afro-next-home .afro-v3-join .afro-v3-eyebrow { color: var(--afro-accent); }
+@media (max-width: 680px) {
+ .afro-phase7-slide-controls { gap: 7px; }
+ .afro-phase7-slide-link { flex-basis: 100%; width: max-content; }
+ .afro-phase7-slide-arrow { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .afro-next-home .hero h1, .afro-next-home .hero p { animation: none !important; transition: none !important; }
+}

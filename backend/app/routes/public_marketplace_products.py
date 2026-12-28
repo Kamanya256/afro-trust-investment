@@ -1,3 +1,4 @@
+from uuid import UUID
 import logging
 from datetime import datetime, timezone
 
@@ -24,6 +25,8 @@ def parse_date(value):
 
 @router.get("/products")
 def list_public_marketplace_products(
+    provider_id: UUID | None = Query(default=None),
+    offer_id: UUID | None = Query(default=None),
     search: str = Query(default="", max_length=100),
     category_id: int | None = Query(default=None, ge=1),
     district_id: int | None = Query(default=None, ge=1),
@@ -92,6 +95,10 @@ def list_public_marketplace_products(
             .eq("provider_profiles.is_active", True)
         )
 
+        if provider_id is not None:
+            query = query.eq("provider_id", str(provider_id))
+        if offer_id is not None:
+            query = query.eq("id", str(offer_id))
         if district_id is not None:
             query = query.eq(
                 "provider_profiles.district_id",

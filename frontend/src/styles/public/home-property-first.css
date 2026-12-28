@@ -1,0 +1,122 @@
+
+.afro-next-home .afro-home-property-filters {
+  margin: 20px 0 28px;
+  padding: 20px;
+  background: #f7f9fc;
+  border: 1px solid #dce4ec;
+  border-radius: 14px;
+}
+
+.afro-next-home .afro-home-purpose-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.afro-next-home .afro-home-purpose-tabs button {
+  padding: 11px 20px;
+  background: #ffffff;
+  color: #102a43;
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.afro-next-home .afro-home-purpose-tabs button.active {
+  background: #102a43;
+  border-color: #102a43;
+  color: #ffffff;
+  box-shadow: inset 0 -3px #e89024;
+}
+
+.afro-next-home .afro-home-filter-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.afro-next-home .afro-home-filter-inputs label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: #102a43;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.afro-next-home .afro-home-filter-inputs input,
+.afro-next-home .afro-home-filter-inputs select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  background: #ffffff;
+  border: 1px solid #ccd7e2;
+  border-radius: 8px;
+  color: #102a43;
+  font: inherit;
+}
+
+.afro-next-home .afro-home-reset {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #ccd7e2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #102a43;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.afro-next-home .afro-home-result-count {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: #52677d;
+}
+
+.afro-next-home .afro-home-load-more {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0 12px;
+}
+
+.afro-next-home .afro-home-load-more button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 28px;
+  background: #102a43;
+  border: 0;
+  border-bottom: 3px solid #e89024;
+  border-radius: 9px;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.afro-next-home .afro-home-property-filters button:focus-visible,
+.afro-next-home .afro-home-property-filters input:focus-visible,
+.afro-next-home .afro-home-property-filters select:focus-visible,
+.afro-next-home .afro-home-load-more button:focus-visible {
+  outline: 3px solid #e89024;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .afro-next-home .afro-home-filter-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .afro-next-home .afro-home-property-filters {
+    padding: 14px;
+  }
+
+  .afro-next-home .afro-home-purpose-tabs button {
+    flex: 1 1 40%;
+    padding: 10px;
+  }
+}

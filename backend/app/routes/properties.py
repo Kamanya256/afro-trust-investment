@@ -71,7 +71,7 @@ def categories():
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 
@@ -95,7 +95,7 @@ def category_subtypes(category_id: int):
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 
@@ -118,7 +118,7 @@ def purposes():
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 
@@ -146,7 +146,7 @@ def my_properties(
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 
@@ -957,7 +957,7 @@ def list_properties(
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 
@@ -1008,7 +1008,7 @@ def create_property(
     except Exception as exc:
         raise HTTPException(
             status_code=400,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 
@@ -1077,7 +1077,7 @@ def update_property(
     except Exception as exc:
         raise HTTPException(
             status_code=400,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 
@@ -1139,7 +1139,7 @@ def property_details(property_id: UUID):
     except Exception as exc:
         raise HTTPException(
             status_code=500,
-            detail=str(exc),
+            detail="Unable to complete the request.",
         )
 
 

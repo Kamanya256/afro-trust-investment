@@ -60,6 +60,18 @@ export default function AdminSidebar() {
             </NavLink>
           </div>
 
+
+          <div className="admin-nav-section">
+            <span>CUSTOMER MANAGEMENT</span>
+
+            <NavLink
+              className={navClass}
+              to="/admin/customers"
+            >
+              Customers
+            </NavLink>
+          </div>
+
           <div className="admin-nav-section">
             <span>SUPPLIERS</span>
 
@@ -67,7 +79,21 @@ export default function AdminSidebar() {
               className={navClass}
               to="/admin/marketplace-providers"
             >
-              Marketplace Providers
+              Provider Management
+            </NavLink>
+
+            <NavLink
+              className={navClass}
+              to="/admin/activity-approvals"
+            >
+              Activity Approvals
+            </NavLink>
+
+            <NavLink
+              className={navClass}
+              to="/admin/marketplace-reviews"
+            >
+              Marketplace Reviews
             </NavLink>
 
             <NavLink
@@ -82,6 +108,54 @@ export default function AdminSidebar() {
               to="/admin/property-owners"
             >
               Property Owners
+            </NavLink>
+          </div>
+
+
+          {/* AFRO_INSIGHTS_NAVIGATION_V1 */}
+          <div className="admin-nav-section">
+            <span>INSIGHTS &amp; PUBLISHING</span>
+
+            <NavLink
+              className={navClass}
+              to="/admin/estate-editorial"
+            >
+              Editorial Approvals
+            </NavLink>
+
+            <NavLink
+              className={navClass}
+              to="/estate-tips/write"
+            >
+              My Articles
+            </NavLink>
+
+            <NavLink
+              className={navClass}
+              to="/estate-tips"
+            >
+              Published Articles
+            </NavLink>
+
+            <NavLink
+              className={navClass}
+              to="/industry-updates"
+            >
+              Industry Updates
+            </NavLink>
+
+            <NavLink
+              className={navClass}
+              to="/newsletters"
+            >
+              Newsletters
+            </NavLink>
+
+            <NavLink
+              className={navClass}
+              to="/admin/investment-publishing"
+            >
+              Investment Publishing
             </NavLink>
           </div>
 

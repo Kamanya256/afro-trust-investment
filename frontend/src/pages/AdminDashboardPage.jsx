@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import { api } from "../services/api";
+import AdminLayout from "../components/AdminLayout";
+import "../styles/admin/admin-dashboard-upgrade.css";
 
 function StatCard({ label, value, accent = false }) {
   return (
@@ -13,7 +15,6 @@ function StatCard({ label, value, accent = false }) {
 }
 
 export default function AdminDashboardPage() {
-  const navigate = useNavigate();
 
   const [dashboard, setDashboard] = useState(null);
   const [properties, setProperties] = useState([]);
@@ -45,93 +46,10 @@ export default function AdminDashboardPage() {
     loadData(filter);
   }, [filter]);
 
-  function logout() {
-    localStorage.removeItem("afro_trust_access_token");
-    localStorage.removeItem("afro_trust_refresh_token");
-    localStorage.removeItem("afro_trust_user");
-    navigate("/login");
-  }
-
   const stats = dashboard?.properties || {};
 
   return (
-    <div className="admin-shell">
-      <aside className="admin-sidebar">
-        <div>
-          <div className="admin-brand">
-            <strong>AFRO TRUST</strong>
-            <span>INVESTMENTS LTD</span>
-          </div>
-
-          <div className="admin-role">SUPER ADMIN</div>
-
-          <nav className="admin-nav">
-            <Link className="active" to="/admin/dashboard">
-              Dashboard
-            </Link>
-
-            <Link to="/admin/properties">
-              Properties
-            </Link>
-
-            <Link
-              className="admin-nav-add-property"
-              to="/admin/properties/new"
-            >
-              + Add Property
-            </Link>
-
-            <a href="#properties">
-              Property Moderation
-            </a>
-
-            <Link to="/admin/brokers">
-              Broker Verification
-            </Link>
-
-            <Link to="/admin/property-owners">
-              Property Owners
-            </Link>
-
-            <Link to="/admin/enquiries">
-              Enquiries & Viewings
-            </Link>
-
-            <Link to="/admin/deals">
-              Deals & Analytics
-            </Link>
-
-            <Link to="/admin/staff-operations">
-              Staff & Operations
-            </Link>
-          </nav>
-        </div>
-
-        <button
-          className="admin-logout"
-          type="button"
-          onClick={logout}
-        >
-          Log out
-        </button>
-      </aside>
-
-      <main className="admin-main">
-        <div className="admin-create-property-bar">
-          <div>
-            <strong>Afro Trust Listings</strong>
-            <span>
-              Add property managed directly by Afro Trust.
-            </span>
-          </div>
-
-          <Link
-            className="admin-create-property-button"
-            to="/admin/properties/new"
-          >
-            + Add Property
-          </Link>
-        </div>
+    <AdminLayout>
 
         <header className="admin-topbar">
           <div>
@@ -147,6 +65,98 @@ export default function AdminDashboardPage() {
             View public website
           </Link>
         </header>
+
+
+        {/* ADMIN DASHBOARD STEP 208C */}
+        <section
+          className="at-admin-marketplace-section"
+          aria-label="Marketplace administration"
+        >
+          <div className="at-admin-marketplace-heading">
+            <div>
+              <span>MARKETPLACE ADMINISTRATION</span>
+              <h2>Business & Provider Management</h2>
+              <p>
+                Review registered businesses, professional
+                service providers and their activities.
+              </p>
+            </div>
+          </div>
+
+          <div className="at-admin-marketplace-grid">
+            <Link
+              to="/admin/marketplace-providers"
+              className="at-admin-marketplace-card"
+            >
+              <span className="at-admin-marketplace-icon">
+                01
+              </span>
+
+              <h3>Marketplace Providers</h3>
+
+              <p>
+                View suppliers, contractors, professionals
+                and other registered marketplace providers.
+              </p>
+
+              <strong>Manage providers →</strong>
+            </Link>
+
+            <Link
+              to="/admin/marketplace-providers"
+              className="at-admin-marketplace-card"
+            >
+              <span className="at-admin-marketplace-icon">
+                02
+              </span>
+
+              <h3>Activity Approvals</h3>
+
+              <p>
+                Open a provider to review pending activities,
+                approve applications or record rejections.
+              </p>
+
+              <strong>Review activities →</strong>
+            </Link>
+
+            <Link
+              to="/admin/marketplace-reviews"
+              className="at-admin-marketplace-card"
+            >
+              <span className="at-admin-marketplace-icon">
+                03
+              </span>
+
+              <h3>Marketplace Reviews</h3>
+
+              <p>
+                Access the existing marketplace review
+                administration workspace.
+              </p>
+
+              <strong>Open reviews →</strong>
+            </Link>
+
+            <Link
+              to="/admin/properties/new"
+              className="at-admin-marketplace-card"
+            >
+              <span className="at-admin-marketplace-icon">
+                04
+              </span>
+
+              <h3>Add Property</h3>
+
+              <p>
+                Register property listings managed directly
+                by Afro Trust Investments.
+              </p>
+
+              <strong>Add property →</strong>
+            </Link>
+          </div>
+        </section>
 
         {error && (
           <div className="admin-alert admin-alert-error">
@@ -291,7 +301,6 @@ export default function AdminDashboardPage() {
             </div>
           )}
         </section>
-      </main>
-    </div>
+      </AdminLayout>
   );
 }

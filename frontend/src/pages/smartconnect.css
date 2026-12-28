@@ -1,0 +1,494 @@
+/* =====================================================
+   AFRO TRUST INVESTMENTS
+   SMARTCONNECT CUSTOMER WORKSPACE
+   Modern responsive interface
+   ===================================================== */
+
+.smartconnect-page {
+  --sc-navy: #142d49;
+  --sc-blue: #244e70;
+  --sc-orange: #ed650b;
+  --sc-text: #18324a;
+  --sc-muted: #64748b;
+  --sc-border: #e2e8f0;
+  --sc-surface: #ffffff;
+  --sc-background: #f4f7fb;
+
+  min-height: 100vh;
+  padding: 42px 24px 90px;
+  background: var(--sc-background);
+  color: var(--sc-text);
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.smartconnect-page *,
+.smartconnect-page *::before,
+.smartconnect-page *::after {
+  box-sizing: border-box;
+}
+
+.smartconnect-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* HERO */
+
+.smartconnect-page .smartconnect-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 260px;
+  height: auto;
+  overflow: hidden;
+
+  padding: 52px 54px;
+  margin: 0 0 28px;
+
+  background: linear-gradient(
+    120deg,
+    #102840 0%,
+    #1b405e 58%,
+    #2d6485 100%
+  );
+
+  color: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(20, 45, 73, 0.12);
+}
+
+.smartconnect-page .smartconnect-hero::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: -90px;
+  top: -130px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.smartconnect-page .smartconnect-hero > span {
+  display: block;
+  position: static;
+  color: #ffb478;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.smartconnect-page .smartconnect-hero h1 {
+  display: block;
+  position: static;
+  inset: auto;
+  float: none;
+  clear: none;
+  transform: none;
+  translate: none;
+
+  width: auto;
+  height: auto;
+  min-height: 0;
+
+  margin: 0 0 14px;
+  padding: 0;
+
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  text-align: left;
+  color: #ffffff;
+  opacity: 1;
+  visibility: visible;
+}
+
+.smartconnect-page .smartconnect-hero p {
+  display: block;
+  position: static;
+  transform: none;
+
+  max-width: 690px;
+  margin: 0;
+  padding: 0;
+
+  font-size: 16px;
+  line-height: 1.8;
+  color: #e3edf5;
+  opacity: 1;
+}
+
+/* SEARCH PANEL */
+
+.smartconnect-page .smartconnect-search {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) auto;
+  align-items: end;
+  gap: 18px;
+
+  margin: 0 0 34px;
+  padding: 28px;
+
+  background: #ffffff;
+  border: 1px solid var(--sc-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(20,45,73,.06);
+}
+
+.smartconnect-page label {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+
+  color: var(--sc-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.smartconnect-page input,
+.smartconnect-page textarea,
+.smartconnect-page select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+
+  background: #ffffff;
+  color: #18324a;
+  font: inherit;
+  font-size: 14px;
+
+  outline: none;
+  box-shadow: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.smartconnect-page textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.smartconnect-page input:focus,
+.smartconnect-page textarea:focus,
+.smartconnect-page select:focus {
+  border-color: #2d6485;
+  box-shadow: 0 0 0 4px rgba(45,100,133,.1);
+}
+
+.smartconnect-page input::placeholder,
+.smartconnect-page textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* BUTTONS */
+
+.smartconnect-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  min-height: 48px;
+
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 11px;
+
+  background: var(--sc-orange);
+  color: #ffffff;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.smartconnect-page button:hover:not(:disabled) {
+  background: #cf5305;
+  transform: translateY(-1px);
+}
+
+.smartconnect-page button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.smartconnect-page .smartconnect-search > button {
+  white-space: nowrap;
+}
+
+/* SECTIONS */
+
+.smartconnect-page section {
+  min-width: 0;
+}
+
+.smartconnect-page h2 {
+  position: static;
+  transform: none;
+  margin: 0 0 12px;
+  color: var(--sc-navy);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.smartconnect-page section > p {
+  color: var(--sc-muted);
+  margin: 0 0 20px;
+}
+
+.smartconnect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+/* PROVIDER CARDS */
+
+.smartconnect-page .smartconnect-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid var(--sc-border);
+  border-radius: 18px;
+
+  box-shadow: 0 6px 22px rgba(20,45,73,.04);
+  overflow-wrap: anywhere;
+
+  transition: transform .2s, box-shadow .2s;
+}
+
+.smartconnect-page .smartconnect-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 35px rgba(20,45,73,.09);
+}
+
+.smartconnect-page .smartconnect-card h3 {
+  margin: 0;
+  color: var(--sc-navy);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.smartconnect-page .smartconnect-card p {
+  margin: 0;
+  color: var(--sc-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.smartconnect-page .smartconnect-card small {
+  display: inline-block;
+  align-self: flex-start;
+
+  padding: 6px 11px;
+  border-radius: 999px;
+
+  background: #edf5fa;
+  color: #245477;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.smartconnect-page .smartconnect-card a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+
+  margin-top: auto;
+  padding-top: 12px;
+
+  color: #d75b08;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.smartconnect-page .smartconnect-card a:hover {
+  text-decoration: underline;
+}
+
+/* RELATED PROFESSIONALS */
+
+.smartconnect-page .smartconnect-related {
+  margin: 30px 0;
+  padding: 32px;
+
+  background: #eaf2f9;
+  border: 1px solid #d6e5f0;
+  border-radius: 22px;
+}
+
+.smartconnect-page .smartconnect-related > p {
+  color: #52677a;
+}
+
+.smartconnect-page .smartconnect-related .smartconnect-card {
+  background: #ffffff;
+}
+
+.smartconnect-page .smartconnect-related .smartconnect-card button {
+  align-self: flex-start;
+  width: auto;
+  margin-top: auto;
+
+  background: #183d5b;
+  color: white;
+}
+
+.smartconnect-page .smartconnect-related .smartconnect-card button:hover {
+  background: #285d82;
+}
+
+/* PROJECT PLANNER */
+
+.smartconnect-page .smartconnect-projects {
+  margin: 36px 0 0;
+  padding: 36px;
+
+  background: #ffffff;
+  border: 1px solid var(--sc-border);
+  border-radius: 22px;
+
+  box-shadow: 0 12px 35px rgba(20,45,73,.05);
+}
+
+.smartconnect-page .smartconnect-projects > p {
+  margin-bottom: 26px;
+}
+
+.smartconnect-page .smartconnect-projects form {
+  display: grid;
+  gap: 22px;
+}
+
+.smartconnect-page .smartconnect-projects form > button {
+  justify-self: start;
+  width: auto;
+  min-width: 170px;
+}
+
+.smartconnect-page .smartconnect-projects h3 {
+  margin: 30px 0 16px;
+  color: var(--sc-navy);
+}
+
+/* ERRORS */
+
+.smartconnect-page .smartconnect-error {
+  padding: 15px 18px;
+  margin: 18px 0;
+
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 12px;
+
+  color: #9f1239;
+  font-size: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 960px) {
+  .smartconnect-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .smartconnect-page .smartconnect-search {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .smartconnect-page .smartconnect-search > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  .smartconnect-page {
+    padding: 18px 12px 60px;
+  }
+
+  .smartconnect-page .smartconnect-hero {
+    min-height: 230px;
+    padding: 32px 24px;
+    border-radius: 18px;
+  }
+
+  .smartconnect-page .smartconnect-hero h1 {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .smartconnect-page .smartconnect-hero p {
+    font-size: 14px;
+  }
+
+  .smartconnect-page .smartconnect-search {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .smartconnect-page .smartconnect-search > button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .smartconnect-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smartconnect-page .smartconnect-related {
+    padding: 20px;
+  }
+
+  .smartconnect-page .smartconnect-projects {
+    padding: 22px;
+  }
+
+  .smartconnect-page .smartconnect-projects form > button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smartconnect-page *,
+  .smartconnect-page *::before,
+  .smartconnect-page *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

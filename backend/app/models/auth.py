@@ -3,11 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, EmailStr, Field, model_validator
 
 
-AccountRole = Literal[
-    "customer",
-    "broker",
-    "property_owner",
-]
+AccountRole = Literal["customer"]
 
 
 class RegisterRequest(BaseModel):
@@ -19,8 +15,8 @@ class RegisterRequest(BaseModel):
 
     email: EmailStr
 
-    phone: str = Field(
-        ...,
+    phone: str | None = Field(
+        default=None,
         min_length=7,
         max_length=30,
     )
@@ -31,6 +27,7 @@ class RegisterRequest(BaseModel):
     )
 
     role: AccountRole = "customer"
+    signup_intent: Literal["customer", "broker", "supplier", "professional"] = "customer"
 
     password: str = Field(
         ...,
@@ -49,6 +46,9 @@ class RegisterRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_registration(self):
+        self.full_name = self.full_name.strip()
+        if len(self.full_name) < 2:
+            raise ValueError("Enter a valid full name.")
         if self.password != self.confirm_password:
             raise ValueError(
                 "Password and confirmation password do not match."

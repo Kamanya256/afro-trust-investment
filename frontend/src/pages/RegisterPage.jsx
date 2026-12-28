@@ -1,65 +1,44 @@
+
 import { useState } from "react";
+import "./onboarding053.css";
 import {
   ArrowRight,
-  Building2,
   Eye,
   EyeOff,
-  Home,
   Mail,
-  Phone,
   UserRound,
-  Users,
+  LockKeyhole,
+  ShieldCheck,
+  CheckCircle2,
 } from "lucide-react";
+
 import { Link, useNavigate } from "react-router-dom";
 
 import Header from "../components/Header";
+import { getNetworkApplication } from "../services/networkRegistration";
 import { api } from "../services/api";
-
-const accountTypes = [
-  {
-    value: "customer",
-    title: "Customer",
-    description: "Find properties, save favourites and request viewings.",
-    icon: Users,
-  },
-  {
-    value: "broker",
-    title: "Property Broker",
-    description: "List and manage properties for your clients.",
-    icon: Building2,
-  },
-  {
-    value: "property_owner",
-    title: "Property Owner",
-    description: "Advertise and manage property you own directly.",
-    icon: Home,
-  },
-];
+import { continueWithGoogle } from "../services/googleAuth";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const [kind,setKind]=useState(()=>({broker:"broker",supplier:"supplier",service_provider:"professional"}[getNetworkApplication()]||"customer"));
 
   const [form, setForm] = useState({
     full_name: "",
     email: "",
-    phone: "",
-    whatsapp_number: "",
     password: "",
     confirm_password: "",
-    role: "customer",
     accept_terms: false,
     accept_privacy: false,
   });
 
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] =
-    useState(false);
-
+  const [visible, setVisible] = useState(false);
+  const [confirmVisible, setConfirmVisible] = useState(false);
   const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   function change(event) {
-    const { name, value, type, checked } = event.target;
+    const { name, type, value, checked } = event.target;
 
     setForm((current) => ({
       ...current,
@@ -67,38 +46,78 @@ export default function RegisterPage() {
     }));
   }
 
+  function validate() {
+    if (form.password !== form.confirm_password) {
+      throw new Error("Your passwords do not match.");
+    }
+
+    if (form.password.length < 8) {
+      throw new Error(
+        "Password must contain at least 8 characters."
+      );
+    }
+
+    if (!form.accept_terms || !form.accept_privacy) {
+      throw new Error(
+        "Please accept the Terms and Privacy Policy."
+      );
+    }
+  }
+
   async function submit(event) {
     event.preventDefault();
     setError("");
 
-    if (form.password !== form.confirm_password) {
-      setError("Passwords do not match.");
-      return;
-    }
-
-    if (!form.accept_terms || !form.accept_privacy) {
-      setError(
-        "Please accept the Terms & Conditions and Privacy Policy."
-      );
-      return;
-    }
-
-    setSubmitting(true);
-
     try {
-      const result = await api.register(form);
+      validate();
+      setBusy(true);
+
+      const result = await api.register({
+        ...form,
+        role: "customer",
+        signup_intent: kind,
+        phone: null,
+        whatsapp_number: null,
+      });
 
       navigate("/login", {
         state: {
           message:
             result.message ||
-            "Account created successfully. You can now sign in.",
+            "Please confirm your email before signing in.",
         },
       });
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Registration failed.");
     } finally {
-      setSubmitting(false);
+      setBusy(false);
+    }
+  }
+
+  async function googleRegister() {
+    setError("");
+
+    try {
+      validateConsent();
+      setBusy(true);
+
+      sessionStorage.setItem(
+        "afro_trust_google_consent",
+        "accepted"
+      );
+
+      await continueWithGoogle();
+    } catch (err) {
+      setError(err.message || "Google registration failed.");
+      setBusy(false);
+    }
+  }
+
+  function validateConsent() {
+    if (!form.accept_terms || !form.accept_privacy) {
+      throw new Error(
+        "Accept the Terms and Privacy Policy to continue."
+      );
     }
   }
 
@@ -106,262 +125,237 @@ export default function RegisterPage() {
     <>
       <Header />
 
-      <main className="auth-page">
-        <section className="auth-card register-card">
-          <div className="auth-brand">
-            <Building2 size={40} />
+      <main className="at-auth-page">
+        <section className="at-auth-shell at-register-shell">
+          <aside className="at-auth-aside">
+            <div className="at-auth-logo">
+              <img
+                src="/afro-trust-logo.jpg"
+                alt="Afro Trust Investments"
+              />
+              <span>AFRO TRUST INVESTMENTS</span>
+            </div>
 
-            <span className="kicker">
-              CREATE YOUR ACCOUNT
-            </span>
+            <div className="at-auth-aside-content">
+              <span className="at-auth-eyebrow">
+                JOIN THE MARKETPLACE
+              </span>
 
-            <h1>Join Afro Trust Investments.</h1>
+              <h1>
+                Your next opportunity
+                <br />
+                <em>starts here.</em>
+              </h1>
 
-            <p>
-              Create an account to find, list or manage property
-              through the Afro Trust marketplace.
-            </p>
-          </div>
+              <p>
+                Create one account to discover properties,
+                connect with suppliers and find professional
+                services across the marketplace.
+              </p>
 
-          <form onSubmit={submit} className="auth-form">
+              <div className="at-auth-benefit">
+                <CheckCircle2 size={21} />
+                <span>Explore and save properties</span>
+              </div>
+
+              <div className="at-auth-benefit">
+                <CheckCircle2 size={21} />
+                <span>Request quotations and services</span>
+              </div>
+
+              <div className="at-auth-benefit">
+                <CheckCircle2 size={21} />
+                <span>Apply to become a verified provider</span>
+              </div>
+            </div>
+
+            <small>
+              One account. More opportunities.
+            </small>
+          </aside>
+
+          <section className="at-auth-content">
+            <div className="at-auth-heading">
+              <span className="at-auth-eyebrow">
+                GET STARTED
+              </span>
+              <h2>Create your account</h2>
+              <p>
+                Choose your account type. Business applicants complete their profile after confirming their email.
+              </p>
+            </div>
+
             {error && (
-              <div className="form-error">
+              <div className="at-auth-error" role="alert">
                 {error}
               </div>
             )}
 
-            <div className="account-type-section">
-              <strong>I am registering as</strong>
+            <div className="at053-role" role="group" aria-label="Account type">{["customer","broker","supplier","professional"].map(k=><button type="button" key={k} aria-pressed={kind===k} onClick={()=>setKind(k)}>{k[0].toUpperCase()+k.slice(1)}</button>)}</div>
+            <form onSubmit={submit} className="at-auth-form">
+              <label htmlFor="register-name">
+                Full name
+              </label>
 
-              <div className="account-type-grid">
-                {accountTypes.map((type) => {
-                  const Icon = type.icon;
-
-                  return (
-                    <label
-                      key={type.value}
-                      className={
-                        form.role === type.value
-                          ? "account-type-card selected"
-                          : "account-type-card"
-                      }
-                    >
-                      <input
-                        type="radio"
-                        name="role"
-                        value={type.value}
-                        checked={form.role === type.value}
-                        onChange={change}
-                      />
-
-                      <Icon size={24} />
-
-                      <span>
-                        <strong>{type.title}</strong>
-                        <small>{type.description}</small>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            <label>
-              Full name
-
-              <div className="input-icon">
-                <UserRound size={18} />
-
+              <div className="at-auth-input">
+                <UserRound size={19} />
                 <input
+                  id="register-name"
                   name="full_name"
                   value={form.full_name}
                   onChange={change}
-                  required
+                  placeholder="Your full name"
                   autoComplete="name"
+                  minLength={2}
+                  required
                 />
               </div>
-            </label>
 
-            <label>
-              Email
+              <label htmlFor="register-email">
+                Email address
+              </label>
 
-              <div className="input-icon">
-                <Mail size={18} />
-
+              <div className="at-auth-input">
+                <Mail size={19} />
                 <input
-                  type="email"
+                  id="register-email"
                   name="email"
+                  type="email"
                   value={form.email}
                   onChange={change}
-                  required
+                  placeholder="name@example.com"
                   autoComplete="email"
+                  required
                 />
               </div>
-            </label>
 
-            <label>
-              Phone number
+              <label htmlFor="register-password">
+                Password
+              </label>
 
-              <div className="input-icon">
-                <Phone size={18} />
-
+              <div className="at-auth-input">
+                <LockKeyhole size={19} />
                 <input
-                  type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={change}
-                  placeholder="07..."
-                  autoComplete="tel"
-                />
-              </div>
-            </label>
-
-            <label>
-              WhatsApp number
-
-              <div className="input-icon">
-                <Phone size={18} />
-
-                <input
-                  type="tel"
-                  name="whatsapp_number"
-                  value={form.whatsapp_number}
-                  onChange={change}
-                  placeholder="Leave blank if same as phone"
-                />
-              </div>
-            </label>
-
-            <label>
-              Password
-
-              <div className="password-field">
-                <input
-                  type={showPassword ? "text" : "password"}
+                  id="register-password"
                   name="password"
+                  type={visible ? "text" : "password"}
                   value={form.password}
                   onChange={change}
-                  minLength="8"
-                  required
+                  placeholder="At least 8 characters"
                   autoComplete="new-password"
+                  minLength={8}
+                  required
                 />
 
                 <button
                   type="button"
-                  className="password-toggle"
-                  onClick={() =>
-                    setShowPassword((value) => !value)
-                  }
-                  aria-label="Show or hide password"
+                  className="at-auth-eye"
+                  onClick={() => setVisible(!visible)}
+                  aria-label="Toggle password visibility"
                 >
-                  {showPassword ? (
-                    <EyeOff size={18} />
-                  ) : (
-                    <Eye size={18} />
-                  )}
+                  {visible ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
-            </label>
 
-            <label>
-              Confirm password
+              <label htmlFor="register-confirm">
+                Confirm password
+              </label>
 
-              <div className="password-field">
+              <div className="at-auth-input">
+                <LockKeyhole size={19} />
                 <input
-                  type={
-                    showConfirmPassword
-                      ? "text"
-                      : "password"
-                  }
+                  id="register-confirm"
                   name="confirm_password"
+                  type={confirmVisible ? "text" : "password"}
                   value={form.confirm_password}
                   onChange={change}
-                  minLength="8"
-                  required
+                  placeholder="Repeat your password"
                   autoComplete="new-password"
+                  minLength={8}
+                  required
                 />
 
                 <button
                   type="button"
-                  className="password-toggle"
+                  className="at-auth-eye"
                   onClick={() =>
-                    setShowConfirmPassword(
-                      (value) => !value
-                    )
+                    setConfirmVisible(!confirmVisible)
                   }
-                  aria-label="Show or hide password confirmation"
+                  aria-label="Toggle confirmation visibility"
                 >
-                  {showConfirmPassword ? (
-                    <EyeOff size={18} />
+                  {confirmVisible ? (
+                    <EyeOff size={19} />
                   ) : (
-                    <Eye size={18} />
+                    <Eye size={19} />
                   )}
                 </button>
               </div>
-            </label>
 
-            <label className="legal-check">
-              <input
-                type="checkbox"
-                name="accept_terms"
-                checked={form.accept_terms}
-                onChange={change}
-              />
+              <label className="at-auth-consent">
+                <input
+                  type="checkbox"
+                  name="accept_terms"
+                  checked={form.accept_terms}
+                  onChange={change}
+                />
+                <span>
+                  I accept the{" "}
+                  <Link to="/terms" target="_blank">
+                    Terms & Conditions
+                  </Link> and <Link to="/account-terms" target="_blank">Account Agreement</Link>
+                  .
+                </span>
+              </label>
 
-              <span>
-                I agree to the{" "}
-                <Link to="/terms">
-                  Terms & Conditions
-                </Link>
-                .
-              </span>
-            </label>
+              <label className="at-auth-consent">
+                <input
+                  type="checkbox"
+                  name="accept_privacy"
+                  checked={form.accept_privacy}
+                  onChange={change}
+                />
+                <span>
+                  I accept the{" "}
+                  <Link to="/privacy" target="_blank">
+                    Privacy Policy
+                  </Link>
+                  .
+                </span>
+              </label>
 
-            <label className="legal-check">
-              <input
-                type="checkbox"
-                name="accept_privacy"
-                checked={form.accept_privacy}
-                onChange={change}
-              />
+              <button
+                className="at-auth-submit"
+                disabled={busy}
+              >
+                {busy ? "Creating account..." : "Create account"}
+                {!busy && <ArrowRight size={19} />}
+              </button>
+            </form>
 
-              <span>
-                I agree to the{" "}
-                <Link to="/privacy">
-                  Privacy Policy
-                </Link>
-                .
-              </span>
-            </label>
-
-            {form.role !== "customer" && (
-              <div className="registration-note">
-                Broker and property-owner accounts are subject
-                to Afro Trust verification before property
-                publishing.
-              </div>
-            )}
+            <div className="at-auth-divider">
+              <span>or register with</span>
+            </div>
 
             <button
-              className="primary form-submit"
-              disabled={submitting}
+              type="button"
+              className="at-google-button"
+              onClick={googleRegister}
+              disabled={busy || kind!=="customer"}
             >
-              {submitting
-                ? "Creating account..."
-                : "Create account"}
-
-              {!submitting && (
-                <ArrowRight size={18} />
-              )}
+              <span className="at-google-g">G</span>
+              Continue with Google
             </button>
 
-            <p className="auth-switch">
-              Already registered?{" "}
-              <Link to="/login">
-                Sign in
-              </Link>
+            <div className="at-auth-security">
+              <ShieldCheck size={18} />
+              Your account is protected by secure authentication.
+            </div>
+
+            <p className="at-auth-bottom">
+              Already have an account?{" "}
+              <Link to="/login">Sign in</Link>
             </p>
-          </form>
+          </section>
         </section>
       </main>
     </>

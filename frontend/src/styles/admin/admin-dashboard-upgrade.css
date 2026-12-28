@@ -1,0 +1,120 @@
+/* Afro Trust Investments — Step 208C */
+
+.at-admin-marketplace-section {
+  margin: 25px 0 30px;
+}
+
+.at-admin-marketplace-heading {
+  margin-bottom: 18px;
+}
+
+.at-admin-marketplace-heading span {
+  color: #e87900;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.at-admin-marketplace-heading h2 {
+  margin: 8px 0;
+  color: #092650;
+  font-size: clamp(21px, 2vw, 28px);
+}
+
+.at-admin-marketplace-heading p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.at-admin-marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.at-admin-marketplace-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e3eaf3;
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 6px 22px rgba(6, 29, 67, .04);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.at-admin-marketplace-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(6, 29, 67, .1);
+}
+
+.at-admin-marketplace-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #edf4fc;
+  color: #0b4b96;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.at-admin-marketplace-card h3 {
+  margin: 17px 0 8px;
+  color: #102e50;
+  font-size: 16px;
+}
+
+.at-admin-marketplace-card p {
+  flex: 1;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.at-admin-marketplace-card strong {
+  margin-top: 16px;
+  color: #0b4b96;
+  font-size: 12px;
+}
+
+.admin-main {
+  min-width: 0;
+}
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.admin-topbar > div {
+  min-width: 0;
+}
+
+.admin-topbar h1 {
+  line-height: 1.2;
+}
+
+@media (max-width: 1250px) {
+  .at-admin-marketplace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .at-admin-marketplace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .at-admin-marketplace-card {
+    padding: 18px;
+  }
+}

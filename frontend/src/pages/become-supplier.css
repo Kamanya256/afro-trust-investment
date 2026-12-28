@@ -1,0 +1,134 @@
+/* ==========================================
+   AFRO TRUST INVESTMENTS
+   Supplier Registration Page
+   ========================================== */
+
+.become-supplier-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f7fb;
+  padding: 48px 20px 70px;
+  box-sizing: border-box;
+}
+
+.become-supplier-page *,
+.become-supplier-page *::before,
+.become-supplier-page *::after {
+  box-sizing: border-box;
+}
+
+.become-supplier-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Registration heading */
+
+.become-supplier-header {
+  position: relative;
+  margin: 0 0 32px;
+  padding: 36px 40px;
+  background: linear-gradient(
+    135deg,
+    #142c49 0%,
+    #1d4266 100%
+  );
+  border-radius: 20px;
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(20, 44, 73, 0.12);
+}
+
+.become-supplier-header::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -75px;
+  top: -90px;
+  border: 45px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.become-supplier-brand {
+  color: #ffad73;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.become-supplier-title {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+
+.become-supplier-description {
+  color: #e2e8f0;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 720px;
+  margin: 0;
+}
+
+.become-supplier-applicant {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.become-supplier-applicant strong {
+  color: #ffffff;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+  .become-supplier-page {
+    padding: 24px 14px 50px;
+  }
+
+  .become-supplier-header {
+    padding: 28px 22px;
+    border-radius: 15px;
+    margin-bottom: 24px;
+  }
+
+  .become-supplier-title {
+    font-size: 30px;
+  }
+
+  .become-supplier-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .become-supplier-page {
+    padding: 16px 10px 40px;
+  }
+
+  .become-supplier-header {
+    padding: 24px 18px;
+  }
+
+  .become-supplier-title {
+    font-size: 26px;
+  }
+
+  .become-supplier-brand {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+}

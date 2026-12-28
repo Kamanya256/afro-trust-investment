@@ -1,0 +1,85 @@
+/* AFRO_SIGNATURE_V8 — Afro Trust premium homepage; footer deliberately untouched. */
+.afro-next-home{--sig-blue:#103B79;--sig-navy:#082D5B;--sig-gold:#F39221;--sig-ink:#152B46;--sig-paper:#F5F8FC;background:#f5f8fc;color:var(--sig-ink)}
+.afro-next-home main{overflow:clip}
+.afro-next-home main>section{scroll-margin-top:96px}
+.afro-next-home .hero{min-height:min(860px,95svh);background-size:cover;background-position:center;position:relative}
+.afro-next-home .heroShade{background:linear-gradient(100deg,rgba(3,18,45,.97) 5%,rgba(8,45,91,.88) 51%,rgba(8,45,91,.24) 100%),linear-gradient(0deg,rgba(5,20,43,.45),transparent 65%)}
+.afro-next-home .heroContent{max-width:1350px;margin:auto;padding:clamp(70px,9vw,125px) 30px 130px}
+.afro-next-home .hero h1{max-width:940px;font-size:clamp(3rem,6.4vw,6.9rem);letter-spacing:-.065em;line-height:1.03;text-wrap:balance}
+.afro-next-home .hero h1 em,.afro-next-home .afro-next-eyebrow{color:#ffc36d}
+.afro-next-home .afro-next-main-cta,.afro-next-home .afro-next-insight-copy>button{background:var(--sig-gold);color:#09294e;border-color:var(--sig-gold)}
+.afro-next-home .afro-next-ghost-cta{border-color:#ffffff6b}
+.afro-next-home .afro-phase7-slide-link{background:#fff;color:var(--sig-navy);border-radius:999px}
+.afro-next-home .searchbox{border:1px solid #ffffff50;backdrop-filter:blur(18px)}
+.afro-next-home .afro-next-command{max-width:1320px;border-radius:32px;box-shadow:0 30px 100px #082d5b20}
+.afro-next-home .afro-next-command-head h2,.afro-next-home .afro-next-editorial h2{color:var(--sig-navy)}
+.afro-next-home .afro-next-overline,.afro-next-home .afro-next-verified{color:var(--sig-blue)}
+.afro-next-home .afro-next-journey{background:linear-gradient(155deg,#fff,#f1f6fc);border-color:#dfe8f3;border-radius:20px}
+.afro-next-home .afro-next-journey.selected,.afro-next-home .afro-next-journey:hover{background:linear-gradient(145deg,#e9f2ff,#fff);border-color:#f39221}
+.afro-next-home .afro-next-journey-icon,.afro-next-home .afro-next-journey-arrow{color:var(--sig-blue)}
+.afro-next-home .afro-next-insight{background:linear-gradient(125deg,#071d43,#103B79);border:1px solid #ffffff16;box-shadow:0 20px 55px #082d5b2a}
+.afro-next-home .afro-next-insight .afro-next-overline,.afro-next-home .afro-next-match-info em{color:#ffc36d}
+.afro-signature-manifesto{max-width:1320px;margin:90px auto 10px;padding:clamp(25px,5vw,60px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,70px);background:#082D5B;border-radius:36px;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.afro-signature-manifesto:before{content:"";position:absolute;width:480px;height:480px;right:-160px;top:-200px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 70px #ffffff08,0 0 0 140px #ffffff06;z-index:-1}
+.afro-signature-kicker{font-size:11px;letter-spacing:.17em;font-weight:900;color:#ffbc62}
+.afro-signature-manifesto h2{font-size:clamp(2.3rem,4vw,4.4rem);line-height:1.08;letter-spacing:-.055em;margin:20px 0;color:#fff;text-wrap:balance}
+.afro-signature-manifesto h2 em{font-style:normal;color:#ffbc62}
+.afro-signature-manifesto-copy p{color:#d6e2f2;font-size:16px;line-height:1.8;max-width:470px}
+.afro-signature-manifesto-copy>button{display:inline-flex;align-items:center;gap:10px;background:var(--sig-gold);color:#082D5B;border:0;border-radius:50px;padding:15px 22px;font-weight:850;cursor:pointer;margin-top:20px}
+.afro-signature-manifesto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.afro-signature-manifesto-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:11px;text-align:left;position:relative;min-height:195px;padding:23px;background:#ffffff10;border:1px solid #ffffff29;border-radius:22px;color:white;cursor:pointer;transition:background .2s,transform .2s}
+.afro-signature-manifesto-grid button:hover{background:#ffffff21;transform:translateY(-4px)}
+.afro-signature-manifesto-grid button>svg:not(.afro-signature-corner){color:#ffbc62}
+.afro-signature-manifesto-grid strong{font-size:19px}.afro-signature-manifesto-grid small{color:#c7d7e9;font-size:13px;line-height:1.55}
+.afro-signature-number{position:absolute;top:22px;right:22px;color:#ffffff80;font-size:11px;font-weight:850}
+.afro-signature-corner{position:absolute;right:20px;bottom:20px;color:#ffbc62}
+.afro-next-home .afro-next-editorial{max-width:1320px;padding-top:85px}
+.afro-next-home .afro-next-editorial-grid button{min-height:255px;border-radius:24px;border-color:#dce7f2;box-shadow:0 12px 35px #082d5b0b;background:linear-gradient(150deg,#eaf2ff,#fff)}
+.afro-next-home .afro-next-editorial-grid button:nth-child(2){background:linear-gradient(150deg,#f0f5fb,#fff)}
+.afro-next-home .afro-next-editorial-grid button:nth-child(3){background:linear-gradient(150deg,#fff1df,#fff)}
+.afro-next-home .afro-next-editorial-grid span,.afro-next-home .afro-next-editorial-grid svg{color:var(--sig-blue)}
+.afro-next-home .afro-v3-join{background:linear-gradient(120deg,#071d43,#103B79);border:1px solid #ffffff12;box-shadow:0 24px 60px #082d5b2c}
+.afro-next-home .afro-v3-join .afro-v3-eyebrow{color:#ffbc62}
+.afro-next-home .afro-v3-join-actions button{background:#ffffff10;border-color:#ffffff45}
+.afro-next-home .afro-v3-join-actions button:first-child{background:var(--sig-gold);color:#082D5B;border-color:var(--sig-gold)}
+.afro-next-home .afro-v3-network{max-width:1320px}
+.afro-next-home .afro-v3-partner{border-radius:22px;box-shadow:0 12px 40px #082d5b10;transition:transform .25s,box-shadow .25s}
+.afro-next-home .afro-v3-partner:hover{transform:translateY(-5px);box-shadow:0 25px 60px #082d5b22}
+.afro-next-home .afro-v3-partner-media{background:#e9f2ff;color:var(--sig-blue)}
+.afro-next-home .afro-v3-section-head>button,.afro-next-home .afro-v3-network-empty button{background:var(--sig-blue)}
+.afro-next-home .services-intro{background:linear-gradient(120deg,#061b3f,#103B79);border-radius:30px;max-width:1320px;margin:80px auto 28px;padding:clamp(28px,5vw,65px)}
+.afro-next-home .home-services.afro-signature-services{max-width:1320px;margin:0 auto 85px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch;padding:0 14px}
+.afro-next-home .afro-signature-service-card{position:relative;min-width:0;display:flex;flex-direction:column;border:1px solid #ffffff30;border-radius:25px;overflow:hidden;background:linear-gradient(155deg,#152f59,#0c2349);box-shadow:0 15px 42px #051b3a20;transition:transform .25s,box-shadow .25s,border-color .25s}
+.afro-next-home .afro-signature-service-card:hover{transform:translateY(-7px);border-color:#f39221;box-shadow:0 30px 60px #051b3a40}
+.afro-next-home .afro-signature-service-card .afro-service-media{height:195px;flex-shrink:0;background:linear-gradient(135deg,#173e76,#7287a7);position:relative}
+.afro-next-home .afro-signature-service-card .afro-service-placeholder{background:radial-gradient(circle at 80% 10%,#ffffff24,transparent 55%),linear-gradient(135deg,#173e76,#7b8fab);color:#fff;justify-content:flex-start;padding:25px;gap:18px}
+.afro-next-home .afro-signature-service-card .afro-service-placeholder svg{color:#ffbd68;flex-shrink:0}
+.afro-next-home .afro-signature-service-card .afro-service-placeholder span{font-size:15px;color:#fff}
+.afro-next-home .afro-signature-service-card .afro-service-badge{background:#fff;color:#103B79}
+.afro-next-home .afro-signature-service-card .service-icon{color:#ffb34c}
+.afro-next-home .afro-signature-service-card h3{color:#fff;font-size:clamp(18px,1.5vw,23px);line-height:1.25;letter-spacing:-.025em}
+.afro-next-home .afro-signature-service-card p{color:#cad7e9;line-height:1.65;font-size:13px}
+.afro-next-home .afro-signature-service-card .service-link{margin-top:auto;color:#ffbc62}
+.afro-signature-service-index{position:absolute;right:19px;top:212px;color:#d4e0f099;font-size:11px;font-weight:850;letter-spacing:.08em}
+.afro-next-home .afro-signature-service-feature{grid-column:span 2;grid-row:span 2;background:linear-gradient(145deg,#0c2b5b,#071c3e)}
+.afro-next-home .afro-signature-service-feature .afro-service-media{height:clamp(270px,29vw,435px)}
+.afro-next-home .afro-signature-service-feature h3{font-size:clamp(26px,3vw,42px)}
+.afro-next-home .afro-signature-service-feature p{font-size:15px;max-width:510px}
+.afro-next-home .afro-signature-service-feature .afro-service-placeholder svg{width:90px;height:90px}
+.afro-next-home .afro-signature-service-feature .afro-signature-service-index{top:calc(clamp(270px,29vw,435px) + 18px)}
+.afro-next-home .afro-signature-service-wide{grid-column:span 2}
+.afro-next-home .afro-signature-service-wide .afro-service-media{height:190px}
+.afro-next-home .band,.afro-next-home .project-support,.afro-next-home .brokerbox{border-radius:30px;overflow:hidden}
+.afro-next-home .band{background:linear-gradient(115deg,#092650,#103B79)}
+.afro-next-home .project-support{box-shadow:0 20px 60px #082d5b14}
+.afro-next-home .brokerbox{background:linear-gradient(130deg,#f0f5ff,#fff);border:1px solid #dfe8f4}
+.afro-signature-broker-process{background:#082D5B;color:#fff;padding:30px;border-radius:24px;min-width:0}
+.afro-signature-broker-process h3{font-size:clamp(21px,2vw,30px);line-height:1.2;color:#fff;margin:15px 0 25px}
+.afro-signature-broker-process>div{display:grid;grid-template-columns:36px 1fr;gap:4px 13px;padding:15px 0;border-top:1px solid #ffffff28}
+.afro-signature-broker-process>div span{grid-row:span 2;color:#ffbc62;font-weight:900}
+.afro-signature-broker-process>div strong{color:#fff}.afro-signature-broker-process>div small{color:#c7d7e9}
+.afro-next-home main button:focus-visible{outline:3px solid #f39221;outline-offset:4px}
+@media(max-width:1080px){.afro-signature-manifesto{margin:60px 18px;grid-template-columns:1fr}.afro-next-home .home-services.afro-signature-services{grid-template-columns:repeat(3,minmax(0,1fr))}.afro-next-home .afro-signature-service-feature{grid-column:span 2;grid-row:span 1}.afro-next-home .afro-signature-service-wide{grid-column:span 1}.afro-next-home .services-intro{margin-left:18px;margin-right:18px}}
+@media(max-width:720px){.afro-next-home .hero{min-height:0}.afro-next-home .heroContent{padding:65px 18px 105px}.afro-next-home .hero h1{font-size:clamp(2.7rem,11vw,4.3rem)}.afro-signature-manifesto{padding:25px 20px;border-radius:25px}.afro-signature-manifesto-grid{gap:10px}.afro-signature-manifesto-grid button{padding:17px;min-height:185px}.afro-next-home .home-services.afro-signature-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}.afro-next-home .afro-signature-service-feature,.afro-next-home .afro-signature-service-wide{grid-column:span 2}.afro-next-home .afro-signature-service-feature .afro-service-media{height:270px}.afro-next-home .afro-signature-service-feature .afro-signature-service-index{top:288px}.afro-next-home .afro-signature-service-card .afro-service-media{height:160px}.afro-next-home .afro-signature-service-card .afro-service-placeholder{padding:14px;flex-direction:column;justify-content:center;gap:9px}.afro-next-home .afro-signature-service-card .afro-service-placeholder span{font-size:12px}.afro-next-home .afro-signature-service-card .afro-service-placeholder svg{width:34px;height:34px}.afro-next-home .afro-signature-service-feature .afro-service-media{height:270px}.afro-next-home .afro-signature-service-feature .afro-service-placeholder svg{width:60px;height:60px}.afro-next-home .afro-signature-service-card h3{font-size:17px}.afro-next-home .afro-signature-service-card p{font-size:12px}.afro-signature-service-index{display:none}.afro-next-home .services-intro{margin-top:45px}}
+@media(max-width:430px){.afro-signature-manifesto-grid{grid-template-columns:1fr}.afro-signature-manifesto-grid button{min-height:145px}.afro-next-home .home-services.afro-signature-services{grid-template-columns:1fr}.afro-next-home .afro-signature-service-feature,.afro-next-home .afro-signature-service-wide{grid-column:span 1}.afro-next-home .afro-signature-service-card .afro-service-media{height:175px}.afro-next-home .afro-signature-service-feature .afro-service-media{height:235px}}
+@media(prefers-reduced-motion:reduce){.afro-next-home .afro-signature-service-card,.afro-next-home .afro-signature-manifesto-grid button{transition:none!important;transform:none!important}}

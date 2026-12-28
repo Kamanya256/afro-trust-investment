@@ -70,3 +70,110 @@ __pycache__/
 *.pyc
 node_modules/
 dist/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+service-account.json
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node and frontend
+node_modules/
+dist/
+.vite/
+
+# Backups and archives
+backups/
+*.bak
+*.bak.*
+*.backup
+*.zip
+*.tar.gz
+
+# Local files and confidential uploads
+uploads/
+*.log
+.DS_Store
+
+# Historical development files
+*.before_*
+*.before-*
+*.old
+*.orig
+*.rej
+
+# Local audit reports
+/audits/
+/afro_document_system_review.txt
+/afro_marketplace_upgrade_review.txt
+
+# Historical installation packages
+/business-documents-install/
+
+# Local authentication diagnostics
+/backend/test_local_jwt.py
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Dependencies and environments
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated files
+dist/
+build/
+coverage/
+*.log
+
+# Local backups and private files
+backups/
+*.backup
+*.bak
+*.backup.*
+uploads/
+private-documents/
+
+# Local database exports
+*.dump
+*.sql.gz
+
+# Editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+
+# Generated deployment configuration
+.build.env
+
+# Afro Trust project hygiene
+.mypy_cache/
+.ruff_cache/
+!.env.sample
+/backend-backup*/
+/frontend-backup*/
+/backend-before-property-module/
+/frontend-before-property-module/
+/document_upgrade_backups/
+/marketplace_upgrade_backups/
