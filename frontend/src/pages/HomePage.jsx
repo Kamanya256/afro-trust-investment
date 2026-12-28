@@ -1,4 +1,6 @@
 import CorporateHomeSections from "./CorporateHomeSections";
+import "../styles/public/home-photography.css";
+// AFRO_HOME_PHOTOGRAPHY
 import { startNetworkApplication } from "../services/networkRegistration";
 import { useNavigate } from "react-router-dom";
 import "../styles/public/public-properties.css";
@@ -6,6 +8,7 @@ import "../styles/public/home-next.css";
 import "../styles/public/home-v3.css";
 import "../styles/public/home-signature-v8.css";
 import "../styles/public/home-footer-v9.css";
+import "../styles/public/home-property-first.css";
 import React, { useEffect, useMemo, useState } from "react";
 import Header from "../components/Header";
 import FavoriteButton from "../components/property/FavoriteButton";
@@ -255,6 +258,10 @@ const services = [
 ];
 
 
+function HomeCover({ name }) {
+  return <img className="afro-home-cover" src={`/home-covers/${name}.webp`} alt="" loading="lazy" decoding="async" onError={event => { event.currentTarget.hidden = true; }} />;
+}
+
 function PropertyCard({ p }) {
   const navigate = useNavigate();
 
@@ -348,6 +355,7 @@ function PropertyCard({ p }) {
 function NetworkShowcase({ providers, loading, kind, title, subtitle, href, navigate, slideIndex }) {
   const visible = providers.length > 0 ? [...providers.slice(slideIndex % providers.length), ...providers.slice(0, slideIndex % providers.length)].slice(0, 4) : [];
   return <section className="afro-v3-network" aria-label={title}>
+    <HomeCover name={kind === "supplier" ? "suppliers" : "professionals"} />
     <div className="afro-v3-section-head"><div><span className="afro-v3-eyebrow">{kind === "supplier" ? "MATERIALS & SUPPLY" : "PROFESSIONAL NETWORK"}</span><h2>{title}</h2><p>{subtitle}</p></div><button type="button" onClick={() => navigate(href)}>Explore all <ArrowRight size={18}/></button></div>
     <div className="afro-v3-network-grid">
       {visible.length ? visible.map((item, index) => {
@@ -368,6 +376,14 @@ function HomePage() {
   const [q, setQ] = useState("");
   const [activeJourney, setActiveJourney] = useState("discover");
   const [purpose, setPurpose] = useState("All");
+
+  // AFRO_PROPERTY_FIRST_063C0
+  const [propertyType, setPropertyType] = useState("All");
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [q, purpose, propertyType]);
 
   const [properties, setProperties] = useState([]);
   const [featuredSuppliers, setFeaturedSuppliers] = useState([]);
@@ -585,11 +601,15 @@ function HomePage() {
 
         return (
           purposeMatches &&
-          searchMatches
+          searchMatches &&
+          (
+            propertyType === "All" ||
+            property.type === propertyType
+          )
         );
       });
     },
-    [properties, q, purpose]
+    [properties, q, purpose, propertyType]
   );
 
   const smartMatches = useMemo(() => {
@@ -713,104 +733,27 @@ function HomePage() {
           </div>
         </section>
 
-
-        <CorporateHomeSections />
-        <section className="afro-next-command" aria-label="Discover Afro Trust services">
-          <div className="afro-next-command-head">
-            <div><span className="afro-next-overline"><Zap size={14} /> YOUR NEXT MOVE STARTS HERE</span>
-              <h2>One platform. Every possibility.</h2>
-              <p>Choose a journey to explore the services and opportunities that matter to you.</p>
-            </div>
-            <span className="afro-next-verified"><ShieldCheck size={16} /> Built for confident decisions</span>
-          </div>
-          <div className="afro-next-journeys">
-            {journeys.map(({ id, icon: Icon, title, description, href }) => (
-              <button key={id} type="button" className={`afro-next-journey ${activeJourney === id ? "selected" : ""}`}
-                onMouseEnter={() => setActiveJourney(id)} onFocus={() => setActiveJourney(id)} onClick={() => navigate(href)}>
-                <span className="afro-next-journey-icon"><Icon size={25} /></span>
-                <span><strong>{title}</strong><small>{description}</small></span>
-                <ArrowUpRight size={19} className="afro-next-journey-arrow" />
-              </button>
-            ))}
-          </div>
-          <div className="afro-next-insight">
-            <div className="afro-next-insight-copy"><span className="afro-next-overline"><SlidersHorizontal size={14} /> SMART PROPERTY DISCOVERY</span>
-              <h3>Relevant spaces, without the endless scrolling.</h3>
-              <p>Suggestions respond to your search and listing preferences. No account or personal tracking required.</p>
-              <button type="button" onClick={() => openMarketplace()}>See all matching properties <ArrowRight size={16} /></button>
-            </div>
-            <div className="afro-next-match-list" aria-live="polite">
-              {propertiesLoading ? <p className="afro-next-empty">Finding available listings…</p> : smartMatches.length ? smartMatches.map((item) => (
-                <button type="button" key={item.id} className="afro-next-match" onClick={() => navigate(`/properties/${item.id}`)}>
-                  {item.image ? <img src={item.image} alt="" loading="lazy" /> : <span className="afro-next-match-fallback"><Home size={24} /></span>}
-                  <span className="afro-next-match-info"><strong>{item.title}</strong><small><MapPin size={13} /> {item.location}</small><em>{item.priceLabel}</em></span>
-                  <ChevronRight size={18} />
-                </button>
-              )) : <div className="afro-next-empty">{propertiesError ? "Listings are temporarily unavailable." : "No matching listings yet. Explore all properties instead."}</div>}
-            </div>
-          </div>
-        </section>
-
-        {/* AFRO_SIGNATURE_V8 — integrated discovery and editorial pathways */}
-        <section className="afro-signature-manifesto" aria-label="Afro Trust marketplace advantages">
-          <div className="afro-signature-manifesto-copy">
-            <span className="afro-signature-kicker">THE AFRO TRUST ADVANTAGE</span>
-            <h2>From the first idea <em>to the final detail.</em></h2>
-            <p>Explore property, source building materials, discover professionals and learn from practical market insights — all through one connected platform.</p>
-            <button type="button" onClick={() => navigate("/smartconnect")}>Discover SmartConnect <ArrowUpRight size={18} /></button>
-          </div>
-          <div className="afro-signature-manifesto-grid">
-            {[
-              { number: "01", title: "Discover", text: "Find property and investment information.", icon: Search, path: "/properties" },
-              { number: "02", title: "Connect", text: "Explore suppliers and skilled professionals.", icon: Users, path: "/smartconnect" },
-              { number: "03", title: "Plan", text: "Access materials and project support.", icon: HardHat, path: "/marketplace/products" },
-              { number: "04", title: "Learn", text: "Read practical property and industry insights.", icon: TrendingUp, path: "/insights" },
-            ].map(({ number, title, text, icon: Icon, path }) => (
-              <button type="button" key={number} onClick={() => navigate(path)}>
-                <span className="afro-signature-number">{number}</span><Icon size={27}/>
-                <strong>{title}</strong><small>{text}</small><ArrowUpRight size={17} className="afro-signature-corner"/>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="afro-next-editorial" aria-label="Discover insights and opportunities">
-          <div className="afro-next-editorial-title"><span className="afro-next-overline"><Globe2 size={14} /> BEYOND THE LISTING</span><h2>Discover more. Decide better.</h2></div>
-          <div className="afro-next-editorial-grid">
-            <button type="button" onClick={() => navigate("/insights")}><span>00 / KNOWLEDGE CENTRE</span><strong>Afro Insights</strong><small>Read published articles, news and practical guides.</small><ArrowUpRight /></button>
-            <button type="button" onClick={() => navigate("/estate-tips")}><span>01 / LEARN</span><strong>Estate Tips</strong><small>Expert guidance for buying, building and managing property.</small><ArrowUpRight /></button>
-            <button type="button" onClick={() => navigate("/industry-updates")}><span>02 / STAY INFORMED</span><strong>Industry Updates</strong><small>Construction trends, developments and market perspectives.</small><ArrowUpRight /></button>
-            <button type="button" onClick={() => navigate("/investments")}><span>03 / EXPLORE</span><strong>Investments</strong><small>Explore opportunities published by Afro Trust Investments.</small><ArrowUpRight /></button>
-          </div>
-        </section>
-
-        <section className="afro-v3-join" aria-label="Join the Afro Trust marketplace">
-          <div className="afro-v3-join-copy"><span className="afro-v3-eyebrow">GROW WITH AFRO TRUST</span><h2>Your business deserves to be discovered.</h2><p>Join our growing marketplace. Register an account, complete your business profile and submit it for review.</p></div>
-          <div className="afro-v3-join-actions">
-            <button type="button" onClick={() => {startNetworkApplication("broker"); navigate("/register");}}>Become a broker <ArrowUpRight size={18}/></button>
-            <button type="button" onClick={() => {startNetworkApplication("supplier"); navigate("/become-a-supplier");}}>Become a supplier <ArrowUpRight size={18}/></button>
-            <button type="button" onClick={() => {startNetworkApplication("service_provider"); navigate("/become-a-service-provider");}}>Become a service provider <ArrowUpRight size={18}/></button>
-          </div>
-          <p className="afro-v3-join-note">New here? Create your customer account first, then register your business or service.</p>
-        </section>
-        <NetworkShowcase kind="supplier" title="Meet our building material suppliers" subtitle="Discover businesses supplying the materials behind every successful project." providers={featuredSuppliers} loading={partnersLoading} href="/marketplace/suppliers" navigate={navigate} slideIndex={slideIndex}/>
-        <NetworkShowcase kind="professional" title="Find the right professionals" subtitle="Explore approved professionals and complementary construction services through SmartConnect." providers={featuredProfessionals} loading={partnersLoading} href="/professionals" navigate={navigate} slideIndex={slideIndex}/>
-        <section className="afro-v3-network"><h2>Meet our verified brokers</h2><button onClick={() => navigate("/brokers")}>Explore brokers</button></section>
-
         {/* QUICK PROPERTY CATEGORIES */}
-        <section className="quick">
+        <section className="quick afro-photo-categories">
           <div>
             <strong>
-              What are you looking for?
+              Discover Property by Category
             </strong>
 
             <p>
-              Explore property by category.
+              Find the right property for your needs.
             </p>
           </div>
 
           {[
             [Home, "Houses", "house"],
+            [Building2, "Shops", "shop"],
+            [Building2, "Offices", "office"],
+            [Warehouse, "Warehouses", "warehouse"],
+            [LandPlot, "Farms", "farm"],
+            [Warehouse, "Industrial", "industrial-property"],
+            [Home, "Holiday properties", "holiday-property"],
+            [Building2, "Institutional", "institutional-property"],
             [Building2, "Apartments", "apartment"],
             [LandPlot, "Land", "land"],
             [
@@ -830,6 +773,7 @@ function HomePage() {
                 })
               }
             >
+              <HomeCover name={type} />
               <Icon />
               <span>{title}</span>
               <ArrowRight />
@@ -838,22 +782,24 @@ function HomePage() {
         </section>
 
 
+
         {/* PROPERTY DISCOVERY */}
         <section
           className="section"
           id="properties"
         >
+          <HomeCover name="property-discovery" />
           <div className="sectionHead">
             <div>
               <span className="kicker">
                 PROPERTY DISCOVERY
               </span>
 
-              <h2>Properties for you</h2>
+              <h2>Explore Available Properties</h2>
 
               <p>
-                Start near your preferred location,
-                then explore opportunities across Uganda.
+                Discover houses, apartments, land and commercial
+                properties for sale, rent and lease across Uganda.
               </p>
             </div>
 
@@ -867,6 +813,81 @@ function HomePage() {
               View all properties
               <ArrowRight size={17} />
             </button>
+          </div>
+
+
+          <div
+            className="afro-home-property-filters"
+            aria-label="Filter available properties"
+          >
+            <div className="afro-home-purpose-tabs">
+              {["All", "For Sale", "For Rent", "For Lease"]
+                .map(item => (
+                  <button
+                    type="button"
+                    key={item}
+                    aria-pressed={purpose === item}
+                    className={
+                      purpose === item ? "active" : ""
+                    }
+                    onClick={() => setPurpose(item)}
+                  >
+                    {item === "All" ? "All properties" : item}
+                  </button>
+                ))}
+            </div>
+
+            <div className="afro-home-filter-inputs">
+              <label>
+                <span>Property type</span>
+                <select
+                  value={propertyType}
+                  onChange={event =>
+                    setPropertyType(event.target.value)
+                  }
+                >
+                  <option value="All">All property types</option>
+                  {Object.values(PROPERTY_TYPES).map(type => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                <span>Location or keyword</span>
+                <input
+                  type="search"
+                  value={q}
+                  placeholder="Search Kampala, Entebbe, land..."
+                  onChange={event => setQ(event.target.value)}
+                />
+              </label>
+
+              <button
+                type="button"
+                className="afro-home-reset"
+                onClick={() => {
+                  setQ("");
+                  setPurpose("All");
+                  setPropertyType("All");
+                  setVisibleCount(12);
+                }}
+              >
+                Reset filters
+              </button>
+            </div>
+
+            {!propertiesLoading && !propertiesError && (
+              <p
+                className="afro-home-result-count"
+                aria-live="polite"
+              >
+                Showing {Math.min(visibleCount, filtered.length)}
+                {" of "}{filtered.length} matching properties
+              </p>
+            )}
           </div>
 
           {propertiesLoading ? (
@@ -914,13 +935,14 @@ function HomePage() {
                 or listing purpose.
               </span>
 
-              {(q || purpose !== "All") && (
+              {(q || purpose !== "All" || propertyType !== "All") && (
                 <button
                   type="button"
                   className="linkbtn"
                   onClick={() => {
                     setQ("");
                     setPurpose("All");
+                    setPropertyType("All");
                   }}
                 >
                   Clear search
@@ -929,7 +951,7 @@ function HomePage() {
             </div>
           ) : (
             <div className="grid">
-              {filtered.map((property) => (
+              {filtered.slice(0, visibleCount).map((property) => (
                 <PropertyCard
                   p={property}
                   key={property.id}
@@ -937,7 +959,113 @@ function HomePage() {
               ))}
             </div>
           )}
+
+          {!propertiesLoading &&
+            !propertiesError &&
+            filtered.length > visibleCount && (
+              <div className="afro-home-load-more">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleCount(count => count + 12)
+                  }
+                >
+                  Load more properties
+                  <ArrowRight size={18} />
+                </button>
+              </div>
+          )}
         </section>
+
+
+        <CorporateHomeSections />
+        <section className="afro-next-command" aria-label="Discover Afro Trust services">
+          <HomeCover name="marketplace" />
+          <div className="afro-next-command-head">
+            <div><span className="afro-next-overline"><Zap size={14} /> YOUR NEXT MOVE STARTS HERE</span>
+              <h2>One platform. Every possibility.</h2>
+              <p>Choose a journey to explore the services and opportunities that matter to you.</p>
+            </div>
+            <span className="afro-next-verified"><ShieldCheck size={16} /> Built for confident decisions</span>
+          </div>
+          <div className="afro-next-journeys">
+            {journeys.map(({ id, icon: Icon, title, description, href }) => (
+              <button key={id} type="button" className={`afro-next-journey ${activeJourney === id ? "selected" : ""}`}
+                onMouseEnter={() => setActiveJourney(id)} onFocus={() => setActiveJourney(id)} onClick={() => navigate(href)}>
+                <span className="afro-next-journey-icon"><Icon size={25} /></span>
+                <span><strong>{title}</strong><small>{description}</small></span>
+                <ArrowUpRight size={19} className="afro-next-journey-arrow" />
+              </button>
+            ))}
+          </div>
+          <div className="afro-next-insight">
+            <div className="afro-next-insight-copy"><span className="afro-next-overline"><SlidersHorizontal size={14} /> SMART PROPERTY DISCOVERY</span>
+              <h3>Relevant spaces, without the endless scrolling.</h3>
+              <p>Suggestions respond to your search and listing preferences. No account or personal tracking required.</p>
+              <button type="button" onClick={() => openMarketplace()}>See all matching properties <ArrowRight size={16} /></button>
+            </div>
+            <div className="afro-next-match-list" aria-live="polite">
+              {propertiesLoading ? <p className="afro-next-empty">Finding available listings…</p> : smartMatches.length ? smartMatches.map((item) => (
+                <button type="button" key={item.id} className="afro-next-match" onClick={() => navigate(`/properties/${item.id}`)}>
+                  {item.image ? <img src={item.image} alt="" loading="lazy" /> : <span className="afro-next-match-fallback"><Home size={24} /></span>}
+                  <span className="afro-next-match-info"><strong>{item.title}</strong><small><MapPin size={13} /> {item.location}</small><em>{item.priceLabel}</em></span>
+                  <ChevronRight size={18} />
+                </button>
+              )) : <div className="afro-next-empty">{propertiesError ? "Listings are temporarily unavailable." : "No matching listings yet. Explore all properties instead."}</div>}
+            </div>
+          </div>
+        </section>
+
+        {/* AFRO_SIGNATURE_V8 — integrated discovery and editorial pathways */}
+        <section className="afro-signature-manifesto" aria-label="Afro Trust marketplace advantages">
+          <HomeCover name="consultancy" />
+          <div className="afro-signature-manifesto-copy">
+            <span className="afro-signature-kicker">THE AFRO TRUST ADVANTAGE</span>
+            <h2>From the first idea <em>to the final detail.</em></h2>
+            <p>Explore property, source building materials, discover professionals and learn from practical market insights — all through one connected platform.</p>
+            <button type="button" onClick={() => navigate("/smartconnect")}>Discover SmartConnect <ArrowUpRight size={18} /></button>
+          </div>
+          <div className="afro-signature-manifesto-grid">
+            {[
+              { number: "01", title: "Discover", text: "Find property and investment information.", icon: Search, path: "/properties" },
+              { number: "02", title: "Connect", text: "Explore suppliers and skilled professionals.", icon: Users, path: "/smartconnect" },
+              { number: "03", title: "Plan", text: "Access materials and project support.", icon: HardHat, path: "/marketplace/products" },
+              { number: "04", title: "Learn", text: "Read practical property and industry insights.", icon: TrendingUp, path: "/insights" },
+            ].map(({ number, title, text, icon: Icon, path }) => (
+              <button type="button" key={number} onClick={() => navigate(path)}>
+                <span className="afro-signature-number">{number}</span><Icon size={27}/>
+                <strong>{title}</strong><small>{text}</small><ArrowUpRight size={17} className="afro-signature-corner"/>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="afro-next-editorial" aria-label="Discover insights and opportunities">
+          <HomeCover name="research" />
+          <div className="afro-next-editorial-title"><span className="afro-next-overline"><Globe2 size={14} /> BEYOND THE LISTING</span><h2>Discover more. Decide better.</h2></div>
+          <div className="afro-next-editorial-grid">
+            <button type="button" onClick={() => navigate("/insights")}><span>00 / KNOWLEDGE CENTRE</span><strong>Afro Insights</strong><small>Read published articles, news and practical guides.</small><ArrowUpRight /></button>
+            <button type="button" onClick={() => navigate("/estate-tips")}><span>01 / LEARN</span><strong>Estate Tips</strong><small>Expert guidance for buying, building and managing property.</small><ArrowUpRight /></button>
+            <button type="button" onClick={() => navigate("/industry-updates")}><span>02 / STAY INFORMED</span><strong>Industry Updates</strong><small>Construction trends, developments and market perspectives.</small><ArrowUpRight /></button>
+            <button type="button" onClick={() => navigate("/investments")}><span>03 / EXPLORE</span><strong>Investments</strong><small>Explore opportunities published by Afro Trust Investments.</small><ArrowUpRight /></button>
+          </div>
+        </section>
+
+        <section className="afro-v3-join" aria-label="Join the Afro Trust marketplace">
+          <HomeCover name="business" />
+          <div className="afro-v3-join-copy"><span className="afro-v3-eyebrow">GROW WITH AFRO TRUST</span><h2>Your business deserves to be discovered.</h2><p>Join our growing marketplace. Register an account, complete your business profile and submit it for review.</p></div>
+          <div className="afro-v3-join-actions">
+            <button type="button" onClick={() => {startNetworkApplication("broker"); navigate("/register");}}>Become a broker <ArrowUpRight size={18}/></button>
+            <button type="button" onClick={() => {startNetworkApplication("supplier"); navigate("/become-a-supplier");}}>Become a supplier <ArrowUpRight size={18}/></button>
+            <button type="button" onClick={() => {startNetworkApplication("service_provider"); navigate("/become-a-service-provider");}}>Become a service provider <ArrowUpRight size={18}/></button>
+          </div>
+          <p className="afro-v3-join-note">New here? Create your customer account first, then register your business or service.</p>
+        </section>
+        <NetworkShowcase kind="supplier" title="Meet our building material suppliers" subtitle="Discover businesses supplying the materials behind every successful project." providers={featuredSuppliers} loading={partnersLoading} href="/marketplace/suppliers" navigate={navigate} slideIndex={slideIndex}/>
+        <NetworkShowcase kind="professional" title="Find the right professionals" subtitle="Explore approved professionals and complementary construction services through SmartConnect." providers={featuredProfessionals} loading={partnersLoading} href="/professionals" navigate={navigate} slideIndex={slideIndex}/>
+        <section className="afro-v3-network"><HomeCover name="brokers" /><h2>Meet our verified brokers</h2><button onClick={() => navigate("/brokers")}>Explore brokers</button></section>
+
+
 
 
         {/* SERVICES INTRODUCTION */}
@@ -945,6 +1073,7 @@ function HomePage() {
           className="services-intro"
           id="services"
         >
+          <HomeCover name="construction" />
           <div>
             <span className="kicker light">
               MORE THAN PROPERTY BROKERAGE
@@ -978,7 +1107,7 @@ function HomePage() {
                 key={service.title}
               >
                 <div className="afro-service-media" aria-label={photo ? `Featured property: ${photo.title || photo.type}` : service.title}>
-                  {photo ? <img src={photo.image} alt={photo.title || "Featured marketplace property"} loading="lazy" /> : <div className="afro-service-placeholder"><Icon size={52} aria-hidden="true"/><span>{service.title}</span></div>}
+                  {photo ? <img src={photo.image} alt={photo.title || "Featured marketplace property"} loading="lazy" /> : <div className="afro-service-placeholder"><HomeCover name={`service-${index + 1}`} /><Icon size={52} aria-hidden="true"/><span>{service.title}</span></div>}
                   <span className="afro-service-badge">{photo ? "Featured marketplace listing" : "Explore this sector"}</span>
                 </div>
                 <div className="service-icon"><Icon size={23} /></div>
@@ -1004,6 +1133,7 @@ function HomePage() {
 
         {/* PROPERTY MANAGEMENT */}
         <section className="band">
+          <HomeCover name="management" />
           <div>
             <span className="kicker light">
               PROPERTY MANAGEMENT
@@ -1116,7 +1246,8 @@ function HomePage() {
               </button>
             </div>
 
-            <div className="project-support-visual">
+            <HomeCover name="construction" />
+          <div className="project-support-visual">
               <div className="project-big-icon">
                 <HardHat size={44} />
               </div>
@@ -1174,7 +1305,8 @@ function HomePage() {
               </button>
             </div>
 
-            <div className="afro-signature-broker-process" aria-label="Broker onboarding steps">
+            <HomeCover name="brokers" />
+          <div className="afro-signature-broker-process" aria-label="Broker onboarding steps">
               <span className="afro-signature-kicker">YOUR BROKER JOURNEY</span>
               <h3>Build your presence with Afro Trust.</h3>
               <div><span>01</span><strong>Create your account</strong><small>Start with a customer account.</small></div>
@@ -1190,6 +1322,7 @@ function HomePage() {
           className="cta"
           id="about"
         >
+          <HomeCover name="contact" />
           <img
             src="/afro-trust-logo.jpg"
             alt="Afro Trust Investments Ltd"

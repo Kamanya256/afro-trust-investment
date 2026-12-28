@@ -1,3 +1,4 @@
+// AFRO_ADMIN_PROPERTY_063E3
 import {useEffect,useState,useRef} from 'react';
 import {NavLink,Outlet,useLocation,useNavigate} from 'react-router-dom';
 import {LayoutDashboard,UserRound,Building2,Package,Boxes,ClipboardList,ShoppingCart,FileText,Star,BarChart3,Settings,Network,Briefcase,House,Calendar,Heart,Menu,ChevronRight} from 'lucide-react';
@@ -21,6 +22,7 @@ if(caps?.supplier?.registered)groups.push(['Supplier workspace',[item('Business 
 if(caps?.service_provider?.registered)groups.push(['Professional workspace',[item('Professional overview','/service-provider/dashboard',Briefcase),item('Professional profile','/account/business-centre',FileText)]]);}
 if(['staff','admin','super_admin'].includes(user?.role))groups.push(['Field marketing',[item('Business Connect','/account/business-connect',Building2)]]);
 groups.push(['Property management',[item('Rental portfolio','/account/property-management',BarChart3)]]);
+ if(['admin','super_admin'].includes(user?.role))groups.push(['Property administration',[item('＋ Add Property Listing','/admin/properties/new',House),item('Manage listings','/admin/properties',Building2)]]);
 if(user?.role==='super_admin')groups.push(['Commercial operations',[item('Revenue planning','/account/commercial',BarChart3),item('Billing register','/account/billing',BarChart3)]]);
 if(user?.capabilities?.broker_access===true)groups.push(['Broker workspace',[item('Broker dashboard','/broker/dashboard',LayoutDashboard),item('Add property','/broker/properties/new',House)]]);
 if(['customer','broker','admin','super_admin'].includes(user?.role))groups.push(['Publishing',[item('My articles','/estate-tips/write',FileText),...(user.role==='super_admin'?[item('Investments','/admin/investment-publishing',Briefcase)]:[])]]);

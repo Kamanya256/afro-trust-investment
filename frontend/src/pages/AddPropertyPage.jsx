@@ -1,3 +1,4 @@
+import { useRef as useMediaRef } from "react";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -15,6 +16,18 @@ import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../services/api";
+
+// AFRO_BULK_MEDIA_063D1
+import {
+  isPropertyPhoto,
+  propertyPhotoHash,
+  optimizePropertyPhoto
+} from "../utils/propertyMedia";
+
+import "../styles/public/property-media-studio.css";
+
+// AFRO_PROPERTY_STUDIO_063C1
+import PropertyPublishingAssistant from "../components/PropertyPublishingAssistant";
 
 
 const initialForm = {
@@ -88,6 +101,11 @@ export default function AddPropertyPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [uploading, setUploading] = useState(false);
+
+  const [mediaProgress, setMediaProgress] = useState(null);
+  const [mediaFailures, setMediaFailures] = useState([]);
+
+  const mediaBusy = useMediaRef(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -345,6 +363,10 @@ export default function AddPropertyPage() {
   async function submitProperty(event) {
     event.preventDefault();
 
+    if (submitting || createdProperty?.id) {
+      return;
+    }
+
     setError("");
     setSuccess("");
 
@@ -387,96 +409,167 @@ export default function AddPropertyPage() {
   }
 
 
+
   async function uploadImages(event) {
     const files = Array.from(event.target.files || []);
-
     event.target.value = "";
+    await processPropertyPhotos(files);
+  }
 
-    if (!createdProperty?.id || !files.length) {
+  async function processPropertyPhotos(inputFiles) {
+    if (
+      !createdProperty?.id ||
+      !inputFiles.length ||
+      mediaBusy.current
+    ) {
       return;
     }
 
+    mediaBusy.current = true;
+
+    const propertyId = createdProperty.id;
+
+    const files = inputFiles.filter(isPropertyPhoto);
+
+    const failures = [];
+
+    let uploaded = 0;
+    let duplicates = 0;
+    let originalBytes = 0;
+    let optimizedBytes = 0;
+
+    const hashes = new Set();
+
     setError("");
     setSuccess("");
+    setMediaFailures([]);
     setUploading(true);
 
-    try {
-      for (const file of files) {
-        if (!file.type.startsWith("image/")) {
-          throw new Error(
-            `${file.name} is not an image file.`
-          );
-        }
+    setMediaProgress({
+      completed: 0,
+      total: files.length,
+      current: "Preparing photographs..."
+    });
 
-        if (file.size > 10 * 1024 * 1024) {
-          throw new Error(
-            `${file.name} is larger than 10 MB.`
+    try {
+      if (!files.length) {
+        throw new Error(
+          "No supported JPEG, PNG or WebP photographs found."
+        );
+      }
+
+      for (let index = 0; index < files.length; index++) {
+        const file = files[index];
+
+        setMediaProgress({
+          completed: index,
+          total: files.length,
+          current: `Optimizing ${file.name}`
+        });
+
+        try {
+          const optimized = await optimizePropertyPhoto(file);
+
+          const hash = await propertyPhotoHash(optimized);
+
+          if (hash && hashes.has(hash)) {
+            duplicates++;
+            continue;
+          }
+
+          setMediaProgress({
+            completed: index,
+            total: files.length,
+            current: `Uploading ${file.name}`
+          });
+
+          const result = await api.uploadPropertyImage(
+            propertyId,
+            optimized
           );
+
+          if (!result?.data) {
+            throw new Error(
+              "Server did not confirm the upload."
+            );
+          }
+
+          if (hash) hashes.add(hash);
+
+          uploaded++;
+          originalBytes += file.size;
+          optimizedBytes += optimized.size;
+
+          setImages(current => {
+            if (
+              current.some(
+                image => image.id === result.data.id
+              )
+            ) {
+              return current;
+            }
+
+            return [...current, result.data];
+          });
+
+        } catch (error) {
+          failures.push({
+            name: file.name,
+            reason: error.message || "Upload failed"
+          });
+        } finally {
+          setMediaProgress({
+            completed: index + 1,
+            total: files.length,
+            current: `Processed ${index + 1} of ${files.length}`
+          });
         }
       }
 
-      /*
-       * Upload concurrently instead of waiting for each
-       * photograph one at a time.
-       *
-       * Limit each batch to 4 simultaneous requests so we
-       * improve speed without unnecessarily overloading the
-       * development server or storage service.
-       */
-      const uploaded = [];
-
-      for (let index = 0; index < files.length; index += 4) {
-        const batch = files.slice(index, index + 4);
-
-        const results = await Promise.all(
-          batch.map((file) =>
-            api.uploadPropertyImage(
-              createdProperty.id,
-              file
+      const savings = originalBytes
+        ? Math.max(
+            0,
+            Math.round(
+              (1 - optimizedBytes / originalBytes) * 100
             )
           )
-        );
-
-        uploaded.push(
-          ...results
-            .map((result) => result.data)
-            .filter(Boolean)
-        );
-      }
-
-      /*
-       * Refresh from the backend because simultaneous uploads
-       * may race when deciding which photograph is the first
-       * cover image.
-       */
-      const refreshed =
-        await api.propertyImages(createdProperty.id);
-
-      setImages(refreshed.data || uploaded);
+        : 0;
 
       setSuccess(
-        `${uploaded.length} photo${
-          uploaded.length === 1 ? "" : "s"
-        } uploaded successfully.`
+        `${uploaded} uploaded. ` +
+        `${duplicates} duplicates skipped. ` +
+        `${inputFiles.length - files.length} unsupported files skipped. ` +
+        `${failures.length} failed. ` +
+        `Estimated upload size reduction: ${savings}%.`
       );
-    } catch (err) {
-      setError(err.message);
+
+      if (failures.length) {
+        setError(
+          "Some photographs could not be uploaded. " +
+          "Review the failed files before selecting them again."
+        );
+      }
+
+    } catch (error) {
+      setError(error.message);
+
+    } finally {
+      setMediaFailures(failures);
 
       try {
-        const result =
-          await api.propertyImages(
-            createdProperty.id
-          );
+        const refreshed = await api.propertyImages(propertyId);
 
-        setImages(result.data || []);
+        if (Array.isArray(refreshed.data)) {
+          setImages(refreshed.data);
+        }
       } catch {
-        // Keep existing state if refresh also fails.
+        // Keep confirmed uploads if refresh fails.
       }
-    } finally {
+
       setUploading(false);
+      mediaBusy.current = false;
     }
   }
-
 
   async function publishAdminProperty() {
     if (!isAdmin || !createdProperty?.id) {
@@ -646,6 +739,12 @@ export default function AddPropertyPage() {
             {success}
           </div>
         )}
+
+        <PropertyPublishingAssistant
+          form={form}
+          images={images}
+          createdProperty={createdProperty}
+        />
 
         {!createdProperty && (
           <form
@@ -1153,37 +1252,138 @@ export default function AddPropertyPage() {
               </div>
             </div>
 
-            <label className="property-upload-box">
-              <Upload size={34} />
 
-              <strong>
-                {uploading
-                  ? "Uploading photos..."
-                  : "Choose property photos"}
-              </strong>
+            <div
+              className="afro-property-media-studio"
+              onDragOver={event => event.preventDefault()}
+              onDrop={event => {
+                event.preventDefault();
 
-              <span>
-                JPG, PNG or WebP • maximum 10 MB each
-              </span>
+                if (!uploading) {
+                  processPropertyPhotos(
+                    Array.from(event.dataTransfer.files || [])
+                  );
+                }
+              }}
+            >
+              <div className="afro-media-heading">
+                <ImagePlus size={32} />
 
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                multiple
-                disabled={uploading}
-                onChange={uploadImages}
-              />
-            </label>
+                <h3>Property Media Studio</h3>
 
-            {uploading && (
-              <div className="upload-progress-message">
-                <Loader2
-                  className="spin"
-                  size={20}
-                />
-                Uploading to Afro Trust property media...
+                <p>
+                  Upload photographs in bulk.
+                  Afro Trust automatically optimizes
+                  your photographs for online viewing.
+                </p>
               </div>
-            )}
+
+              <div className="afro-media-upload-options">
+
+                <label className="afro-media-option">
+                  <Upload size={26} />
+
+                  <strong>Select photographs</strong>
+
+                  <small>
+                    Choose multiple photographs
+                  </small>
+
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    disabled={uploading}
+                    onChange={uploadImages}
+                  />
+                </label>
+
+                <label className="afro-media-option">
+                  <Upload size={26} />
+
+                  <strong>Upload entire folder</strong>
+
+                  <small>
+                    Select a folder containing photographs
+                  </small>
+
+                  <input
+                    type="file"
+                    multiple
+                    webkitdirectory=""
+                    disabled={uploading}
+                    onChange={uploadImages}
+                  />
+                </label>
+
+                <label className="afro-media-option">
+                  <ImagePlus size={26} />
+
+                  <strong>Capture photograph</strong>
+
+                  <small>
+                    Use your mobile phone camera
+                  </small>
+
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    disabled={uploading}
+                    onChange={uploadImages}
+                  />
+                </label>
+
+              </div>
+
+              <div className="afro-media-drop-note">
+                Or drag and drop photographs here.
+                JPEG, PNG and WebP are supported.
+                Large photographs are compressed automatically.
+              </div>
+
+              {mediaProgress && (
+                <div
+                  className="afro-media-progress"
+                  aria-live="polite"
+                >
+                  <strong>
+                    {uploading
+                      ? "Processing property photographs"
+                      : "Processing finished"}
+                  </strong>
+
+                  <progress
+                    max={Math.max(1, mediaProgress.total)}
+                    value={mediaProgress.completed}
+                  />
+
+                  <span>
+                    {mediaProgress.completed}
+                    {" / "}
+                    {mediaProgress.total} photographs
+                  </span>
+
+                  <small>{mediaProgress.current}</small>
+                </div>
+              )}
+
+              {!!mediaFailures.length && (
+                <details className="afro-media-failures">
+                  <summary>
+                    {mediaFailures.length} failed photographs
+                  </summary>
+
+                  {mediaFailures.map((item, index) => (
+                    <p key={index}>
+                      <strong>{item.name}</strong>
+                      {" — "}
+                      {item.reason}
+                    </p>
+                  ))}
+                </details>
+              )}
+            </div>
 
             {!!images.length && (
               <div className="property-image-grid">

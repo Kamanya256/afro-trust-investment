@@ -1,5 +1,7 @@
+// AFRO_ADMIN_PROPERTY_063E3
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import AdminPropertyActions from "../components/AdminPropertyActions";
 import {
   ArrowLeft,
   Building2,
@@ -102,6 +104,7 @@ export default function AdminBrokersPage() {
           </div>
 
           <nav className="admin-nav">
+            <AdminPropertyActions compact />
             <Link to="/admin/dashboard">
               Dashboard
             </Link>
@@ -133,6 +136,7 @@ export default function AdminBrokersPage() {
       </aside>
 
       <main className="admin-main">
+        <AdminPropertyActions />
         <header className="admin-topbar">
           <div>
             <Link

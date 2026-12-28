@@ -120,7 +120,16 @@ const StaffOperationsDashboardPage=lazy(()=>import("./pages/StaffOperationsDashb
 
 const BusinessConnect=lazy(()=>import("./pages/BusinessConnect"));
 function UnifiedAccount(){return <UnifiedOverview Personal={CustomerMarketplaceDashboardPage} Supplier={SupplierDashboardPage} Other={AccountCentre}/>;}
+// AFRO_RECOVERY_062A: recover implicit recovery links landing at the root.
 export default function App() {
+  const recoveryHash = new URLSearchParams(window.location.hash.slice(1));
+  const recoveryQuery = new URLSearchParams(window.location.search);
+  if (window.location.pathname === "/" &&
+      (recoveryHash.get("type") === "recovery" || recoveryQuery.get("type") === "recovery")) {
+    window.location.replace("/reset-password" + window.location.search + window.location.hash);
+    return <div className="page-loading">Opening secure recovery…</div>;
+  }
+
   return (
     <Suspense fallback={<div className="page-loading">Loading Afro Trust…</div>}><Routes>
       <Route element={<ProtectedRoute><WorkspaceShell /></ProtectedRoute>}>

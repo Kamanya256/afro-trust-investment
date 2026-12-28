@@ -1,0 +1,243 @@
+
+.af-property-studio {
+  --af-navy: #102a43;
+  --af-orange: #e89024;
+  --af-border: #dce4ec;
+  margin: 24px 0;
+  border: 1px solid var(--af-border);
+  border-radius: 16px;
+  background: #f7f9fc;
+  overflow: hidden;
+  color: #243b53;
+}
+
+.af-studio-header {
+  background: var(--af-navy);
+  color: #fff;
+  padding: clamp(20px, 4vw, 34px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 4px solid var(--af-orange);
+}
+
+.af-studio-header h2 {
+  color: #fff;
+  margin: 8px 0;
+  font-size: clamp(23px, 3vw, 32px);
+}
+
+.af-studio-header p {
+  color: #dce6f0;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.af-studio-eyebrow {
+  color: #ffc476;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.af-studio-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #fff;
+  border-bottom: 1px solid var(--af-border);
+}
+
+.af-studio-stages > div {
+  padding: 18px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #62758a;
+}
+
+.af-studio-stages span {
+  background: #eaf0f6;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.af-studio-stages .active {
+  color: var(--af-navy);
+  box-shadow: inset 0 -3px var(--af-orange);
+}
+
+.af-studio-stages .active span {
+  background: var(--af-orange);
+  color: var(--af-navy);
+}
+
+.af-studio-stages .done span {
+  background: #d8f3e4;
+  color: #176b46;
+}
+
+.af-studio-grid {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.af-studio-card {
+  background: #fff;
+  border: 1px solid var(--af-border);
+  padding: 22px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.af-studio-card-heading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--af-navy);
+}
+
+.af-studio-card-heading h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.af-studio-score {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 20px 0 10px;
+  color: var(--af-navy);
+}
+
+.af-studio-score small {
+  font-size: 18px;
+  color: #718096;
+}
+
+.af-studio-progress {
+  height: 9px;
+  background: #e7edf4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.af-studio-progress > div {
+  height: 100%;
+  background: var(--af-orange);
+  transition: width .25s ease;
+}
+
+.af-studio-muted {
+  font-size: 13px;
+  color: #62758a;
+  line-height: 1.6;
+}
+
+.af-studio-checklist > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf1f5;
+  font-size: 13px;
+}
+
+.af-studio-checklist small {
+  margin-left: auto;
+  color: #62758a;
+}
+
+.af-studio-checklist svg {
+  flex-shrink: 0;
+  color: #8294a6;
+}
+
+.af-studio-checklist .passed {
+  color: #16834e;
+}
+
+.af-studio-search-preview {
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid var(--af-border);
+  border-radius: 8px;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+.af-studio-search-preview h4 {
+  color: #174ea6;
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.af-studio-search-preview p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.af-studio-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.af-studio-guidance {
+  background: #fff8ed;
+  padding: 16px;
+  border-left: 3px solid var(--af-orange);
+  border-radius: 6px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.af-studio-media {
+  grid-column: 1 / -1;
+  line-height: 1.7;
+}
+
+.af-studio-footer {
+  padding: 16px 24px;
+  font-size: 12px;
+  color: #62758a;
+  border-top: 1px solid var(--af-border);
+}
+
+@media (max-width: 760px) {
+  .af-studio-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .af-studio-card {
+    padding: 16px;
+  }
+
+  .af-studio-stages > div {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  .af-studio-header > svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-studio-progress > div {
+    transition: none;
+  }
+}

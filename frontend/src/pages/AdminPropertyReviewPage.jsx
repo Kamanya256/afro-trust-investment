@@ -1,3 +1,5 @@
+import AdminPropertyActions from "../components/AdminPropertyActions";
+// AFRO_ADMIN_PROPERTY_063E3
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -345,6 +347,7 @@ export default function AdminPropertyReviewPage() {
 
   return (
     <div className="admin-review-page">
+      <AdminPropertyActions />
       <header className="admin-review-header">
         <div>
           <Link to="/admin/properties">
